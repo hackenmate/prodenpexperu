@@ -27,6 +27,8 @@ export const COMPANY_CONFIG = {
     province: 'La Convención',
     region: 'Cusco',
     country: 'Perú',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Yanayaco+Chico,+Huayopata,+La+Convenci%C3%B3n,+Cusco,+Per%C3%BA',
     historicalAltitudeMsnm: {
       value: '1,853 m s. n. m.',
       label: 'Altitud referencial mencionada históricamente (pendiente de verificación)',

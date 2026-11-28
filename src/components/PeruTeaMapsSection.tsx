@@ -32,9 +32,10 @@ interface ResolvedPlaceNode {
 const HUAYOPATA_PRESETS = [
   {
     id: 'huayopata-plant',
-    label: 'Huayopata · Planta Industrial',
+    label: 'Yanayaco Chico · Planta Industrial',
     role: 'Sector Yanayaco Chico s/n, distrito de Huayopata, La Convención, Cusco',
-    query: 'Huayopata, La Convención, Cusco, Perú',
+    query: 'Yanayaco Chico, Huayopata, La Convención, Cusco, Perú',
+    fallbackQuery: 'Huayopata, La Convención, Cusco, Perú',
   },
   {
     id: 'quillabamba-hub',
@@ -70,21 +71,38 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
   const [infoOpen, setInfoOpen] = useState(false);
 
   const runPlacesSearch = useCallback(
-    async (query: string, presetId: string, label: string, role: string) => {
+    async (
+      query: string,
+      presetId: string,
+      label: string,
+      role: string,
+      fallbackQuery?: string
+    ) => {
       if (!placesLib) return;
       setIsSearching(true);
       setSearchError(null);
       setActivePresetId(presetId);
 
       try {
-        const {places} = await placesLib.Place.searchByText({
+        let {places} = await placesLib.Place.searchByText({
           textQuery: query,
           fields: ['id', 'displayName', 'formattedAddress', 'location', 'googleMapsURI'],
           maxResultCount: 1,
           language: 'es',
         });
 
-        const place = places?.[0];
+        let place = places?.[0];
+        if ((!place || !place.location) && fallbackQuery) {
+          const retry = await placesLib.Place.searchByText({
+            textQuery: fallbackQuery,
+            fields: ['id', 'displayName', 'formattedAddress', 'location', 'googleMapsURI'],
+            maxResultCount: 1,
+            language: 'es',
+          });
+          places = retry.places;
+          place = places?.[0];
+        }
+
         if (!place || !place.location) {
           setSearchError('No se encontraron resultados en Google Maps para esa consulta.');
           return;
@@ -111,7 +129,7 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
 
         if (map) {
           map.panTo(position);
-          map.setZoom(presetId === 'huayopata-plant' ? 12 : 11);
+          map.setZoom(presetId === 'huayopata-plant' ? 14 : 11);
         }
       } catch (err: unknown) {
         const msg = err instanceof Error ? err.message : String(err);
@@ -137,7 +155,13 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
     if (placesLib && !hasAttemptedInitialRef.current) {
       hasAttemptedInitialRef.current = true;
       const initial = HUAYOPATA_PRESETS[0];
-      runPlacesSearch(initial.query, initial.id, initial.label, initial.role);
+      runPlacesSearch(
+        initial.query,
+        initial.id,
+        initial.label,
+        initial.role,
+        'fallbackQuery' in initial ? initial.fallbackQuery : undefined
+      );
     }
   }, [placesLib, runPlacesSearch]);
 
@@ -172,7 +196,13 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
                   key={preset.id}
                   type="button"
                   onClick={() =>
-                    runPlacesSearch(preset.query, preset.id, preset.label, preset.role)
+                    runPlacesSearch(
+                      preset.query,
+                      preset.id,
+                      preset.label,
+                      preset.role,
+                      'fallbackQuery' in preset ? preset.fallbackQuery : undefined
+                    )
                   }
                   className={`w-full text-left p-4 border transition-colors duration-150 flex items-start justify-between gap-3 ${
                     isSelected
@@ -226,12 +256,12 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
             <div className="mt-3 space-y-2" role="alert">
               <p className="text-xs text-amber-300">{searchError}</p>
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Huayopata,+La+Convenci%C3%B3n,+Cusco,+Per%C3%BA"
+                href={COMPANY_CONFIG.location.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#EAC100] underline hover:text-white"
               >
-                <span>Abrir Huayopata en Google Maps</span>
+                <span>Ubicar Sector Yanayaco Chico en Google Maps</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>
@@ -426,12 +456,12 @@ export const PeruTeaMapsSection: React.FC<PeruTeaMapsSectionProps> = ({
               </div>
             </div>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Huayopata,+La+Convenci%C3%B3n,+Cusco,+Per%C3%BA"
+              href={COMPANY_CONFIG.location.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-3 bg-[#EAC100] text-[#092808] text-xs font-bold uppercase tracking-wider hover:bg-[#f6cf1a] transition-colors whitespace-nowrap shrink-0"
             >
-              <span>Abrir Huayopata en Google Maps</span>
+              <span>Ubicar Sector Yanayaco Chico en Google Maps</span>
               <ExternalLink className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
