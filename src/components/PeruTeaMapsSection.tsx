@@ -220,9 +220,18 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
           </form>
 
           {searchError && (
-            <p className="mt-3 text-xs text-amber-300" role="alert">
-              {searchError}
-            </p>
+            <div className="mt-3 space-y-2" role="alert">
+              <p className="text-xs text-amber-300">{searchError}</p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Huayopata,+La+Convenci%C3%B3n,+Cusco,+Per%C3%BA"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#EAC100] underline hover:text-white"
+              >
+                <span>Abrir Huayopata en Google Maps</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
           )}
         </div>
 
@@ -321,12 +330,9 @@ interface PeruTeaMapsSectionProps {
 export const PeruTeaMapsSection: React.FC<PeruTeaMapsSectionProps> = ({
   onSelectLocationForQuote,
 }) => {
-  const [apiKey, setApiKey] = useState<string>(
-    import.meta.env.VITE_GOOGLE_MAPS_API_KEY || ''
-  );
-  const [loadingKey, setLoadingKey] = useState<boolean>(
-    !import.meta.env.VITE_GOOGLE_MAPS_API_KEY
-  );
+  const initialKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '').trim();
+  const [apiKey, setApiKey] = useState<string>(initialKey);
+  const [loadingKey, setLoadingKey] = useState<boolean>(!initialKey);
 
   useEffect(() => {
     if (apiKey) {
