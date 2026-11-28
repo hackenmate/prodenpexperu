@@ -454,7 +454,7 @@ export const PeruTeaMapsSection: React.FC<PeruTeaMapsSectionProps> = ({
       className="bg-[#FAF7EB] py-8 md:py-10 px-6 md:px-10 border-t border-[#0B2909]/10 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto">
-        <SlideReveal direction="wipe" className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+        <SlideReveal direction="left" className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#1E5D0C]">
               Google Maps · Planta Industrial en Cusco

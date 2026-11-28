@@ -59,6 +59,11 @@ export const COMPANY_CONFIG = {
       },
       {
         number: '+51 989 911 414',
+        whatsappHref:
+          'https://wa.me/51989911414?text=' +
+          encodeURIComponent(
+            'Hola PRODENPEX, deseo solicitar atención e información comercial sobre sus productos de té.'
+          ),
         verificationStatus: 'pending_confirmation' as const,
       },
     ],

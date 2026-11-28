@@ -1,7 +1,6 @@
-import React, {lazy, Suspense, useCallback, useEffect, useRef, useState} from 'react';
+import {lazy, Suspense, useCallback, useEffect, useRef, useState} from 'react';
 import {ArrowDown, ArrowUpRight, Pause, Play} from 'lucide-react';
 import {
-  AnimatePresence,
   motion,
   MotionConfig,
   useReducedMotion,
@@ -14,7 +13,7 @@ import {ProductionAndOriginSection} from './components/ProductionAndOriginSectio
 import {BlogSection} from './components/BlogSection';
 import {ContactSection} from './components/ContactSection';
 import {SharePage} from './components/SharePage';
-import {SLIDE_EASE, SlideDeckNavigator, SlideReveal} from './components/MotionPrimitives';
+import {SLIDE_EASE, SlideReveal} from './components/MotionPrimitives';
 import {COMPANY_CONFIG} from './data/companyConfig';
 import {SEED_BLOG_ARTICLES} from './data/blogSeed';
 import {
@@ -22,6 +21,7 @@ import {
   isStaticHosting,
   navigateToSeoRoute,
   SEO_ROUTES,
+  slugifySpanish,
   stripBasePath,
   updateDocumentSeo,
   withBasePath,
@@ -114,16 +114,22 @@ export default function App() {
   }, []);
 
   const [isUnknownRoute, setIsUnknownRoute] = useState(false);
+  const pendingScrollSectionRef = useRef<string | null>(null);
+  const prevPathRef = useRef<string>(activePath);
 
   // Sync descriptive SEO routes and browser history
   useEffect(() => {
     const syncPath = (rawPath: string) => {
       const path = stripBasePath(rawPath || '/');
+      const comingFromShare = prevPathRef.current === '/compartir' && path !== '/compartir';
+      prevPathRef.current = path;
       setActivePath(path);
+
       if (path.startsWith('/blog-beneficios-te-peruano/')) {
         const slug = path.replace('/blog-beneficios-te-peruano/', '').trim();
         setSelectedArticleSlug(slug || null);
         setIsUnknownRoute(false);
+        pendingScrollSectionRef.current = comingFromShare ? 'blog' : null;
         return;
       }
       setSelectedArticleSlug(null);
@@ -145,13 +151,8 @@ export default function App() {
           path: route.path,
           indexable: route.indexable,
         });
-        if (path !== '/compartir') {
-          setTimeout(() => {
-            const target = document.getElementById(route.sectionId);
-            if (target && path !== '/') {
-              target.scrollIntoView({behavior: 'smooth'});
-            }
-          }, 120);
+        if (path !== '/compartir' && (path !== '/' || comingFromShare)) {
+          pendingScrollSectionRef.current = route.sectionId;
         }
       } else {
         setIsUnknownRoute(true);
@@ -164,6 +165,19 @@ export default function App() {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  // Deterministically scroll after route/view mount (prevents race when leaving /compartir)
+  useEffect(() => {
+    if (activePath === '/compartir') return;
+    const sectionId = pendingScrollSectionRef.current;
+    if (!sectionId) return;
+    pendingScrollSectionRef.current = null;
+
+    const rafId = window.requestAnimationFrame(() => {
+      document.getElementById(sectionId)?.scrollIntoView({behavior: 'smooth', block: 'start'});
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [activePath]);
 
   // Update SEO metadata once blog articles load if landing directly on an article URL
   useEffect(() => {
@@ -220,12 +234,7 @@ export default function App() {
           // Fallback to local state when deployed statically
         }
       }
-      const slugBase = payload.title
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '');
+      const slugBase = slugifySpanish(payload.title);
       const localArticle: BlogArticle = {
         ...payload,
         slug: `${slugBase || 'articulo'}-${Date.now().toString().slice(-4)}`,
@@ -259,38 +268,28 @@ export default function App() {
 
         <Navbar activePath={activePath} />
 
-        {activePath !== '/compartir' && <SlideDeckNavigator />}
-
         <main className="flex-1">
-          <AnimatePresence mode="wait">
-            {activePath === '/compartir' ? (
-              <motion.div
-                key="route-compartir"
-                initial={{opacity: 0, y: 12}}
-                animate={{opacity: 1, y: 0}}
-                exit={{opacity: 0, y: -12}}
-                transition={{duration: 0.28, ease: SLIDE_EASE}}
-              >
-                <SharePage
-                  onSelectRoute={(path, sectionId) => {
-                    setActivePath(path);
-                    navigateToSeoRoute(path, sectionId);
-                    if (path !== '/compartir') {
-                      setTimeout(() => {
-                        document.getElementById(sectionId)?.scrollIntoView({behavior: 'smooth'});
-                      }, 100);
-                    }
-                  }}
-                />
-              </motion.div>
-            ) : (
-              <motion.div
-                key="route-main-deck"
-                initial={{opacity: 0}}
-                animate={{opacity: 1}}
-                exit={{opacity: 0}}
-                transition={{duration: 0.22}}
-              >
+          {activePath === '/compartir' ? (
+            <motion.div
+              key="route-compartir"
+              initial={{opacity: 0, y: 12}}
+              animate={{opacity: 1, y: 0}}
+              transition={{duration: 0.25, ease: SLIDE_EASE}}
+            >
+              <SharePage
+                onSelectRoute={(path, sectionId) => {
+                  pendingScrollSectionRef.current = sectionId;
+                  navigateToSeoRoute(path, sectionId);
+                }}
+              />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="route-main-deck"
+              initial={{opacity: 0}}
+              animate={{opacity: 1}}
+              transition={{duration: 0.2}}
+            >
                 {isUnknownRoute && (
                   <div
                     role="alert"
@@ -577,9 +576,8 @@ export default function App() {
                     />
                   </motion.div>
                 </SlideReveal>
-              </motion.div>
-            )}
-          </AnimatePresence>
+            </motion.div>
+          )}
         </main>
 
         {/* FOOTER */}

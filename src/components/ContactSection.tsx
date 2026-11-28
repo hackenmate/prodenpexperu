@@ -2,10 +2,9 @@ import React, {useEffect, useState} from 'react';
 import {
   Building2,
   CheckCircle2,
-  ChevronDown,
-  FileText,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   Send,
 } from 'lucide-react';
@@ -13,7 +12,7 @@ import {AnimatePresence, motion} from 'motion/react';
 import {COMPANY_CONFIG} from '../data/companyConfig';
 import {isStaticHosting} from '../seo';
 import {InquiryPurpose} from '../types';
-import {SLIDE_EASE, SlideReveal} from './MotionPrimitives';
+import {FichaToggleButton, SLIDE_EASE, SlideReveal} from './MotionPrimitives';
 
 interface ContactSectionProps {
   prefilledPurpose?: InquiryPurpose;
@@ -181,9 +180,23 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 <p className="text-xs font-bold uppercase tracking-wider text-[#092808]">
                   Teléfonos publicados (referencia histórica)
                 </p>
-                <div className="mt-1 space-y-1 text-sm tabular-nums text-[#0B2909]/85">
+                <div className="mt-1 space-y-1.5 text-sm tabular-nums text-[#0B2909]/85">
                   {COMPANY_CONFIG.contact.phones.map((ph) => (
-                    <p key={ph.number}>{ph.number}</p>
+                    <div key={ph.number} className="flex flex-wrap items-center gap-2.5">
+                      <span>{ph.number}</span>
+                      {'whatsappHref' in ph && ph.whatsappHref && (
+                        <a
+                          href={ph.whatsappHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Solicitar atención por WhatsApp al ${ph.number}`}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-[#1E5D0C]/10 text-[#1E5D0C] border border-[#1E5D0C]/25 hover:bg-[#1E5D0C] hover:text-white transition-colors"
+                        >
+                          <MessageCircle className="w-3 h-3 shrink-0" aria-hidden="true" />
+                          <span>WhatsApp</span>
+                        </a>
+                      )}
+                    </div>
                   ))}
                 </div>
               </div>
@@ -224,21 +237,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             </div>
 
             <div className="pt-3 border-t border-[#0B2909]/10">
-              <button
-                type="button"
-                onClick={() => setShowLegalFicha((prev) => !prev)}
-                aria-expanded={showLegalFicha}
-                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1E5D0C] hover:text-[#092808] transition-colors cursor-pointer"
-              >
-                <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{showLegalFicha ? 'Ocultar ficha informativa' : 'Ver ficha informativa'}</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    showLegalFicha ? 'rotate-180' : ''
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
+              <FichaToggleButton
+                isOpen={showLegalFicha}
+                onToggle={() => setShowLegalFicha((prev) => !prev)}
+                openLabel="Ver más"
+                closeLabel="Ver menos"
+                variant="link-green"
+                showIcon={false}
+                className="border-b-0 pb-0"
+              />
 
               <AnimatePresence>
                 {showLegalFicha && (

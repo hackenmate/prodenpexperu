@@ -1,16 +1,76 @@
 import React, {useEffect, useMemo, useState} from 'react';
-import {ArrowUpRight, ChevronDown, EyeOff, FileText, Info, Maximize2, X} from 'lucide-react';
+import {ArrowUpRight, EyeOff, FileText, Info, Maximize2, X} from 'lucide-react';
 import {AnimatePresence, motion} from 'motion/react';
 import {HISTORICAL_PRODUCTS, PRODUCT_LINES} from '../data/catalog';
 import {assetUrl, navigateToSeoRoute, withBasePath} from '../seo';
 import {HistoricalProduct, InquiryPurpose, TeaLineId} from '../types';
-import {SLIDE_EASE, SlideReveal, SlideStaggerGrid, SlideStaggerItem} from './MotionPrimitives';
+import {
+  FichaToggleButton,
+  SLIDE_EASE,
+  SlideReveal,
+  SlideStaggerGrid,
+  SlideStaggerItem,
+} from './MotionPrimitives';
 
 interface CatalogSectionProps {
   activeLine: TeaLineId;
   onSelectLine: (line: TeaLineId) => void;
   onInquireProduct: (productName: string, purpose: InquiryPurpose) => void;
 }
+
+function getInquiryPurpose(productName: string): InquiryPurpose {
+  return productName.toLowerCase().includes('granel')
+    ? 'Consultar por ventas mayoristas'
+    : 'Solicitar cotización';
+}
+
+const ProductSpecsBody: React.FC<{
+  product: HistoricalProduct;
+  tone: 'dark' | 'light';
+}> = ({product, tone}) => {
+  const isDark = tone === 'dark';
+  const dividerClass = isDark ? 'pt-2 border-t border-white/15' : 'pt-2 border-t border-[#0B2909]/10';
+  const headingClass = isDark
+    ? 'text-[11px] font-bold uppercase text-[#EAC100]'
+    : 'text-xs font-bold uppercase text-[#1E5D0C]';
+  const bodyClass = isDark ? 'text-xs text-white/85 leading-relaxed' : 'text-sm text-[#0B2909]/80 leading-relaxed';
+  const listClass = isDark
+    ? 'mt-1 space-y-1 text-xs text-white/80 list-disc list-inside'
+    : 'mt-1 space-y-1 text-xs list-disc list-inside text-[#0B2909]/80';
+  const noteClass = isDark ? 'text-[11px] text-white/65 mt-1' : 'text-xs text-[#0B2909]/80 mt-0.5';
+
+  return (
+    <div className={isDark ? 'space-y-3' : 'space-y-4'}>
+      <p className={bodyClass}>{product.description}</p>
+
+      <div className={dividerClass}>
+        <p className={headingClass}>Características</p>
+        <ul className={listClass}>
+          {product.characteristics.map((c, cIdx) => (
+            <li key={cIdx}>{c}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className={dividerClass}>
+        <p className={headingClass}>
+          {isDark ? 'Presentaciones y registro comercial' : 'Presentaciones'}
+        </p>
+        <p className={isDark ? 'text-xs text-white/85 mt-1' : 'text-xs text-[#0B2909]/80 mt-0.5'}>
+          {product.presentations.join(' · ')}
+        </p>
+        {isDark ? (
+          <p className={noteClass}>{product.commercialInfo}</p>
+        ) : (
+          <div className="mt-2">
+            <p className={headingClass}>Información comercial</p>
+            <p className={noteClass}>{product.commercialInfo}</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
 
 export const CatalogSection: React.FC<CatalogSectionProps> = ({
   activeLine,
@@ -62,7 +122,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
       <div className="max-w-[1440px] mx-auto">
         {/* Editorial Heading: Title + Concise Subtitle Only */}
         <SlideReveal
-          direction="wipe"
+          direction="left"
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5"
         >
           <div>
@@ -171,20 +231,13 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                   <h3 className="font-display text-3xl md:text-4xl font-extrabold uppercase text-[#092808]">
                     {currentLineMeta.name}
                   </h3>
-                  <button
-                    type="button"
-                    onClick={() => setShowLineDetails((prev) => !prev)}
-                    aria-expanded={showLineDetails}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1E5D0C] hover:text-[#092808] border-b border-[#1E5D0C]/40 pb-0.5 transition-colors cursor-pointer"
-                  >
-                    <span>{showLineDetails ? 'Ocultar ficha de línea' : 'Ver ficha de línea'}</span>
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        showLineDetails ? 'rotate-180' : ''
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
+                  <FichaToggleButton
+                    isOpen={showLineDetails}
+                    onToggle={() => setShowLineDetails((prev) => !prev)}
+                    openLabel="Ver ficha de línea"
+                    closeLabel="Ocultar ficha de línea"
+                    variant="link-green"
+                  />
                 </div>
               </motion.div>
             </AnimatePresence>
@@ -322,12 +375,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                               whileTap={{scale: 0.98}}
                               type="button"
                               onClick={() =>
-                                onInquireProduct(
-                                  product.name,
-                                  product.name.toLowerCase().includes('granel')
-                                    ? 'Consultar por ventas mayoristas'
-                                    : 'Solicitar cotización'
-                                )
+                                onInquireProduct(product.name, getInquiryPurpose(product.name))
                               }
                               className="py-2.5 px-3.5 border border-[#092808]/25 text-xs font-semibold text-[#092808] hover:border-[#092808] transition-colors cursor-pointer"
                             >
@@ -365,32 +413,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                               </button>
                             </div>
 
-                            <p className="text-xs text-white/85 leading-relaxed">
-                              {product.description}
-                            </p>
-
-                            <div className="pt-2 border-t border-white/15">
-                              <p className="text-[11px] font-bold uppercase text-[#EAC100]">
-                                Características
-                              </p>
-                              <ul className="mt-1 space-y-1 text-xs text-white/80 list-disc list-inside">
-                                {product.characteristics.map((c, cIdx) => (
-                                  <li key={cIdx}>{c}</li>
-                                ))}
-                              </ul>
-                            </div>
-
-                            <div className="pt-2 border-t border-white/15">
-                              <p className="text-[11px] font-bold uppercase text-[#EAC100]">
-                                Presentaciones y registro comercial
-                              </p>
-                              <p className="text-xs text-white/85 mt-1">
-                                {product.presentations.join(' · ')}
-                              </p>
-                              <p className="text-[11px] text-white/65 mt-1">
-                                {product.commercialInfo}
-                              </p>
-                            </div>
+                            <ProductSpecsBody product={product} tone="dark" />
                           </div>
 
                           <div className="pt-4 mt-4 border-t border-white/15 flex items-center justify-between gap-2">
@@ -398,12 +421,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                               whileTap={{scale: 0.98}}
                               type="button"
                               onClick={() =>
-                                onInquireProduct(
-                                  product.name,
-                                  product.name.toLowerCase().includes('granel')
-                                    ? 'Consultar por ventas mayoristas'
-                                    : 'Solicitar cotización'
-                                )
+                                onInquireProduct(product.name, getInquiryPurpose(product.name))
                               }
                               className="flex-1 py-2.5 px-3 bg-[#EAC100] text-[#092808] text-xs font-bold uppercase tracking-wider hover:bg-[#f6cf1a] transition-colors text-center cursor-pointer"
                             >
@@ -486,30 +504,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                   >
                     {selectedProduct.name}
                   </h3>
-                  <p className="text-sm text-[#0B2909]/80 leading-relaxed">
-                    {selectedProduct.description}
-                  </p>
-
-                  <div className="space-y-2 text-xs pt-2 border-t border-[#0B2909]/10">
-                    <div>
-                      <p className="font-bold uppercase text-[#1E5D0C]">Características</p>
-                      <ul className="mt-1 space-y-1 list-disc list-inside text-[#0B2909]/80">
-                        {selectedProduct.characteristics.map((c, idx) => (
-                          <li key={idx}>{c}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <p className="font-bold uppercase text-[#1E5D0C]">Presentaciones</p>
-                      <p className="text-[#0B2909]/80 mt-0.5">
-                        {selectedProduct.presentations.join(' · ')}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="font-bold uppercase text-[#1E5D0C]">Información comercial</p>
-                      <p className="text-[#0B2909]/80 mt-0.5">{selectedProduct.commercialInfo}</p>
-                    </div>
-                  </div>
+                  <ProductSpecsBody product={selectedProduct} tone="light" />
 
                   <div className="pt-2">
                     <motion.button
@@ -518,9 +513,9 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                       onClick={() => {
                         const productName = selectedProduct.name;
                         setSelectedProduct(null);
-                        onInquireProduct(productName, 'Solicitar cotización');
+                        onInquireProduct(productName, getInquiryPurpose(productName));
                       }}
-                      className="w-full py-3 bg-[#092808] text-[#EAC100] text-xs font-bold hover:bg-[#1E5D0C] hover:text-white transition-colors"
+                      className="w-full py-3 bg-[#092808] text-[#EAC100] text-xs font-bold hover:bg-[#1E5D0C] hover:text-white transition-colors cursor-pointer"
                     >
                       Consultar sobre {selectedProduct.name}
                     </motion.button>

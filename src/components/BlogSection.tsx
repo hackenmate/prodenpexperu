@@ -117,7 +117,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
     >
       <div className="max-w-[1440px] mx-auto">
         <SlideReveal
-          direction="wipe"
+          direction="left"
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5"
         >
           <div>

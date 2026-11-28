@@ -6,6 +6,8 @@ import dotenv from 'dotenv';
 import {createServer as createViteServer} from 'vite';
 import {SEO_ROUTES} from './src/data/seoRoutes.ts';
 import {SEED_BLOG_ARTICLES} from './src/data/blogSeed.ts';
+import {slugifySpanish} from './src/seo.ts';
+import type {BlogArticle, ContactInquiry, InquiryPurpose} from './src/types.ts';
 
 dotenv.config();
 
@@ -17,32 +19,6 @@ const DATA_DIR = path.resolve(__dirname, 'data');
 const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.json');
 const BLOG_FILE = path.join(DATA_DIR, 'blog.json');
 const DEFAULT_CANONICAL_ORIGIN = 'https://www.prodenpex.pe';
-
-interface ContactInquiry {
-  id: string;
-  name: string;
-  company: string;
-  email: string;
-  phone: string;
-  market: string;
-  purpose: string;
-  productInterest: string;
-  message: string;
-  createdAt: string;
-}
-
-interface BlogArticle {
-  slug: string;
-  title: string;
-  category: 'Té Verde' | 'Té Negro' | 'Infusiones' | 'Origen y Tradición';
-  excerpt: string;
-  content: string[];
-  author: string;
-  publishedAt: string;
-  readMinutes: number;
-  image: string;
-  seoKeywords: string[];
-}
 
 const LEGACY_IMAGE_MAP: Record<string, string> = {
   '/src/assets/images/green_tea_leaves_macro_1795823602518.jpg':
@@ -285,7 +261,7 @@ async function startServer() {
       email,
       phone: String(body.phone || '').trim(),
       market: String(body.market || 'Perú').trim(),
-      purpose: String(body.purpose || 'Contacto comercial'),
+      purpose: String(body.purpose || 'Contacto comercial') as InquiryPurpose,
       productInterest: String(body.productInterest || 'Consulta general'),
       message: message || 'Solicitud de información comercial.',
       createdAt: new Date().toISOString(),
@@ -308,12 +284,7 @@ async function startServer() {
     if (!title || !excerpt) {
       return res.status(400).json({error: 'Título y resumen son obligatorios.'});
     }
-    const slugBase = title
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '');
+    const slugBase = slugifySpanish(title);
 
     const articles = getBlogArticles();
     const newArticle: BlogArticle = {

@@ -2,11 +2,9 @@ import React, {useState} from 'react';
 import {
   ArrowUpRight,
   Camera,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Factory,
-  FileText,
   Globe2,
   MapPin,
   Mountain,
@@ -16,7 +14,13 @@ import {AnimatePresence, motion} from 'motion/react';
 import {COMPANY_CONFIG, PRODUCTION_AREAS} from '../data/companyConfig';
 import {assetUrl, navigateToSeoRoute, withBasePath} from '../seo';
 import {InquiryPurpose} from '../types';
-import {SLIDE_EASE, SlideReveal, SlideStaggerGrid, SlideStaggerItem} from './MotionPrimitives';
+import {
+  FichaToggleButton,
+  SLIDE_EASE,
+  SlideReveal,
+  SlideStaggerGrid,
+  SlideStaggerItem,
+} from './MotionPrimitives';
 
 interface ProductionAndOriginSectionProps {
   onCommercialAction: (purpose: InquiryPurpose, productHint?: string) => void;
@@ -156,22 +160,13 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
             </AnimatePresence>
 
             <div className="mt-6 flex flex-wrap items-center gap-6">
-              <motion.button
-                whileTap={{scale: 0.98}}
-                type="button"
-                onClick={() => setShowNosotrosFicha((prev) => !prev)}
-                aria-expanded={showNosotrosFicha}
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#EAC100] text-[#092808] text-xs font-bold uppercase tracking-wider hover:bg-[#f6cf1a] transition-colors cursor-pointer"
-              >
-                <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{showNosotrosFicha ? 'Ocultar ficha' : 'Ver ficha histórica'}</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    showNosotrosFicha ? 'rotate-180' : ''
-                  }`}
-                  aria-hidden="true"
-                />
-              </motion.button>
+              <FichaToggleButton
+                isOpen={showNosotrosFicha}
+                onToggle={() => setShowNosotrosFicha((prev) => !prev)}
+                openLabel="Ver ficha histórica"
+                closeLabel="Ocultar ficha"
+                variant="gold"
+              />
 
               <motion.a
                 whileHover={{x: 3}}
@@ -198,7 +193,7 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
       >
         <div className="max-w-[1440px] mx-auto">
           <SlideReveal
-            direction="wipe"
+            direction="left"
             className="flex items-center justify-between gap-4 pb-4 border-b border-[#092808]/20"
           >
             <p className="text-xs font-bold uppercase tracking-[0.16em]">
@@ -240,22 +235,14 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
                 )}
               </AnimatePresence>
 
-              <motion.button
-                whileTap={{scale: 0.98}}
-                type="button"
-                onClick={() => setShowOrigenFicha((prev) => !prev)}
-                aria-expanded={showOrigenFicha}
-                className="mt-5 inline-flex items-center gap-2 px-4 py-2.5 bg-[#092808] text-[#EAC100] text-xs font-bold uppercase tracking-wider hover:bg-[#1E5D0C] hover:text-white transition-colors cursor-pointer"
-              >
-                <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{showOrigenFicha ? 'Ocultar ficha de origen' : 'Ver ficha de origen'}</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    showOrigenFicha ? 'rotate-180' : ''
-                  }`}
-                  aria-hidden="true"
-                />
-              </motion.button>
+              <FichaToggleButton
+                isOpen={showOrigenFicha}
+                onToggle={() => setShowOrigenFicha((prev) => !prev)}
+                openLabel="Ver ficha de origen"
+                closeLabel="Ocultar ficha de origen"
+                variant="dark"
+                className="mt-5"
+              />
             </SlideReveal>
 
             <SlideStaggerGrid className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -390,7 +377,7 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
       >
         <div className="max-w-[1440px] mx-auto">
           <SlideReveal
-            direction="wipe"
+            direction="left"
             className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6"
           >
             <div>
@@ -517,21 +504,13 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
 
               <div className="bg-white border-t border-[#0B2909]/10">
                 <div className="p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
-                  <button
-                    type="button"
-                    onClick={() => setShowStageFicha((prev) => !prev)}
-                    aria-expanded={showStageFicha}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-[#092808] text-[#EAC100] text-xs font-bold uppercase tracking-wider hover:bg-[#1E5D0C] hover:text-white transition-colors cursor-pointer"
-                  >
-                    <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{showStageFicha ? 'Ocultar ficha de etapa' : 'Ver ficha de etapa'}</span>
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        showStageFicha ? 'rotate-180' : ''
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
+                  <FichaToggleButton
+                    isOpen={showStageFicha}
+                    onToggle={() => setShowStageFicha((prev) => !prev)}
+                    openLabel="Ver ficha de etapa"
+                    closeLabel="Ocultar ficha de etapa"
+                    variant="dark"
+                  />
 
                   <div className="flex items-center gap-2 shrink-0">
                     <span className="text-xs font-bold tabular-nums text-[#092808]/70 mr-1">
@@ -691,21 +670,14 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
                     </ul>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setShowNationalFicha((prev) => !prev)}
-                    aria-expanded={showNationalFicha}
-                    className="mt-5 pt-3 border-t border-white/15 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#EAC100] hover:text-white transition-colors cursor-pointer"
-                  >
-                    <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{showNationalFicha ? 'Ocultar ficha' : 'Ver ficha nacional'}</span>
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        showNationalFicha ? 'rotate-180' : ''
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
+                  <FichaToggleButton
+                    isOpen={showNationalFicha}
+                    onToggle={() => setShowNationalFicha((prev) => !prev)}
+                    openLabel="Ver ficha nacional"
+                    closeLabel="Ocultar ficha"
+                    variant="link-gold"
+                    className="mt-5 pt-3 border-t border-white/15"
+                  />
                 </div>
               </SlideStaggerItem>
 
@@ -757,21 +729,14 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
                     </AnimatePresence>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setShowIntlFicha((prev) => !prev)}
-                    aria-expanded={showIntlFicha}
-                    className="mt-5 pt-3 border-t border-white/15 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#EAC100] hover:text-white transition-colors cursor-pointer"
-                  >
-                    <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{showIntlFicha ? 'Ocultar ficha' : 'Ver ficha internacional'}</span>
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        showIntlFicha ? 'rotate-180' : ''
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
+                  <FichaToggleButton
+                    isOpen={showIntlFicha}
+                    onToggle={() => setShowIntlFicha((prev) => !prev)}
+                    openLabel="Ver ficha internacional"
+                    closeLabel="Ocultar ficha"
+                    variant="link-gold"
+                    className="mt-5 pt-3 border-t border-white/15"
+                  />
                 </div>
               </SlideStaggerItem>
             </SlideStaggerGrid>
