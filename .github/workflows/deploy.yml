@@ -44,7 +44,7 @@ jobs:
         env:
           VITE_BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
           VITE_SITE_URL: ${{ vars.VITE_SITE_URL || steps.pages.outputs.base_url }}
-          VITE_GOOGLE_MAPS_API_KEY: ${{ secrets.VITE_GOOGLE_MAPS_API_KEY }}
+          VITE_GOOGLE_MAPS_API_KEY: ${{ secrets.VITE_GOOGLE_MAPS_API_KEY || secrets.GOOGLE_MAPS_API_KEY || vars.VITE_GOOGLE_MAPS_API_KEY || vars.GOOGLE_MAPS_API_KEY }}
         run: |
           npm run build
           cp dist/index.html dist/404.html

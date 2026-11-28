@@ -335,7 +335,11 @@ export const PeruTeaMapsSection: React.FC<PeruTeaMapsSectionProps> = ({
     }
     let mounted = true;
     fetch('/api/maps-config')
-      .then((res) => res.json())
+      .then((res) => {
+        const ct = res.headers.get('content-type') || '';
+        if (!res.ok || !ct.includes('application/json')) return null;
+        return res.json();
+      })
       .then((data) => {
         if (mounted && data?.apiKey) {
           setApiKey(data.apiKey);
@@ -391,14 +395,23 @@ export const PeruTeaMapsSection: React.FC<PeruTeaMapsSectionProps> = ({
               <Compass className="w-8 h-8 text-[#EAC100] shrink-0 mt-1" aria-hidden="true" />
               <div>
                 <h3 className="font-display text-2xl font-bold uppercase">
-                  Mapa interactivo en espera de clave Google Maps
+                  Planta Industrial en Huayopata, La Convención, Cusco
                 </h3>
                 <p className="text-sm text-white/80 mt-1 max-w-xl">
-                  Configura <code className="text-[#EAC100]">VITE_GOOGLE_MAPS_API_KEY</code> para
-                  visualizar la ubicación de Huayopata, La Convención y Cusco en Google Maps.
+                  {COMPANY_CONFIG.location.address}. Consulta directamente nuestra ubicación
+                  geográfica en Google Maps.
                 </p>
               </div>
             </div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Huayopata,+La+Convenci%C3%B3n,+Cusco,+Per%C3%BA"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-[#EAC100] text-[#092808] text-xs font-bold uppercase tracking-wider hover:bg-[#f6cf1a] transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>Abrir Huayopata en Google Maps</span>
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            </a>
           </div>
         )}
       </div>
