@@ -16,6 +16,10 @@
     color: #0b2909;
   }
 
+  body {
+    overflow-x: clip;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

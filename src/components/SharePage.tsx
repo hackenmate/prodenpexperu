@@ -13,9 +13,11 @@ import {
   QrCode,
   Share2,
 } from 'lucide-react';
+import {AnimatePresence, motion} from 'motion/react';
 import {COMPANY_CONFIG} from '../data/companyConfig';
 import {SEO_ROUTES} from '../data/seoRoutes';
 import {assetUrl, getBasePath, withBasePath} from '../seo';
+import {SLIDE_EASE, SlideReveal} from './MotionPrimitives';
 
 interface SharePageProps {
   onSelectRoute: (path: string, sectionId: string) => void;
@@ -145,11 +147,16 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
     <section
       id="compartir"
       aria-labelledby="compartir-heading"
-      className="bg-[#FAF7EB] text-[#0B2909] min-h-[calc(100vh-8rem)]"
+      className="bg-[#FAF7EB] text-[#0B2909] min-h-[calc(100vh-8rem)] overflow-hidden"
     >
       {/* Top Hero Header */}
       <div className="bg-[#092808] text-white py-12 md:py-16 px-6 md:px-10 border-b border-white/10">
-        <div className="max-w-[1440px] mx-auto">
+        <motion.div
+          initial={{opacity: 0, y: 16}}
+          animate={{opacity: 1, y: 0}}
+          transition={{duration: 0.42, ease: SLIDE_EASE}}
+          className="max-w-[1440px] mx-auto"
+        >
           <a
             href={withBasePath('/')}
             onClick={(e) => {
@@ -182,13 +189,13 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
               sociales, o descarga el código QR oficial para tarjetas, empaques y catálogos.
             </p>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Main Share Workspace */}
       <div className="max-w-[1440px] mx-auto px-6 md:px-10 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left 7 cols: Link Builder, Direct Channels & Preview */}
-        <div className="lg:col-span-7 space-y-6">
+        <SlideReveal direction="left" className="lg:col-span-7 space-y-6">
           {/* 1. Domain / Base URL Selector + Destination Selector */}
           <div className="bg-white border border-[#0B2909]/12 p-6 md:p-8 space-y-6">
             <div>
@@ -251,24 +258,32 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
                 </button>
               </div>
 
-              {urlMode === 'custom' && (
-                <div className="mt-3">
-                  <label
-                    htmlFor="custom-domain-input"
-                    className="block text-[11px] font-semibold uppercase text-[#0B2909]/75 mb-1"
+              <AnimatePresence>
+                {urlMode === 'custom' && (
+                  <motion.div
+                    initial={{opacity: 0, y: -6}}
+                    animate={{opacity: 1, y: 0}}
+                    exit={{opacity: 0, y: -6}}
+                    transition={{duration: 0.2, ease: SLIDE_EASE}}
+                    className="mt-3"
                   >
-                    Ingresa tu dominio con HTTPS
-                  </label>
-                  <input
-                    id="custom-domain-input"
-                    type="url"
-                    value={customBaseUrl}
-                    onChange={(e) => setCustomBaseUrl(e.target.value)}
-                    placeholder="https://www.prodenpex.pe"
-                    className="w-full bg-[#FAF7EB]/50 border border-[#0B2909]/20 px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:border-[#1E5D0C]"
-                  />
-                </div>
-              )}
+                    <label
+                      htmlFor="custom-domain-input"
+                      className="block text-[11px] font-semibold uppercase text-[#0B2909]/75 mb-1"
+                    >
+                      Ingresa tu dominio con HTTPS
+                    </label>
+                    <input
+                      id="custom-domain-input"
+                      type="url"
+                      value={customBaseUrl}
+                      onChange={(e) => setCustomBaseUrl(e.target.value)}
+                      placeholder="https://www.prodenpex.pe"
+                      className="w-full bg-[#FAF7EB]/50 border border-[#0B2909]/20 px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:border-[#1E5D0C]"
+                    />
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* Destination Page Picker */}
@@ -402,10 +417,10 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
               </div>
             </div>
           </div>
-        </div>
+        </SlideReveal>
 
         {/* Right 5 cols: Printable / Downloadable QR Code */}
-        <div className="lg:col-span-5 bg-white border border-[#0B2909]/12 p-6 md:p-8 space-y-6">
+        <SlideReveal direction="right" delay={0.1} className="lg:col-span-5 bg-white border border-[#0B2909]/12 p-6 md:p-8 space-y-6">
           <div className="flex items-center justify-between gap-3 border-b border-[#0B2909]/10 pb-4">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#1E5D0C]">
@@ -457,11 +472,11 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
               <span>Descargar SVG</span>
             </button>
           </div>
-        </div>
+        </SlideReveal>
       </div>
 
       {/* Quick Directory of All Shareable SEO Links */}
-      <div className="max-w-[1440px] mx-auto px-6 md:px-10 pb-16">
+      <SlideReveal direction="up" className="max-w-[1440px] mx-auto px-6 md:px-10 pb-16">
         <div className="bg-white border border-[#0B2909]/12 p-6 md:p-8">
           <h2 className="font-display text-2xl md:text-3xl font-extrabold uppercase text-[#092808] mb-5">
             DIRECTORIO DE ENLACES DIRECTOS
@@ -514,7 +529,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
             })}
           </div>
         </div>
-      </div>
+      </SlideReveal>
     </section>
   );
 };

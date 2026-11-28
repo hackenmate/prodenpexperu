@@ -10,8 +10,10 @@ import {
   useMapsLibrary,
 } from '@vis.gl/react-google-maps';
 import {Compass, ExternalLink, MapPin, Search} from 'lucide-react';
+import {AnimatePresence, motion} from 'motion/react';
 import {COMPANY_CONFIG} from '../data/companyConfig';
 import {isStaticHosting, navigateToSeoRoute} from '../seo';
+import {SLIDE_EASE, SlideReveal} from './MotionPrimitives';
 
 interface LatLngLiteral {
   lat: number;
@@ -32,10 +34,10 @@ interface ResolvedPlaceNode {
 const HUAYOPATA_PRESETS = [
   {
     id: 'huayopata-plant',
-    label: 'Yanayaco Chico · Planta Industrial',
+    label: 'Fábrica De Té Yanayaco · Planta Industrial',
     role: 'Sector Yanayaco Chico s/n, distrito de Huayopata, La Convención, Cusco',
-    query: 'Yanayaco Chico, Huayopata, La Convención, Cusco, Perú',
-    fallbackQuery: 'Huayopata, La Convención, Cusco, Perú',
+    query: 'Fabrica De TÉ YANAYACO, Huayopata, La Convención, Cusco, Perú',
+    fallbackQuery: 'Yanayaco Chico, Huayopata, La Convención, Cusco, Perú',
   },
   {
     id: 'quillabamba-hub',
@@ -121,7 +123,10 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
           displayName: place.displayName || label,
           formattedAddress: place.formattedAddress || query,
           position,
-          googleMapsURI: place.googleMapsURI || undefined,
+          googleMapsURI:
+            presetId === 'huayopata-plant'
+              ? place.googleMapsURI || COMPANY_CONFIG.location.googleMapsUrl
+              : place.googleMapsURI || undefined,
         };
 
         setSelectedNode(resolved);
@@ -129,7 +134,7 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
 
         if (map) {
           map.panTo(position);
-          map.setZoom(presetId === 'huayopata-plant' ? 14 : 11);
+          map.setZoom(presetId === 'huayopata-plant' ? 16 : 11);
         }
       } catch (err: unknown) {
         const msg = err instanceof Error ? err.message : String(err);
@@ -150,7 +155,7 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
 
   const hasAttemptedInitialRef = useRef(false);
 
-  // Focus initially on Huayopata, La Convención, Cusco via Places API (New)
+  // Focus initially on Fabrica De TÉ YANAYACO in Huayopata, La Convención, Cusco via Places API (New)
   useEffect(() => {
     if (placesLib && !hasAttemptedInitialRef.current) {
       hasAttemptedInitialRef.current = true;
@@ -172,29 +177,38 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
     runPlacesSearch(cleaned, 'custom', cleaned, 'Destino de distribución o consulta');
   };
 
+  const directPlantHref =
+    activePresetId === 'huayopata-plant'
+      ? COMPANY_CONFIG.location.googleMapsUrl
+      : selectedNode?.googleMapsURI || COMPANY_CONFIG.location.googleMapsUrl;
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
       {/* Left Column: Huayopata Presets & Search */}
-      <div className="lg:col-span-5 flex flex-col justify-between bg-[#092808] text-white p-6 md:p-8">
+      <SlideReveal
+        direction="left"
+        className="lg:col-span-5 flex flex-col justify-between bg-[#092808] text-white p-5 md:p-6 shadow-xl"
+      >
         <div>
           <p className="text-xs font-semibold tracking-widest uppercase text-[#EAC100]">
             Ubicación de Planta · Huayopata, Cusco
           </p>
-          <h3 className="font-display text-3xl md:text-4xl font-bold uppercase tracking-tight mt-2 text-balance">
-            Sector Yanayaco Chico s/n
+          <h3 className="font-display text-3xl font-bold uppercase tracking-tight mt-1.5 text-balance">
+            {COMPANY_CONFIG.location.placeName}
           </h3>
-          <p className="text-sm text-white/80 mt-3 leading-relaxed">
-            Explora en Google Maps el distrito de Huayopata, la provincia de La Convención y la
-            región Cusco, o busca tu ciudad de destino para consultas de distribución.
+          <p className="text-xs text-white/75 mt-1.5">
+            Sector Yanayaco Chico s/n · Huayopata, La Convención.
           </p>
 
-          <div className="mt-6 space-y-2.5">
+          <div className="mt-4 space-y-2">
             {HUAYOPATA_PRESETS.map((preset) => {
               const isSelected = activePresetId === preset.id;
               return (
-                <button
+                <motion.button
                   key={preset.id}
                   type="button"
+                  whileHover={{x: 3}}
+                  whileTap={{scale: 0.99}}
                   onClick={() =>
                     runPlacesSearch(
                       preset.query,
@@ -220,7 +234,7 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
                     }`}
                     aria-hidden="true"
                   />
-                </button>
+                </motion.button>
               );
             })}
           </div>
@@ -241,14 +255,15 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
                 placeholder="Ej. Arequipa, Lima, Cusco, Miami..."
                 className="flex-1 bg-white/10 border border-white/20 px-3.5 py-2.5 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-[#EAC100]"
               />
-              <button
+              <motion.button
+                whileTap={{scale: 0.97}}
                 type="submit"
                 disabled={isSearching || !placesLib}
                 className="px-4 py-2.5 bg-[#EAC100] text-[#092808] font-semibold text-sm hover:bg-[#f5cf1b] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5"
               >
                 <Search className="w-4 h-4" aria-hidden="true" />
                 <span>{isSearching ? 'Buscando...' : 'Ubicar'}</span>
-              </button>
+              </motion.button>
             </div>
           </form>
 
@@ -261,7 +276,7 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#EAC100] underline hover:text-white"
               >
-                <span>Ubicar Sector Yanayaco Chico en Google Maps</span>
+                <span>Abrir Fábrica De Té Yanayaco en Google Maps</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>
@@ -269,49 +284,75 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
         </div>
 
         {/* Active Place Summary returned by Google Maps Places API (New) */}
-        {selectedNode && (
-          <div className="mt-6 pt-5 border-t border-white/15">
-            <p className="text-xs text-[#EAC100] font-semibold uppercase tracking-wider">
-              Ubicación consultada en Google Maps
-            </p>
-            <p className="font-semibold text-base text-white mt-1">{selectedNode.displayName}</p>
-            <p className="text-xs text-white/75 mt-0.5">{selectedNode.formattedAddress}</p>
-            <p className="text-xs text-white/60 mt-1 tabular-nums">
-              Coordenadas: {selectedNode.position.lat.toFixed(4)},{' '}
-              {selectedNode.position.lng.toFixed(4)}
-            </p>
+        <AnimatePresence mode="wait">
+          {selectedNode ? (
+            <motion.div
+              key={selectedNode.id}
+              initial={{opacity: 0, y: 10}}
+              animate={{opacity: 1, y: 0}}
+              exit={{opacity: 0, y: -10}}
+              transition={{duration: 0.25, ease: SLIDE_EASE}}
+              className="mt-6 pt-5 border-t border-white/15"
+            >
+              <p className="text-xs text-[#EAC100] font-semibold uppercase tracking-wider">
+                Ubicación consultada en Google Maps
+              </p>
+              <p className="font-semibold text-base text-white mt-1">{selectedNode.displayName}</p>
+              <p className="text-xs text-white/75 mt-0.5">{selectedNode.formattedAddress}</p>
+              <p className="text-xs text-white/60 mt-1 tabular-nums">
+                Coordenadas: {selectedNode.position.lat.toFixed(5)},{' '}
+                {selectedNode.position.lng.toFixed(5)}
+              </p>
 
-            <div className="mt-4 flex flex-wrap gap-3">
-              {onSelectLocationForQuote && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSelectLocationForQuote(selectedNode.displayName);
-                    navigateToSeoRoute('/contacto', 'contacto');
-                  }}
-                  className="px-3.5 py-2 text-xs font-semibold bg-white text-[#092808] hover:bg-[#EAC100] transition-colors whitespace-nowrap"
-                >
-                  Consultar distribución aquí
-                </button>
-              )}
-              {selectedNode.googleMapsURI && (
+              <div className="mt-4 flex flex-wrap gap-3">
+                {onSelectLocationForQuote && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onSelectLocationForQuote(selectedNode.displayName);
+                      navigateToSeoRoute('/contacto', 'contacto');
+                    }}
+                    className="px-3.5 py-2 text-xs font-semibold bg-white text-[#092808] hover:bg-[#EAC100] transition-colors whitespace-nowrap"
+                  >
+                    Consultar distribución aquí
+                  </button>
+                )}
                 <a
-                  href={selectedNode.googleMapsURI}
+                  href={directPlantHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium border border-white/30 text-white hover:border-[#EAC100] hover:text-[#EAC100] transition-colors whitespace-nowrap"
                 >
-                  <span>Abrir en Google Maps</span>
+                  <span>
+                    {activePresetId === 'huayopata-plant'
+                      ? 'Abrir Fábrica De Té Yanayaco en Google Maps'
+                      : 'Abrir en Google Maps'}
+                  </span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
-              )}
+              </div>
+            </motion.div>
+          ) : (
+            <div className="mt-6 pt-5 border-t border-white/15">
+              <a
+                href={COMPANY_CONFIG.location.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium border border-[#EAC100]/50 text-[#EAC100] hover:bg-[#EAC100] hover:text-[#092808] transition-colors whitespace-nowrap"
+              >
+                <span>Abrir Fábrica De Té Yanayaco en Google Maps</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
             </div>
-          </div>
-        )}
-      </div>
+          )}
+        </AnimatePresence>
+      </SlideReveal>
 
       {/* Right Column: Interactive Google Map */}
-      <div className="lg:col-span-7 relative min-h-[460px] h-[460px] lg:h-auto border border-[#0B2909]/15 bg-[#e8eadb]">
+      <SlideReveal
+        direction="right"
+        className="lg:col-span-7 relative min-h-[380px] h-[380px] lg:h-auto border border-[#0B2909]/15 bg-[#e8eadb] shadow-lg"
+      >
         <GoogleMap
           mapId="DEMO_MAP_ID"
           defaultCenter={CUSCO_VIEWPORT_CENTER}
@@ -351,7 +392,7 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
             </>
           )}
         </GoogleMap>
-      </div>
+      </SlideReveal>
     </div>
   );
 };
@@ -410,10 +451,10 @@ export const PeruTeaMapsSection: React.FC<PeruTeaMapsSectionProps> = ({
     <section
       id="mapa-huayopata"
       aria-labelledby="mapa-heading"
-      className="bg-[#FAF7EB] py-20 md:py-24 px-6 md:px-10 border-t border-[#0B2909]/10"
+      className="bg-[#FAF7EB] py-8 md:py-10 px-6 md:px-10 border-t border-[#0B2909]/10 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <SlideReveal direction="wipe" className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#1E5D0C]">
               Google Maps · Planta Industrial en Cusco
@@ -427,14 +468,13 @@ export const PeruTeaMapsSection: React.FC<PeruTeaMapsSectionProps> = ({
               <span className="text-[#1E5D0C]">HUAYOPATA, CUSCO.</span>
             </h2>
           </div>
-          <p className="max-w-md text-sm md:text-base text-[#0B2909]/75 leading-relaxed">
-            {COMPANY_CONFIG.location.address}. Consulta nuestra ubicación territorial en La
-            Convención, Cusco, o ubica ciudades de destino para distribución.
+          <p className="max-w-sm text-sm text-[#0B2909]/70 font-medium">
+            {COMPANY_CONFIG.location.placeName} · Sector Yanayaco Chico s/n.
           </p>
-        </div>
+        </SlideReveal>
 
         {loadingKey ? (
-          <div className="h-[460px] flex items-center justify-center bg-[#092808]/5 border border-[#0B2909]/15 text-sm text-[#0B2909]/70">
+          <div className="h-[380px] flex items-center justify-center bg-[#092808]/5 border border-[#0B2909]/15 text-sm text-[#0B2909]/70">
             Cargando mapa interactivo de Huayopata, Cusco...
           </div>
         ) : apiKey && !mapsConfigError ? (
@@ -442,29 +482,37 @@ export const PeruTeaMapsSection: React.FC<PeruTeaMapsSectionProps> = ({
             <InteractiveHuayopataMap onSelectLocationForQuote={onSelectLocationForQuote} />
           </APIProvider>
         ) : (
-          <div className="bg-[#092808] text-white p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <SlideReveal
+            direction="up"
+            className="bg-[#092808] text-white p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl"
+          >
             <div className="flex items-start gap-4">
               <Compass className="w-8 h-8 text-[#EAC100] shrink-0 mt-1" aria-hidden="true" />
               <div>
-                <h3 className="font-display text-2xl font-bold uppercase">
-                  Planta Industrial en Huayopata, La Convención, Cusco
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-[#EAC100]">
+                  Ubicación verificada en Google Maps
+                </p>
+                <h3 className="font-display text-2xl md:text-3xl font-bold uppercase mt-0.5">
+                  {COMPANY_CONFIG.location.placeName} · Huayopata, Cusco
                 </h3>
                 <p className="text-sm text-white/80 mt-1 max-w-xl">
-                  {COMPANY_CONFIG.location.address}. Consulta directamente nuestra ubicación
-                  geográfica en Google Maps.
+                  {COMPANY_CONFIG.location.address}. Abre directamente la ficha de la planta
+                  industrial en Google Maps.
                 </p>
               </div>
             </div>
-            <a
+            <motion.a
+              whileHover={{y: -2}}
+              whileTap={{scale: 0.98}}
               href={COMPANY_CONFIG.location.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-3 bg-[#EAC100] text-[#092808] text-xs font-bold uppercase tracking-wider hover:bg-[#f6cf1a] transition-colors whitespace-nowrap shrink-0"
             >
-              <span>Ubicar Sector Yanayaco Chico en Google Maps</span>
+              <span>Abrir Fábrica De Té Yanayaco en Google Maps</span>
               <ExternalLink className="w-4 h-4" aria-hidden="true" />
-            </a>
-          </div>
+            </motion.a>
+          </SlideReveal>
         )}
       </div>
     </section>

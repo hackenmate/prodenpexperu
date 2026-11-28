@@ -1,6 +1,8 @@
 import React, {useState} from 'react';
 import {ArrowUpRight, Menu, X} from 'lucide-react';
+import {AnimatePresence, motion} from 'motion/react';
 import {assetUrl, navigateToSeoRoute, withBasePath} from '../seo';
+import {SLIDE_EASE, SlideProgressBar} from './MotionPrimitives';
 
 interface NavbarProps {
   activePath: string;
@@ -28,13 +30,13 @@ export const Navbar: React.FC<NavbarProps> = ({activePath}) => {
   };
 
   return (
-    <header className="sticky top-0 z-40 h-16 bg-[#092808]/95 backdrop-blur-sm border-b border-white/10 text-white">
-      <div className="max-w-[1440px] mx-auto h-full px-6 md:px-10 flex items-center justify-between gap-8">
+    <header className="sticky top-0 z-40 bg-[#092808]/95 backdrop-blur-sm border-b border-white/10 text-white">
+      <div className="max-w-[1440px] mx-auto h-16 px-6 md:px-10 flex items-center justify-between gap-8">
         {/* Zone 1: Brand Wordmark with official PRODENPEX logo */}
         <a
           href={withBasePath('/')}
           onClick={(e) => handleNavClick(e, '/', 'inicio')}
-          className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] rounded"
+          className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] rounded group"
           aria-label="PRODENPEX – Fábrica de Té en Perú, Ir al inicio"
         >
           <img
@@ -43,7 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({activePath}) => {
             width={32}
             height={32}
             decoding="async"
-            className="w-8 h-8 rounded object-cover border border-[#EAC100]/40 shrink-0"
+            className="w-8 h-8 rounded object-cover border border-[#EAC100]/40 shrink-0 transition-transform duration-200 group-hover:scale-105"
             referrerPolicy="no-referrer"
           />
           <span className="font-display text-2xl font-extrabold tracking-wide uppercase text-white">
@@ -65,13 +67,18 @@ export const Navbar: React.FC<NavbarProps> = ({activePath}) => {
                 key={item.path}
                 href={withBasePath(item.path)}
                 onClick={(e) => handleNavClick(e, item.path, item.sectionId)}
-                className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 ${
-                  isActive
-                    ? 'border-[#EAC100] text-[#EAC100]'
-                    : 'border-transparent hover:text-white hover:border-[#EAC100]/60'
+                className={`relative whitespace-nowrap shrink-0 py-1.5 transition-colors duration-150 ${
+                  isActive ? 'text-[#EAC100]' : 'hover:text-white'
                 }`}
               >
                 {item.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="navbar-active-indicator"
+                    transition={{type: 'spring', stiffness: 420, damping: 32}}
+                    className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#EAC100]"
+                  />
+                )}
               </a>
             );
           })}
@@ -79,14 +86,16 @@ export const Navbar: React.FC<NavbarProps> = ({activePath}) => {
 
         {/* Zone 3: 1 primary CTA button */}
         <div className="flex items-center gap-3 shrink-0">
-          <a
+          <motion.a
+            whileHover={{y: -1}}
+            whileTap={{scale: 0.98}}
             href={withBasePath('/contacto')}
             onClick={(e) => handleNavClick(e, '/contacto', 'contacto')}
             className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-wide text-[#EAC100] border border-[#EAC100]/75 hover:bg-[#EAC100] hover:text-[#092808] transition-colors duration-150 whitespace-nowrap shrink-0"
           >
             <span>Contacto comercial</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
+          </motion.a>
 
           <button
             type="button"
@@ -100,31 +109,42 @@ export const Navbar: React.FC<NavbarProps> = ({activePath}) => {
         </div>
       </div>
 
+      {/* Presentation-style Reading / Slide Progress Bar */}
+      <SlideProgressBar />
+
       {/* Mobile responsive navigation drawer */}
-      {mobileOpen && (
-        <div className="lg:hidden bg-[#092808] border-b border-white/15 px-6 py-5 space-y-3 shadow-xl">
-          <nav className="flex flex-col space-y-2" aria-label="Navegación móvil">
-            {NAV_ITEMS.map((item) => (
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{opacity: 0, y: -10}}
+            animate={{opacity: 1, y: 0}}
+            exit={{opacity: 0, y: -10}}
+            transition={{duration: 0.22, ease: SLIDE_EASE}}
+            className="lg:hidden bg-[#092808] border-b border-white/15 px-6 py-5 space-y-3 shadow-xl"
+          >
+            <nav className="flex flex-col space-y-2" aria-label="Navegación móvil">
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.path}
+                  href={withBasePath(item.path)}
+                  onClick={(e) => handleNavClick(e, item.path, item.sectionId)}
+                  className="py-2.5 px-2 text-base font-medium text-white/90 hover:text-[#EAC100] border-b border-white/10"
+                >
+                  {item.label}
+                </a>
+              ))}
               <a
-                key={item.path}
-                href={withBasePath(item.path)}
-                onClick={(e) => handleNavClick(e, item.path, item.sectionId)}
-                className="py-2.5 px-2 text-base font-medium text-white/90 hover:text-[#EAC100] border-b border-white/10"
+                href={withBasePath('/contacto')}
+                onClick={(e) => handleNavClick(e, '/contacto', 'contacto')}
+                className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-[#EAC100] text-[#092808]"
               >
-                {item.label}
+                <span>Contacto comercial</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
-            ))}
-            <a
-              href={withBasePath('/contacto')}
-              onClick={(e) => handleNavClick(e, '/contacto', 'contacto')}
-              className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-[#EAC100] text-[#092808]"
-            >
-              <span>Contacto comercial</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </a>
-          </nav>
-        </div>
-      )}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };
