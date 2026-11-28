@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "PRODENPEX – Fábrica de Té en Perú | Huayopata, Cusco",
+  "short_name": "PRODENPEX",
+  "description": "Procesamiento, fabricación y envasado de té verde peruano, té negro e infusiones en Huayopata, La Convención, Cusco.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#092808",
+  "background_color": "#092808",
+  "icons": [
+    {
+      "src": "/assets/optimized/prodenpex-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
