@@ -10,6 +10,7 @@ import {COMPANY_CONFIG} from './data/companyConfig';
 import {SEED_BLOG_ARTICLES} from './data/blogSeed';
 import {
   assetUrl,
+  isStaticHosting,
   navigateToSeoRoute,
   SEO_ROUTES,
   stripBasePath,
@@ -43,8 +44,9 @@ export default function App() {
     return () => window.removeEventListener('gmp-quota-exceeded', onQuota);
   }, []);
 
-  // Load Blog articles from backend (falls back silently to SEED_BLOG_ARTICLES on static GitHub Pages)
+  // Load Blog articles from backend (skip on static hosts like GitHub Pages to avoid 404 console errors)
   useEffect(() => {
+    if (isStaticHosting()) return;
     fetch('/api/blog')
       .then((res) => {
         const ct = res.headers.get('content-type') || '';
@@ -147,22 +149,24 @@ export default function App() {
 
   const handleCreateArticle = useCallback(
     async (payload: Omit<BlogArticle, 'slug' | 'publishedAt'>) => {
-      try {
-        const res = await fetch('/api/blog', {
-          method: 'POST',
-          headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify(payload),
-        });
-        const ct = res.headers.get('content-type') || '';
-        if (res.ok && ct.includes('application/json')) {
-          const data = await res.json();
-          if (data?.article) {
-            setArticles((prev) => [data.article, ...prev]);
-            return;
+      if (!isStaticHosting()) {
+        try {
+          const res = await fetch('/api/blog', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(payload),
+          });
+          const ct = res.headers.get('content-type') || '';
+          if (res.ok && ct.includes('application/json')) {
+            const data = await res.json();
+            if (data?.article) {
+              setArticles((prev) => [data.article, ...prev]);
+              return;
+            }
           }
+        } catch {
+          // Fallback to local state when deployed statically
         }
-      } catch {
-        // Fallback to local state when deployed statically (e.g. GitHub Pages)
       }
       const slugBase = payload.title
         .toLowerCase()

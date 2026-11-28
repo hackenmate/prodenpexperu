@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {
   APIProvider,
   AdvancedMarker,
@@ -11,7 +11,7 @@ import {
 } from '@vis.gl/react-google-maps';
 import {Compass, ExternalLink, MapPin, Search} from 'lucide-react';
 import {COMPANY_CONFIG} from '../data/companyConfig';
-import {navigateToSeoRoute} from '../seo';
+import {isStaticHosting, navigateToSeoRoute} from '../seo';
 
 interface LatLngLiteral {
   lat: number;
@@ -130,13 +130,16 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
     [placesLib, map]
   );
 
+  const hasAttemptedInitialRef = useRef(false);
+
   // Focus initially on Huayopata, La Convención, Cusco via Places API (New)
   useEffect(() => {
-    if (placesLib && !selectedNode) {
+    if (placesLib && !hasAttemptedInitialRef.current) {
+      hasAttemptedInitialRef.current = true;
       const initial = HUAYOPATA_PRESETS[0];
       runPlacesSearch(initial.query, initial.id, initial.label, initial.role);
     }
-  }, [placesLib, selectedNode, runPlacesSearch]);
+  }, [placesLib, runPlacesSearch]);
 
   const handleCustomSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -287,7 +290,7 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
           internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
           style={{width: '100%', height: '100%'}}
         >
-          {selectedNode && (
+          {map && selectedNode && (
             <>
               <AdvancedMarker
                 ref={markerRef}
@@ -327,17 +330,27 @@ interface PeruTeaMapsSectionProps {
   onSelectLocationForQuote?: (locationLabel: string) => void;
 }
 
+const isLikelyGoogleMapsKey = (key: string) => /^AIza[0-9A-Za-z_-]{25,}$/.test(key);
+
 export const PeruTeaMapsSection: React.FC<PeruTeaMapsSectionProps> = ({
   onSelectLocationForQuote,
 }) => {
-  const initialKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '')
+  const cleanedInitial = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '')
     .trim()
     .replace(/^['"]|['"]$/g, '');
+  const initialKey = isLikelyGoogleMapsKey(cleanedInitial) ? cleanedInitial : '';
   const [apiKey, setApiKey] = useState<string>(initialKey);
-  const [loadingKey, setLoadingKey] = useState<boolean>(!initialKey);
+  const [loadingKey, setLoadingKey] = useState<boolean>(!initialKey && !isStaticHosting());
+  const [mapsConfigError, setMapsConfigError] = useState<boolean>(false);
 
   useEffect(() => {
-    if (apiKey) {
+    const onConfigError = () => setMapsConfigError(true);
+    window.addEventListener('gmp-maps-config-error', onConfigError);
+    return () => window.removeEventListener('gmp-maps-config-error', onConfigError);
+  }, []);
+
+  useEffect(() => {
+    if (apiKey || isStaticHosting()) {
       setLoadingKey(false);
       return;
     }
@@ -349,8 +362,9 @@ export const PeruTeaMapsSection: React.FC<PeruTeaMapsSectionProps> = ({
         return res.json();
       })
       .then((data) => {
-        if (mounted && data?.apiKey) {
-          setApiKey(data.apiKey);
+        const serverKey = typeof data?.apiKey === 'string' ? data.apiKey.trim() : '';
+        if (mounted && isLikelyGoogleMapsKey(serverKey)) {
+          setApiKey(serverKey);
         }
       })
       .catch(() => {})
@@ -393,7 +407,7 @@ export const PeruTeaMapsSection: React.FC<PeruTeaMapsSectionProps> = ({
           <div className="h-[460px] flex items-center justify-center bg-[#092808]/5 border border-[#0B2909]/15 text-sm text-[#0B2909]/70">
             Cargando mapa interactivo de Huayopata, Cusco...
           </div>
-        ) : apiKey ? (
+        ) : apiKey && !mapsConfigError ? (
           <APIProvider apiKey={apiKey} libraries={['places', 'marker']} language="es" region="PE">
             <InteractiveHuayopataMap onSelectLocationForQuote={onSelectLocationForQuote} />
           </APIProvider>

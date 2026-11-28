@@ -3,6 +3,14 @@ import {SEO_ROUTES, SeoMetaConfig} from './data/seoRoutes';
 export {SEO_ROUTES};
 export type {SeoMetaConfig};
 
+export function isStaticHosting(): boolean {
+  if (import.meta.env.VITE_STATIC_MODE === 'true') return true;
+  if (typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io')) {
+    return true;
+  }
+  return false;
+}
+
 export function getBasePath(): string {
   const base = (import.meta.env.BASE_URL || '/').trim();
   if (base === '/' || !base) return '';

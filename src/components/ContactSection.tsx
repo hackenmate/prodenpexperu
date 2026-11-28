@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {Building2, CheckCircle2, Info, Mail, MapPin, Phone, Send} from 'lucide-react';
 import {COMPANY_CONFIG} from '../data/companyConfig';
+import {isStaticHosting} from '../seo';
 import {InquiryPurpose} from '../types';
 
 interface ContactSectionProps {
@@ -77,6 +78,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
     if (!name.trim() || !email.includes('@')) {
       setErrorMsg('Por favor ingresa tu nombre y un correo electrónico válido.');
+      return;
+    }
+
+    if (isStaticHosting()) {
+      setStaticMailtoFallback(buildMailtoHref());
       return;
     }
 

@@ -14,6 +14,14 @@ console.error = (...args: unknown[]) => {
   if (msg.includes('OverQuotaMapError') || msg.includes('QuotaExceededError')) {
     window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
   }
+  if (
+    msg.includes('InvalidKeyMapError') ||
+    msg.includes('RefererNotAllowedMapError') ||
+    msg.includes('BillingNotEnabledMapError') ||
+    msg.includes('ApiNotActivatedMapError')
+  ) {
+    window.dispatchEvent(new CustomEvent('gmp-maps-config-error'));
+  }
 };
 
 createRoot(document.getElementById('root')!).render(<App />);
