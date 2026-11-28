@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {ArrowUpRight, Menu, X} from 'lucide-react';
-import {navigateToSeoRoute} from '../seo';
+import {assetUrl, navigateToSeoRoute, withBasePath} from '../seo';
 
 interface NavbarProps {
   activePath: string;
@@ -32,13 +32,13 @@ export const Navbar: React.FC<NavbarProps> = ({activePath}) => {
       <div className="max-w-[1440px] mx-auto h-full px-6 md:px-10 flex items-center justify-between gap-8">
         {/* Zone 1: Brand Wordmark with official PRODENPEX logo */}
         <a
-          href="/"
+          href={withBasePath('/')}
           onClick={(e) => handleNavClick(e, '/', 'inicio')}
           className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] rounded"
           aria-label="PRODENPEX – Fábrica de Té en Perú, Ir al inicio"
         >
           <img
-            src="/assets/optimized/prodenpex-logo.webp"
+            src={assetUrl('/assets/optimized/prodenpex-logo.webp')}
             alt="Logo Té Mar PRODENPEX"
             width={32}
             height={32}
@@ -63,7 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({activePath}) => {
             return (
               <a
                 key={item.path}
-                href={item.path}
+                href={withBasePath(item.path)}
                 onClick={(e) => handleNavClick(e, item.path, item.sectionId)}
                 className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 ${
                   isActive
@@ -80,7 +80,7 @@ export const Navbar: React.FC<NavbarProps> = ({activePath}) => {
         {/* Zone 3: 1 primary CTA button */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="/contacto"
+            href={withBasePath('/contacto')}
             onClick={(e) => handleNavClick(e, '/contacto', 'contacto')}
             className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-wide text-[#EAC100] border border-[#EAC100]/75 hover:bg-[#EAC100] hover:text-[#092808] transition-colors duration-150 whitespace-nowrap shrink-0"
           >
@@ -107,7 +107,7 @@ export const Navbar: React.FC<NavbarProps> = ({activePath}) => {
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.path}
-                href={item.path}
+                href={withBasePath(item.path)}
                 onClick={(e) => handleNavClick(e, item.path, item.sectionId)}
                 className="py-2.5 px-2 text-base font-medium text-white/90 hover:text-[#EAC100] border-b border-white/10"
               >
@@ -115,7 +115,7 @@ export const Navbar: React.FC<NavbarProps> = ({activePath}) => {
               </a>
             ))}
             <a
-              href="/contacto"
+              href={withBasePath('/contacto')}
               onClick={(e) => handleNavClick(e, '/contacto', 'contacto')}
               className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-[#EAC100] text-[#092808]"
             >

@@ -1,7 +1,7 @@
 import React, {useMemo, useState} from 'react';
 import {ArrowUpRight, BookOpen, Check, Plus, Share2, X} from 'lucide-react';
 import {BlogArticle, BlogCategory} from '../types';
-import {navigateToSeoRoute} from '../seo';
+import {assetUrl, navigateToSeoRoute, withBasePath} from '../seo';
 
 interface BlogSectionProps {
   articles: BlogArticle[];
@@ -58,7 +58,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
   };
 
   const handleShare = async (slug: string) => {
-    const shareUrl = `${window.location.origin}/blog-beneficios-te-peruano/${slug}`;
+    const shareUrl = `${window.location.origin}${withBasePath(`/blog-beneficios-te-peruano/${slug}`)}`;
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopiedSlug(slug);
@@ -243,7 +243,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
             >
               <div className="aspect-[16/10] w-full overflow-hidden bg-[#092808]/10">
                 <img
-                  src={article.image}
+                  src={assetUrl(article.image)}
                   alt={article.title}
                   width={1200}
                   height={896}
@@ -268,7 +268,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
 
                   <h3 className="font-display text-2xl md:text-3xl font-bold uppercase leading-tight text-[#0B2909] mt-3">
                     <a
-                      href={`/blog-beneficios-te-peruano/${article.slug}`}
+                      href={withBasePath(`/blog-beneficios-te-peruano/${article.slug}`)}
                       onClick={(e) => {
                         e.preventDefault();
                         handleOpenArticle(article);
@@ -344,7 +344,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
 
             <div className="aspect-[16/9] w-full overflow-hidden">
               <img
-                src={activeArticle.image}
+                src={assetUrl(activeArticle.image)}
                 alt={activeArticle.title}
                 width={1200}
                 height={896}

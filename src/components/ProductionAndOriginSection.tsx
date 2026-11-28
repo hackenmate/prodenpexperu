@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {ArrowUpRight, Camera, Factory, Globe2, MapPin, Mountain, Store} from 'lucide-react';
 import {COMPANY_CONFIG, PRODUCTION_AREAS} from '../data/companyConfig';
-import {navigateToSeoRoute} from '../seo';
+import {assetUrl, navigateToSeoRoute, withBasePath} from '../seo';
 import {InquiryPurpose} from '../types';
 
 interface ProductionAndOriginSectionProps {
@@ -23,7 +23,7 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
           {/* Left 50%: Factory Conveyor Photo */}
           <div className="relative min-h-[380px] lg:min-h-[580px] overflow-hidden">
             <img
-              src="/assets/optimized/tea_factory_conveyor.webp"
+              src={assetUrl('/assets/optimized/tea_factory_conveyor.webp')}
               alt="Procesamiento de hojas de té en la planta industrial de PRODENPEX en Huayopata, Cusco"
               width={1200}
               height={896}
@@ -104,7 +104,7 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
 
             <div className="mt-8">
               <a
-                href="/origen-huayopata"
+                href={withBasePath('/origen-huayopata')}
                 onClick={(e) => {
                   e.preventDefault();
                   navigateToSeoRoute('/origen-huayopata', 'origen-huayopata');
@@ -200,7 +200,7 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
           <div className="pt-5 border-t border-[#092808]/20 flex flex-wrap items-center justify-between gap-4 text-xs font-bold uppercase tracking-wider">
             <span>Productores de té en Cusco · Té de Huayopata</span>
             <a
-              href="/ubicacion-huayopata"
+              href={withBasePath('/ubicacion-huayopata')}
               onClick={(e) => {
                 e.preventDefault();
                 navigateToSeoRoute('/ubicacion-huayopata', 'mapa-huayopata');
@@ -284,7 +284,7 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
             <div className="lg:col-span-6 flex flex-col justify-between bg-[#FAF7EB] border border-[#0B2909]/12 overflow-hidden">
               <div className="relative flex-1 min-h-[340px]">
                 <img
-                  src={activeArea.image}
+                  src={assetUrl(activeArea.image)}
                   alt={activeArea.photoSlotLabel}
                   width={1200}
                   height={896}

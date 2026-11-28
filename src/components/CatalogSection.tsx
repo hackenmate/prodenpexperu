@@ -1,7 +1,7 @@
 import React, {useMemo, useState} from 'react';
 import {ArrowUpRight, Info, X} from 'lucide-react';
 import {HISTORICAL_PRODUCTS, PRODUCT_LINES} from '../data/catalog';
-import {navigateToSeoRoute} from '../seo';
+import {assetUrl, navigateToSeoRoute, withBasePath} from '../seo';
 import {HistoricalProduct, InquiryPurpose, TeaLineId} from '../types';
 
 interface CatalogSectionProps {
@@ -71,7 +71,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             return (
               <a
                 key={line.id}
-                href={`/productos/${line.slug}`}
+                href={withBasePath(`/productos/${line.slug}`)}
                 onClick={(e) => {
                   e.preventDefault();
                   handleSelectLine(line.id);
@@ -84,7 +84,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                 }`}
               >
                 <img
-                  src={line.coverImage}
+                  src={assetUrl(line.coverImage)}
                   alt={line.name}
                   width={1200}
                   height={896}
@@ -190,7 +190,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                 <div>
                   <div className="aspect-[4/3] w-full overflow-hidden bg-[#092808]/10">
                     <img
-                      src={product.image}
+                      src={assetUrl(product.image)}
                       alt={`${product.name} – PRODENPEX`}
                       width={1200}
                       height={896}
@@ -290,7 +290,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-12">
               <div className="md:col-span-5 aspect-[4/3] md:aspect-auto">
                 <img
-                  src={selectedProduct.image}
+                  src={assetUrl(selectedProduct.image)}
                   alt={selectedProduct.name}
                   width={1200}
                   height={896}

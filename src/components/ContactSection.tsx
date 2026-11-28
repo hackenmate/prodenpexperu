@@ -37,6 +37,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submittedSuccess, setSubmittedSuccess] = useState(false);
 
+  const [staticMailtoFallback, setStaticMailtoFallback] = useState<string | null>(null);
+
   useEffect(() => {
     if (prefilledPurpose) setPurpose(prefilledPurpose);
   }, [prefilledPurpose]);
@@ -49,10 +51,29 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     if (prefilledMarket) setMarket(prefilledMarket);
   }, [prefilledMarket]);
 
+  const buildMailtoHref = () => {
+    const primaryEmail = COMPANY_CONFIG.contact.emails[0]?.address || 'ventas@prodenpexperu.com';
+    const subject = `[${purpose}] ${productInterest} - ${company.trim() || name.trim()}`;
+    const body = [
+      `Nombre: ${name.trim()}`,
+      `Empresa: ${company.trim() || 'Particular'}`,
+      `Correo: ${email.trim()}`,
+      `Teléfono: ${phone.trim() || 'No indicado'}`,
+      `Mercado / País: ${market.trim() || 'Perú'}`,
+      `Motivo: ${purpose}`,
+      `Línea / Producto: ${productInterest}`,
+      '',
+      `Mensaje:`,
+      message.trim() || 'Solicitud de información comercial.',
+    ].join('\n');
+    return `mailto:${primaryEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
     setSubmittedSuccess(false);
+    setStaticMailtoFallback(null);
 
     if (!name.trim() || !email.includes('@')) {
       setErrorMsg('Por favor ingresa tu nombre y un correo electrónico válido.');
@@ -75,6 +96,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           message: message.trim(),
         }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json') || res.status === 404 || res.status === 405) {
+        setStaticMailtoFallback(buildMailtoHref());
+        return;
+      }
       const data = await res.json();
       if (!res.ok) {
         throw new Error(data?.error || 'No se pudo enviar tu consulta.');
@@ -85,8 +111,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       setEmail('');
       setPhone('');
       setMessage('');
-    } catch (err: unknown) {
-      setErrorMsg(err instanceof Error ? err.message : 'Error al enviar la consulta.');
+    } catch {
+      setStaticMailtoFallback(buildMailtoHref());
     } finally {
       setSubmitting(false);
     }
@@ -334,6 +360,24 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     equipo comercial.
                   </p>
                 </div>
+              </div>
+            )}
+
+            {staticMailtoFallback && (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-[#092808] bg-[#EAC100]/20 border border-[#EAC100] px-4 py-3">
+                <div className="text-xs text-[#0B2909]/85">
+                  <p className="font-semibold text-[#092808]">Envío directo por correo electrónico</p>
+                  <p className="mt-0.5">
+                    Este sitio opera actualmente en modo estático. Haz clic para enviar tu
+                    consulta prellenada a nuestro correo comercial.
+                  </p>
+                </div>
+                <a
+                  href={staticMailtoFallback}
+                  className="px-4 py-2 bg-[#092808] text-[#EAC100] text-xs font-bold uppercase tracking-wider hover:bg-[#1E5D0C] hover:text-white transition-colors whitespace-nowrap shrink-0 text-center"
+                >
+                  Abrir correo
+                </a>
               </div>
             )}
 

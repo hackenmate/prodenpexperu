@@ -3,15 +3,50 @@ import {SEO_ROUTES, SeoMetaConfig} from './data/seoRoutes';
 export {SEO_ROUTES};
 export type {SeoMetaConfig};
 
+export function getBasePath(): string {
+  const base = (import.meta.env.BASE_URL || '/').trim();
+  if (base === '/' || !base) return '';
+  return `/${base.replace(/^\/+|\/+$/g, '')}`;
+}
+
+export function assetUrl(path: string): string {
+  if (!path.startsWith('/')) return path;
+  const basePath = getBasePath();
+  if (!basePath || path.startsWith(`${basePath}/`)) return path;
+  return `${basePath}${path}`;
+}
+
+export function withBasePath(routePath: string): string {
+  const normalized = routePath.startsWith('/') ? routePath : `/${routePath}`;
+  const basePath = getBasePath();
+  if (!basePath) return normalized;
+  return normalized === '/' ? `${basePath}/` : `${basePath}${normalized}`;
+}
+
+export function stripBasePath(pathname: string): string {
+  const raw = pathname || '/';
+  const basePath = getBasePath();
+  let stripped = raw;
+  if (basePath && raw.startsWith(basePath)) {
+    stripped = raw.slice(basePath.length) || '/';
+  }
+  return stripped === '/' ? '/' : stripped.replace(/\/+$/, '');
+}
+
 export function getCanonicalBaseUrl(): string {
   const configured = (import.meta.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '');
   if (configured && configured.startsWith('http')) {
     return configured;
   }
-  return window.location.origin;
+  return `${window.location.origin}${getBasePath()}`;
 }
 
-export function updateDocumentSeo(meta: {title: string; description: string; path: string}) {
+export function updateDocumentSeo(meta: {
+  title: string;
+  description: string;
+  path: string;
+  indexable?: boolean;
+}) {
   document.title = meta.title;
   const canonicalUrl = `${getCanonicalBaseUrl()}${meta.path}`;
 
@@ -23,6 +58,12 @@ export function updateDocumentSeo(meta: {title: string; description: string; pat
   };
 
   setMeta('meta[name="description"]', meta.description);
+  setMeta(
+    'meta[name="robots"]',
+    meta.indexable === false
+      ? 'noindex, follow'
+      : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+  );
   setMeta('meta[property="og:title"]', meta.title);
   setMeta('meta[property="og:description"]', meta.description);
   setMeta('meta[property="og:url"]', canonicalUrl);
@@ -46,16 +87,28 @@ export function navigateToSeoRoute(
   const matched = SEO_ROUTES.find((r) => r.path === path) || SEO_ROUTES[0];
   const targetTitle = customMeta?.title || matched.title;
   const targetDesc = customMeta?.description || matched.description;
+  const fullBrowserPath = withBasePath(path);
 
-  if (window.location.pathname !== path) {
-    window.history.pushState({sectionId: sectionId || matched.sectionId}, targetTitle, path);
+  if (window.location.pathname !== fullBrowserPath) {
+    window.history.pushState(
+      {sectionId: sectionId || matched.sectionId},
+      targetTitle,
+      fullBrowserPath
+    );
+    window.dispatchEvent(new PopStateEvent('popstate'));
   }
 
   updateDocumentSeo({
     title: targetTitle,
     description: targetDesc,
     path,
+    indexable: matched.indexable,
   });
+
+  if (path === '/compartir') {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    return;
+  }
 
   const targetSectionId = sectionId || matched.sectionId;
   const el = document.getElementById(targetSectionId);

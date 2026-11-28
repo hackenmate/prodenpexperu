@@ -5,6 +5,7 @@ export interface SeoMetaConfig {
   description: string;
   changefreq: 'weekly' | 'monthly';
   priority: string;
+  indexable?: boolean;
 }
 
 export const SEO_ROUTES: SeoMetaConfig[] = [
@@ -115,5 +116,15 @@ export const SEO_ROUTES: SeoMetaConfig[] = [
       'Solicita cotización o consulta por ventas mayoristas, distribución y suministro a granel con PRODENPEX en Huayopata, Cusco, Perú.',
     changefreq: 'monthly',
     priority: '0.9',
+  },
+  {
+    path: '/compartir',
+    sectionId: 'compartir',
+    title: 'Compartir Enlace y Código QR | PRODENPEX – Fábrica de Té en Perú',
+    description:
+      'Comparte el enlace oficial y código QR de PRODENPEX por WhatsApp, correo o redes sociales.',
+    changefreq: 'monthly',
+    priority: '0.4',
+    indexable: false,
   },
 ];

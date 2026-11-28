@@ -5,8 +5,17 @@ import {CatalogSection} from './components/CatalogSection';
 import {ProductionAndOriginSection} from './components/ProductionAndOriginSection';
 import {BlogSection} from './components/BlogSection';
 import {ContactSection} from './components/ContactSection';
+import {SharePage} from './components/SharePage';
 import {COMPANY_CONFIG} from './data/companyConfig';
-import {navigateToSeoRoute, SEO_ROUTES, updateDocumentSeo} from './seo';
+import {SEED_BLOG_ARTICLES} from './data/blogSeed';
+import {
+  assetUrl,
+  navigateToSeoRoute,
+  SEO_ROUTES,
+  stripBasePath,
+  updateDocumentSeo,
+  withBasePath,
+} from './seo';
 import {BlogArticle, InquiryPurpose, TeaLineId} from './types';
 
 const PeruTeaMapsSection = lazy(() =>
@@ -14,9 +23,11 @@ const PeruTeaMapsSection = lazy(() =>
 );
 
 export default function App() {
-  const [activePath, setActivePath] = useState<string>(() => window.location.pathname || '/');
+  const [activePath, setActivePath] = useState<string>(() =>
+    stripBasePath(window.location.pathname || '/')
+  );
   const [activeTeaLine, setActiveTeaLine] = useState<TeaLineId>('te-verde');
-  const [articles, setArticles] = useState<BlogArticle[]>([]);
+  const [articles, setArticles] = useState<BlogArticle[]>(SEED_BLOG_ARTICLES);
   const [selectedArticleSlug, setSelectedArticleSlug] = useState<string | null>(null);
   const [quotaExceeded, setQuotaExceeded] = useState(false);
 
@@ -32,12 +43,18 @@ export default function App() {
     return () => window.removeEventListener('gmp-quota-exceeded', onQuota);
   }, []);
 
-  // Load Blog articles from backend
+  // Load Blog articles from backend (falls back silently to SEED_BLOG_ARTICLES on static GitHub Pages)
   useEffect(() => {
     fetch('/api/blog')
-      .then((res) => res.json())
+      .then((res) => {
+        const ct = res.headers.get('content-type') || '';
+        if (!res.ok || !ct.includes('application/json')) return null;
+        return res.json();
+      })
       .then((data) => {
-        if (Array.isArray(data?.articles)) setArticles(data.articles);
+        if (Array.isArray(data?.articles) && data.articles.length > 0) {
+          setArticles(data.articles);
+        }
       })
       .catch(() => {});
   }, []);
@@ -47,7 +64,7 @@ export default function App() {
   // Sync descriptive SEO routes and browser history
   useEffect(() => {
     const syncPath = (rawPath: string) => {
-      const path = rawPath === '/' ? '/' : rawPath.replace(/\/+$/, '');
+      const path = stripBasePath(rawPath || '/');
       setActivePath(path);
       if (path.startsWith('/blog-beneficios-te-peruano/')) {
         const slug = path.replace('/blog-beneficios-te-peruano/', '').trim();
@@ -72,10 +89,15 @@ export default function App() {
           title: route.title,
           description: route.description,
           path: route.path,
+          indexable: route.indexable,
         });
-        const target = document.getElementById(route.sectionId);
-        if (target && path !== '/') {
-          setTimeout(() => target.scrollIntoView({behavior: 'smooth'}), 120);
+        if (path !== '/compartir') {
+          setTimeout(() => {
+            const target = document.getElementById(route.sectionId);
+            if (target && path !== '/') {
+              target.scrollIntoView({behavior: 'smooth'});
+            }
+          }, 120);
         }
       } else {
         setIsUnknownRoute(true);
@@ -125,15 +147,35 @@ export default function App() {
 
   const handleCreateArticle = useCallback(
     async (payload: Omit<BlogArticle, 'slug' | 'publishedAt'>) => {
-      const res = await fetch('/api/blog', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      if (res.ok && data?.article) {
-        setArticles((prev) => [data.article, ...prev]);
+      try {
+        const res = await fetch('/api/blog', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(payload),
+        });
+        const ct = res.headers.get('content-type') || '';
+        if (res.ok && ct.includes('application/json')) {
+          const data = await res.json();
+          if (data?.article) {
+            setArticles((prev) => [data.article, ...prev]);
+            return;
+          }
+        }
+      } catch {
+        // Fallback to local state when deployed statically (e.g. GitHub Pages)
       }
+      const slugBase = payload.title
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+      const localArticle: BlogArticle = {
+        ...payload,
+        slug: `${slugBase || 'articulo'}-${Date.now().toString().slice(-4)}`,
+        publishedAt: 'Borrador local',
+      };
+      setArticles((prev) => [localArticle, ...prev]);
     },
     []
   );
@@ -161,6 +203,20 @@ export default function App() {
       <Navbar activePath={activePath} />
 
       <main className="flex-1">
+        {activePath === '/compartir' ? (
+          <SharePage
+            onSelectRoute={(path, sectionId) => {
+              setActivePath(path);
+              navigateToSeoRoute(path, sectionId);
+              if (path !== '/compartir') {
+                setTimeout(() => {
+                  document.getElementById(sectionId)?.scrollIntoView({behavior: 'smooth'});
+                }, 100);
+              }
+            }}
+          />
+        ) : (
+          <>
         {isUnknownRoute && (
           <div
             role="alert"
@@ -188,7 +244,7 @@ export default function App() {
           className="relative min-h-[600px] lg:min-h-[680px] flex items-center bg-[#092808] text-white overflow-hidden"
         >
           <img
-            src="/assets/optimized/hero_peru_tea_plantation.webp"
+            src={assetUrl('/assets/optimized/hero_peru_tea_plantation.webp')}
             alt="Plantaciones de té en las montañas de Huayopata, Cusco, Perú"
             width={1376}
             height={768}
@@ -259,7 +315,7 @@ export default function App() {
             <div className="lg:col-span-4 flex lg:justify-end">
               <div className="bg-[#092808]/85 backdrop-blur-sm border border-[#EAC100]/45 p-4 max-w-[260px] w-full shadow-2xl">
                 <img
-                  src="/assets/optimized/prodenpex-logo.webp"
+                  src={assetUrl('/assets/optimized/prodenpex-logo.webp')}
                   alt="Té Mar PRODENPEX - Green Tea, Black Tea, Iced Tea"
                   width={512}
                   height={512}
@@ -324,7 +380,7 @@ export default function App() {
         <div className="bg-[#FAF7EB] pb-14 px-6 flex justify-center">
           <div className="bg-white px-6 py-4 rounded-xl shadow-lg border border-[#0B2909]/10 transition-transform duration-200 hover:-translate-y-1">
             <img
-              src="/assets/optimized/iso-sticker.webp"
+              src={assetUrl('/assets/optimized/iso-sticker.webp')}
               alt="Certificado ISO 9001:2015"
               width={600}
               height={231}
@@ -335,6 +391,8 @@ export default function App() {
             />
           </div>
         </div>
+          </>
+        )}
       </main>
 
       {/* FOOTER */}
@@ -343,7 +401,7 @@ export default function App() {
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
             <div className="flex items-center gap-3">
               <img
-                src="/assets/optimized/prodenpex-logo.webp"
+                src={assetUrl('/assets/optimized/prodenpex-logo.webp')}
                 alt="Logo PRODENPEX Té Mar"
                 width={40}
                 height={40}
@@ -369,7 +427,7 @@ export default function App() {
               {SEO_ROUTES.slice(1).map((route) => (
                 <a
                   key={route.path}
-                  href={route.path}
+                  href={withBasePath(route.path)}
                   onClick={(e) => {
                     e.preventDefault();
                     navigateToSeoRoute(route.path, route.sectionId);
@@ -379,13 +437,13 @@ export default function App() {
                   {route.path.replace('/', '').replace(/\//g, ' · ').replace(/-/g, ' ')}
                 </a>
               ))}
-              <a href="/sitemap.xml" className="hover:text-[#EAC100] transition-colors">
+              <a href={withBasePath('/sitemap.xml')} className="hover:text-[#EAC100] transition-colors">
                 sitemap.xml
               </a>
             </nav>
 
             <a
-              href="/"
+              href={withBasePath('/')}
               onClick={(e) => {
                 e.preventDefault();
                 navigateToSeoRoute('/', 'inicio');
