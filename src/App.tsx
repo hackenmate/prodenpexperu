@@ -1,13 +1,8 @@
-import {lazy, Suspense, useCallback, useEffect, useRef, useState} from 'react';
-import {ArrowDown, ArrowUpRight, Pause, Play} from 'lucide-react';
-import {
-  motion,
-  MotionConfig,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from 'motion/react';
+import {lazy, Suspense, useEffect, useRef, useState} from 'react';
+import {ArrowUpRight} from 'lucide-react';
+import {motion, MotionConfig} from 'motion/react';
 import {Navbar} from './components/Navbar';
+import {HeroPortada} from './components/HeroPortada';
 import {CatalogSection} from './components/CatalogSection';
 import {ProductionAndOriginSection} from './components/ProductionAndOriginSection';
 import {BlogSection} from './components/BlogSection';
@@ -21,12 +16,11 @@ import {
   isStaticHosting,
   navigateToSeoRoute,
   SEO_ROUTES,
-  slugifySpanish,
   stripBasePath,
   updateDocumentSeo,
   withBasePath,
 } from './seo';
-import {BlogArticle, InquiryPurpose, TeaLineId} from './types';
+import {BlogArticle, TeaLineId} from './types';
 
 const PeruTeaMapsSection = lazy(() =>
   import('./components/PeruTeaMapsSection').then((m) => ({default: m.PeruTeaMapsSection}))
@@ -40,54 +34,6 @@ export default function App() {
   const [articles, setArticles] = useState<BlogArticle[]>(SEED_BLOG_ARTICLES);
   const [selectedArticleSlug, setSelectedArticleSlug] = useState<string | null>(null);
   const [quotaExceeded, setQuotaExceeded] = useState(false);
-
-  const heroRef = useRef<HTMLElement | null>(null);
-  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
-  const prefersReducedMotion = useReducedMotion();
-  const [isHeroVideoReady, setIsHeroVideoReady] = useState(false);
-  const [isHeroVideoPlaying, setIsHeroVideoPlaying] = useState(true);
-
-  const {scrollYProgress: heroScrollProgress} = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-  const heroBgY = useTransform(heroScrollProgress, [0, 1], ['0%', '14%']);
-  const heroBgScale = useTransform(heroScrollProgress, [0, 1], [1.04, 1.12]);
-
-  useEffect(() => {
-    const videoEl = heroVideoRef.current;
-    if (!videoEl) return;
-    if (prefersReducedMotion) {
-      videoEl.pause();
-      setIsHeroVideoPlaying(false);
-      return;
-    }
-    const playPromise = videoEl.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise
-        .then(() => setIsHeroVideoPlaying(true))
-        .catch(() => setIsHeroVideoPlaying(false));
-    }
-  }, [prefersReducedMotion]);
-
-  const toggleHeroVideo = useCallback(() => {
-    const videoEl = heroVideoRef.current;
-    if (!videoEl) return;
-    if (videoEl.paused) {
-      videoEl
-        .play()
-        .then(() => setIsHeroVideoPlaying(true))
-        .catch(() => {});
-    } else {
-      videoEl.pause();
-      setIsHeroVideoPlaying(false);
-    }
-  }, []);
-
-  // Contact form prefill state from Catalog / Markets / Maps actions
-  const [prefilledPurpose, setPrefilledPurpose] = useState<InquiryPurpose>('Solicitar cotización');
-  const [prefilledProduct, setPrefilledProduct] = useState<string>('Línea de té verde');
-  const [prefilledMarket, setPrefilledMarket] = useState<string>('Perú');
 
   // Google Maps Demo-Key quota defense listener
   useEffect(() => {
@@ -195,56 +141,6 @@ export default function App() {
     }
   }, [selectedArticleSlug, articles]);
 
-  const handleInquireFromCatalog = useCallback(
-    (productName: string, purpose: InquiryPurpose) => {
-      setPrefilledProduct(productName);
-      setPrefilledPurpose(purpose);
-      navigateToSeoRoute('/contacto', 'contacto');
-    },
-    []
-  );
-
-  const handleCommercialAction = useCallback(
-    (purpose: InquiryPurpose, productHint?: string) => {
-      setPrefilledPurpose(purpose);
-      if (productHint) setPrefilledProduct(productHint);
-      navigateToSeoRoute('/contacto', 'contacto');
-    },
-    []
-  );
-
-  const handleCreateArticle = useCallback(
-    async (payload: Omit<BlogArticle, 'slug' | 'publishedAt'>) => {
-      if (!isStaticHosting()) {
-        try {
-          const res = await fetch('/api/blog', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify(payload),
-          });
-          const ct = res.headers.get('content-type') || '';
-          if (res.ok && ct.includes('application/json')) {
-            const data = await res.json();
-            if (data?.article) {
-              setArticles((prev) => [data.article, ...prev]);
-              return;
-            }
-          }
-        } catch {
-          // Fallback to local state when deployed statically
-        }
-      }
-      const slugBase = slugifySpanish(payload.title);
-      const localArticle: BlogArticle = {
-        ...payload,
-        slug: `${slugBase || 'articulo'}-${Date.now().toString().slice(-4)}`,
-        publishedAt: 'Borrador local',
-      };
-      setArticles((prev) => [localArticle, ...prev]);
-    },
-    []
-  );
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-[#FAF7EB] text-[#0B2909]">
@@ -310,218 +206,17 @@ export default function App() {
                   </div>
                 )}
 
-                {/* 1. HERO SECTION (Instant LCP base + smooth cross-fade into harvesting video, cinematic grading, parallax & editorial controls) */}
-                <section
-                  ref={heroRef}
-                  id="inicio"
-                  aria-labelledby="hero-heading"
-                  className="relative min-h-[520px] lg:min-h-[580px] flex items-center bg-[#092808] text-white overflow-hidden"
-                >
-                  <motion.div
-                    style={{y: heroBgY, scale: heroBgScale}}
-                    className="absolute inset-0 pointer-events-none origin-center will-change-transform"
-                    aria-hidden="true"
-                  >
-                    {/* Instant LCP fallback layer while video buffers or when paused */}
-                    <img
-                      src={assetUrl('/assets/optimized/hero_peru_tea_plantation.webp')}
-                      alt="Plantaciones y cosecha de té en Huayopata, Cusco, Perú"
-                      width={1376}
-                      height={768}
-                      fetchPriority="high"
-                      decoding="sync"
-                      className="w-full h-full object-cover object-center brightness-[0.9] contrast-[1.06] saturate-[1.08]"
-                      referrerPolicy="no-referrer"
-                    />
-
-                    {/* Ambient Harvesting Video Layer */}
-                    <video
-                      ref={heroVideoRef}
-                      src={assetUrl('/assets/aistudio/gemini_generated_video_4ce4c131_54f4af13.mp4')}
-                      poster={assetUrl('/assets/optimized/hero_peru_tea_plantation.webp')}
-                      autoPlay={!prefersReducedMotion}
-                      loop
-                      muted
-                      playsInline
-                      preload="auto"
-                      onCanPlay={() => setIsHeroVideoReady(true)}
-                      onLoadedData={() => setIsHeroVideoReady(true)}
-                      className={`absolute inset-0 w-full h-full object-cover object-[58%_35%] brightness-[0.92] contrast-[1.08] saturate-[1.12] transition-opacity duration-700 ease-out ${
-                        isHeroVideoReady ? 'opacity-100' : 'opacity-0'
-                      }`}
-                    />
-                  </motion.div>
-
-                  {/* Multi-layer Cinematic Scrims: Editorial Contrast + Sunlit Gold Rim Glow */}
-                  <div
-                    className="absolute inset-0 bg-gradient-to-r from-[#061C05]/92 via-[#061C05]/58 to-[#061C05]/18 pointer-events-none"
-                    aria-hidden="true"
-                  />
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t from-[#061C05]/80 via-transparent to-[#061C05]/45 pointer-events-none"
-                    aria-hidden="true"
-                  />
-                  <div
-                    className="absolute inset-0 pointer-events-none"
-                    style={{
-                      background:
-                        'radial-gradient(ellipse at 74% 24%, rgba(234, 193, 0, 0.16) 0%, rgba(30, 93, 12, 0.08) 42%, transparent 72%)',
-                    }}
-                    aria-hidden="true"
-                  />
-
-                  {/* Subtle Editorial Video Playback Control */}
-                  <button
-                    type="button"
-                    onClick={toggleHeroVideo}
-                    aria-label={isHeroVideoPlaying ? 'Pausar video de cosecha' : 'Reproducir video de cosecha'}
-                    className="absolute bottom-5 right-6 md:right-10 z-20 inline-flex items-center gap-2 px-3 py-1.5 bg-[#092808]/75 backdrop-blur-sm border border-white/20 text-[11px] font-semibold uppercase tracking-wider text-white/85 hover:text-[#EAC100] hover:border-[#EAC100]/60 transition-colors cursor-pointer"
-                  >
-                    {isHeroVideoPlaying ? (
-                      <>
-                        <Pause className="w-3.5 h-3.5 text-[#EAC100]" aria-hidden="true" />
-                        <span>Pausar fondo</span>
-                      </>
-                    ) : (
-                      <>
-                        <Play className="w-3.5 h-3.5 text-[#EAC100]" aria-hidden="true" />
-                        <span>Reproducir fondo</span>
-                      </>
-                    )}
-                  </button>
-
-                  <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-10 py-14 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <div className="lg:col-span-8">
-                      <motion.div
-                        initial={{opacity: 0, x: -16}}
-                        animate={{opacity: 1, x: 0}}
-                        transition={{duration: 0.45, ease: SLIDE_EASE}}
-                        className="flex items-center gap-3 mb-5"
-                      >
-                        <motion.span
-                          initial={{scaleX: 0}}
-                          animate={{scaleX: 1}}
-                          transition={{duration: 0.5, ease: SLIDE_EASE}}
-                          className="w-8 h-[2px] bg-[#EAC100] origin-left"
-                          aria-hidden="true"
-                        />
-                        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#EAC100]">
-                          Fábrica de té en Perú · Huayopata, Cusco
-                        </span>
-                      </motion.div>
-
-                      <h1
-                        id="hero-heading"
-                        className="font-display font-extrabold uppercase tracking-tight leading-[0.92] text-white"
-                        style={{fontSize: 'clamp(3.25rem, 6.5vw, 5.75rem)'}}
-                      >
-                        <motion.span
-                          initial={{opacity: 0, y: 20}}
-                          animate={{opacity: 1, y: 0}}
-                          transition={{duration: 0.45, delay: 0.06, ease: SLIDE_EASE}}
-                          className="block"
-                        >
-                          DESDE
-                        </motion.span>
-                        <motion.span
-                          initial={{opacity: 0, y: 20}}
-                          animate={{opacity: 1, y: 0}}
-                          transition={{duration: 0.45, delay: 0.14, ease: SLIDE_EASE}}
-                          className="block"
-                        >
-                          PERÚ,
-                        </motion.span>
-                        <motion.span
-                          initial={{opacity: 0, y: 20}}
-                          animate={{opacity: 1, y: 0}}
-                          transition={{duration: 0.45, delay: 0.22, ease: SLIDE_EASE}}
-                          className="block text-[#EAC100]"
-                        >
-                          AL MUNDO.
-                        </motion.span>
-                      </h1>
-
-                      <motion.p
-                        initial={{opacity: 0, y: 16}}
-                        animate={{opacity: 1, y: 0}}
-                        transition={{duration: 0.48, delay: 0.28, ease: SLIDE_EASE}}
-                        className="mt-5 text-base md:text-lg text-white/90 max-w-md leading-relaxed"
-                      >
-                        Procesamiento, fabricación y envasado de té verde, té negro e infusiones en
-                        Huayopata, Cusco.
-                      </motion.p>
-
-                      <motion.div
-                        initial={{opacity: 0, y: 14}}
-                        animate={{opacity: 1, y: 0}}
-                        transition={{duration: 0.45, delay: 0.34, ease: SLIDE_EASE}}
-                        className="mt-10 flex flex-wrap items-center gap-6"
-                      >
-                        <motion.a
-                          whileHover={{y: -1}}
-                          href="/nosotros"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            navigateToSeoRoute('/nosotros', 'nosotros');
-                          }}
-                          className="inline-flex items-center gap-2 text-sm font-semibold text-white border-b border-white/50 pb-1.5 hover:text-[#EAC100] hover:border-[#EAC100] transition-colors"
-                        >
-                          <span>Nuestra historia</span>
-                          <ArrowDown className="w-4 h-4" aria-hidden="true" />
-                        </motion.a>
-
-                        <motion.a
-                          whileHover={{y: -2}}
-                          whileTap={{scale: 0.98}}
-                          href="/productos"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            navigateToSeoRoute('/productos', 'productos');
-                          }}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#EAC100] text-[#092808] text-sm font-bold hover:bg-[#f6cf1a] transition-colors"
-                        >
-                          <span>Ver catálogo histórico</span>
-                          <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                        </motion.a>
-                      </motion.div>
-                    </div>
-
-                    {/* Official Page Brand Seal / Logo Card */}
-                    <div className="lg:col-span-4 flex lg:justify-end">
-                      <motion.div
-                        initial={{opacity: 0, y: 20, scale: 0.96}}
-                        animate={{opacity: 1, y: 0, scale: 1}}
-                        transition={{duration: 0.55, delay: 0.2, ease: SLIDE_EASE}}
-                        whileHover={{y: -4}}
-                        className="bg-[#092808]/85 backdrop-blur-sm border border-[#EAC100]/45 p-4 max-w-[260px] w-full shadow-2xl"
-                      >
-                        <img
-                          src={assetUrl('/assets/optimized/prodenpex-logo.webp')}
-                          alt="Té Mar PRODENPEX - Green Tea, Black Tea, Iced Tea"
-                          width={512}
-                          height={512}
-                          decoding="async"
-                          className="w-full aspect-square object-cover"
-                          referrerPolicy="no-referrer"
-                        />
-                        <div className="pt-3 flex items-center justify-between text-[11px] uppercase tracking-wider text-white/80">
-                          <span>{COMPANY_CONFIG.tradeName}</span>
-                          <span className="text-[#EAC100] font-semibold">Huayopata · Cusco</span>
-                        </div>
-                      </motion.div>
-                    </div>
-                  </div>
-                </section>
+                {/* 1. HERO PORTADA (Video de entrada + animación del logo hacia el costado superior derecho) */}
+                <HeroPortada />
 
                 {/* 2. CATÁLOGO HISTÓRICO DE PRODUCTOS */}
                 <CatalogSection
                   activeLine={activeTeaLine}
                   onSelectLine={setActiveTeaLine}
-                  onInquireProduct={handleInquireFromCatalog}
                 />
 
                 {/* 3. NOSOTROS, ORIGEN HUAYOPATA, PRODUCCIÓN INDUSTRIAL Y MERCADOS */}
-                <ProductionAndOriginSection onCommercialAction={handleCommercialAction} />
+                <ProductionAndOriginSection />
 
                 {/* 4. MAPA INTERACTIVO EN GOOGLE MAPS (Fábrica De Té Yanayaco - Huayopata, Cusco) */}
                 <Suspense
@@ -537,9 +232,7 @@ export default function App() {
                     </section>
                   }
                 >
-                  <PeruTeaMapsSection
-                    onSelectLocationForQuote={(locationLabel) => setPrefilledMarket(locationLabel)}
-                  />
+                  <PeruTeaMapsSection />
                 </Suspense>
 
                 {/* 5. BLOG SOBRE BENEFICIOS DEL TÉ PERUANO */}
@@ -547,23 +240,22 @@ export default function App() {
                   articles={articles}
                   selectedSlug={selectedArticleSlug}
                   onSelectArticle={(art) => setSelectedArticleSlug(art ? art.slug : null)}
-                  onCreateArticle={handleCreateArticle}
                 />
 
-                {/* 6. CONTACTO EMPRESARIAL Y SOLICITUD DE COTIZACIÓN */}
-                <ContactSection
-                  prefilledPurpose={prefilledPurpose}
-                  prefilledProduct={prefilledProduct}
-                  prefilledMarket={prefilledMarket}
-                />
+                {/* 6. CONTACTO EMPRESARIAL */}
+                <ContactSection />
 
                 {/* Sticker flotante del certificado debajo de Contacto */}
                 <SlideReveal direction="zoom" className="bg-[#FAF7EB] pt-0 pb-8 px-6 flex justify-center">
                   <motion.div
-                    whileHover={{y: -4, scale: 1.02}}
+                    whileHover={{y: -4, scale: 1.025}}
                     transition={{duration: 0.22, ease: SLIDE_EASE}}
-                    className="bg-white px-6 py-4 rounded-xl shadow-lg border border-[#0B2909]/10"
+                    className="relative overflow-hidden px-7 py-4.5 rounded-xl border border-slate-400/75 ring-1 ring-inset ring-white/85 bg-[linear-gradient(135deg,#d7dee6_0%,#f8fafc_20%,#b4c0cc_44%,#ffffff_53%,#cdd6e0_76%,#98a4b3_100%)] shadow-[0_12px_28px_-8px_rgba(15,23,42,0.28),inset_0_1px_1px_rgba(255,255,255,0.95)]"
                   >
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/55 via-transparent to-slate-500/15"
+                    />
                     <img
                       src={assetUrl('/assets/optimized/iso-sticker.webp')}
                       alt="Certificado ISO 9001:2015"
@@ -571,8 +263,20 @@ export default function App() {
                       height={231}
                       loading="lazy"
                       decoding="async"
-                      className="h-20 md:h-24 w-auto object-contain"
+                      className="relative z-10 h-20 md:h-24 w-auto object-contain mix-blend-multiply grayscale contrast-[1.22] brightness-[0.96] drop-shadow-[0_1px_0_rgba(255,255,255,0.85)]"
                       referrerPolicy="no-referrer"
+                    />
+                    <motion.div
+                      aria-hidden="true"
+                      initial={{x: '-140%'}}
+                      animate={{x: '240%'}}
+                      transition={{
+                        repeat: Infinity,
+                        repeatDelay: 3,
+                        duration: 1.5,
+                        ease: 'easeInOut',
+                      }}
+                      className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/2 z-20 skew-x-[-24deg] bg-gradient-to-r from-transparent via-white/75 to-transparent"
                     />
                   </motion.div>
                 </SlideReveal>

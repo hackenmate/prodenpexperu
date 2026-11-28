@@ -1,11 +1,11 @@
 import React, {useEffect, useMemo, useState} from 'react';
-import {ArrowUpRight, EyeOff, FileText, Info, Maximize2, X} from 'lucide-react';
+import {ArrowUpRight, Info, Maximize2, X} from 'lucide-react';
 import {AnimatePresence, motion} from 'motion/react';
 import {HISTORICAL_PRODUCTS, PRODUCT_LINES} from '../data/catalog';
 import {assetUrl, navigateToSeoRoute, withBasePath} from '../seo';
-import {HistoricalProduct, InquiryPurpose, TeaLineId} from '../types';
+import {HistoricalProduct, TeaLineId} from '../types';
 import {
-  FichaToggleButton,
+  handleKeyActivate,
   SLIDE_EASE,
   SlideReveal,
   SlideStaggerGrid,
@@ -15,13 +15,6 @@ import {
 interface CatalogSectionProps {
   activeLine: TeaLineId;
   onSelectLine: (line: TeaLineId) => void;
-  onInquireProduct: (productName: string, purpose: InquiryPurpose) => void;
-}
-
-function getInquiryPurpose(productName: string): InquiryPurpose {
-  return productName.toLowerCase().includes('granel')
-    ? 'Consultar por ventas mayoristas'
-    : 'Solicitar cotización';
 }
 
 const ProductSpecsBody: React.FC<{
@@ -75,7 +68,6 @@ const ProductSpecsBody: React.FC<{
 export const CatalogSection: React.FC<CatalogSectionProps> = ({
   activeLine,
   onSelectLine,
-  onInquireProduct,
 }) => {
   const [selectedProduct, setSelectedProduct] = useState<HistoricalProduct | null>(null);
   const [expandedProductIds, setExpandedProductIds] = useState<Record<string, boolean>>({});
@@ -223,22 +215,19 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                 animate={{opacity: 1, x: 0}}
                 exit={{opacity: 0, x: 14}}
                 transition={{duration: 0.22, ease: SLIDE_EASE}}
+                role="button"
+                tabIndex={0}
+                aria-expanded={showLineDetails}
+                onClick={() => setShowLineDetails((prev) => !prev)}
+                onKeyDown={(e) => handleKeyActivate(e, () => setShowLineDetails((prev) => !prev))}
+                className="cursor-pointer group select-none"
               >
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#1E5D0C]">
                   {currentLineMeta.numberLabel} · {currentLineMeta.subtitle}
                 </p>
-                <div className="flex flex-wrap items-center gap-4 mt-1">
-                  <h3 className="font-display text-3xl md:text-4xl font-extrabold uppercase text-[#092808]">
-                    {currentLineMeta.name}
-                  </h3>
-                  <FichaToggleButton
-                    isOpen={showLineDetails}
-                    onToggle={() => setShowLineDetails((prev) => !prev)}
-                    openLabel="Ver ficha de línea"
-                    closeLabel="Ocultar ficha de línea"
-                    variant="link-green"
-                  />
-                </div>
+                <h3 className="font-display text-3xl md:text-4xl font-extrabold uppercase text-[#092808] group-hover:text-[#1E5D0C] transition-colors mt-1">
+                  {currentLineMeta.name}
+                </h3>
               </motion.div>
             </AnimatePresence>
 
@@ -301,7 +290,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             )}
           </AnimatePresence>
 
-          {/* Animated Slide Grid: Compact Title+Subtitle at rest, Card-Swap Transition on "Ver ficha" */}
+          {/* Animated Slide Grid: Compact Title+Subtitle at rest, Card-Swap Transition on click */}
           <AnimatePresence mode="wait">
             <motion.div
               key={activeLine}
@@ -321,7 +310,12 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                     animate={{opacity: 1, y: 0}}
                     transition={{duration: 0.32, delay: idx * 0.05, ease: SLIDE_EASE}}
                     whileHover={{y: -4}}
-                    className={`group border flex flex-col justify-between overflow-hidden transition-all ${
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={isExpanded}
+                    onClick={() => toggleProductFicha(product.id)}
+                    onKeyDown={(e) => handleKeyActivate(e, () => toggleProductFicha(product.id))}
+                    className={`group border flex flex-col justify-between overflow-hidden transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5D0C] ${
                       isExpanded
                         ? 'border-[#092808] bg-[#092808] text-white shadow-lg'
                         : 'border-[#0B2909]/12 bg-[#FAF7EB]/40 text-[#0B2909] hover:border-[#1E5D0C] hover:shadow-md'
@@ -337,50 +331,26 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                           transition={{duration: 0.24, ease: SLIDE_EASE}}
                           className="flex-1 flex flex-col justify-between"
                         >
-                          <div>
-                            <div className="aspect-[4/3] w-full overflow-hidden bg-[#092808]/10">
-                              <img
-                                src={assetUrl(product.image)}
-                                alt={`${product.name} – PRODENPEX`}
-                                width={1200}
-                                height={896}
-                                loading="lazy"
-                                decoding="async"
-                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                                referrerPolicy="no-referrer"
-                              />
-                            </div>
-
-                            <div className="p-4 pb-3">
-                              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1E5D0C]">
-                                {product.availabilityLabel}
-                              </p>
-                              <h4 className="font-display text-2xl font-bold uppercase text-[#092808] mt-0.5 leading-tight">
-                                {product.name}
-                              </h4>
-                            </div>
+                          <div className="aspect-[4/3] w-full overflow-hidden bg-[#092808]/10">
+                            <img
+                              src={assetUrl(product.image)}
+                              alt={`${product.name} – PRODENPEX`}
+                              width={1200}
+                              height={896}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                              referrerPolicy="no-referrer"
+                            />
                           </div>
 
-                          <div className="px-4 pb-4 pt-1 flex items-center justify-between gap-2">
-                            <motion.button
-                              whileTap={{scale: 0.98}}
-                              type="button"
-                              onClick={() => toggleProductFicha(product.id)}
-                              className="flex-1 py-2.5 px-4 bg-[#092808] text-[#EAC100] text-xs font-bold uppercase tracking-wider hover:bg-[#1E5D0C] hover:text-white transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
-                            >
-                              <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                              <span>Ver ficha</span>
-                            </motion.button>
-                            <motion.button
-                              whileTap={{scale: 0.98}}
-                              type="button"
-                              onClick={() =>
-                                onInquireProduct(product.name, getInquiryPurpose(product.name))
-                              }
-                              className="py-2.5 px-3.5 border border-[#092808]/25 text-xs font-semibold text-[#092808] hover:border-[#092808] transition-colors cursor-pointer"
-                            >
-                              Consultar
-                            </motion.button>
+                          <div className="p-4">
+                            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1E5D0C]">
+                              {product.availabilityLabel}
+                            </p>
+                            <h4 className="font-display text-2xl font-bold uppercase text-[#092808] mt-0.5 leading-tight">
+                              {product.name}
+                            </h4>
                           </div>
                         </motion.div>
                       ) : (
@@ -402,40 +372,48 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                                   {product.name}
                                 </h4>
                               </div>
-                              <button
-                                type="button"
-                                onClick={() => setSelectedProduct(product)}
-                                title="Ampliar ficha en ventana"
-                                aria-label={`Ampliar ficha de ${product.name}`}
-                                className="p-1.5 text-white/75 hover:text-[#EAC100] transition-colors cursor-pointer shrink-0"
-                              >
-                                <Maximize2 className="w-4 h-4" aria-hidden="true" />
-                              </button>
+                              <div className="flex items-center gap-1 shrink-0">
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setSelectedProduct(product);
+                                  }}
+                                  title="Ampliar"
+                                  aria-label={`Ampliar detalle de ${product.name}`}
+                                  className="p-1.5 text-white/75 hover:text-[#EAC100] transition-colors cursor-pointer"
+                                >
+                                  <Maximize2 className="w-4 h-4" aria-hidden="true" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    toggleProductFicha(product.id);
+                                  }}
+                                  aria-label={`Cerrar detalle de ${product.name}`}
+                                  className="p-1.5 text-white/75 hover:text-[#EAC100] transition-colors cursor-pointer"
+                                >
+                                  <X className="w-4 h-4" aria-hidden="true" />
+                                </button>
+                              </div>
                             </div>
 
                             <ProductSpecsBody product={product} tone="dark" />
                           </div>
 
-                          <div className="pt-4 mt-4 border-t border-white/15 flex items-center justify-between gap-2">
-                            <motion.button
-                              whileTap={{scale: 0.98}}
+                          <div className="pt-3 mt-4 border-t border-white/15 flex items-center justify-between text-xs">
+                            <button
                               type="button"
-                              onClick={() =>
-                                onInquireProduct(product.name, getInquiryPurpose(product.name))
-                              }
-                              className="flex-1 py-2.5 px-3 bg-[#EAC100] text-[#092808] text-xs font-bold uppercase tracking-wider hover:bg-[#f6cf1a] transition-colors text-center cursor-pointer"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                navigateToSeoRoute('/contacto', 'contacto');
+                              }}
+                              className="inline-flex items-center gap-1 font-semibold text-[#EAC100] hover:text-white transition-colors cursor-pointer"
                             >
-                              Consultar
-                            </motion.button>
-                            <motion.button
-                              whileTap={{scale: 0.98}}
-                              type="button"
-                              onClick={() => toggleProductFicha(product.id)}
-                              className="py-2.5 px-3 border border-white/30 text-xs font-semibold text-white hover:border-[#EAC100] hover:text-[#EAC100] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-                            >
-                              <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
-                              <span>Cerrar ficha</span>
-                            </motion.button>
+                              <span>Solicitar información</span>
+                              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            </button>
                           </div>
                         </motion.div>
                       )}
@@ -506,19 +484,18 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                   </h3>
                   <ProductSpecsBody product={selectedProduct} tone="light" />
 
-                  <div className="pt-2">
-                    <motion.button
-                      whileTap={{scale: 0.98}}
+                  <div className="pt-3 border-t border-[#0B2909]/10">
+                    <button
                       type="button"
                       onClick={() => {
-                        const productName = selectedProduct.name;
                         setSelectedProduct(null);
-                        onInquireProduct(productName, getInquiryPurpose(productName));
+                        navigateToSeoRoute('/contacto', 'contacto');
                       }}
-                      className="w-full py-3 bg-[#092808] text-[#EAC100] text-xs font-bold hover:bg-[#1E5D0C] hover:text-white transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E5D0C] hover:text-[#092808] transition-colors cursor-pointer"
                     >
-                      Consultar sobre {selectedProduct.name}
-                    </motion.button>
+                      <span>Solicitar información sobre {selectedProduct.name}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
                   </div>
                 </div>
               </div>

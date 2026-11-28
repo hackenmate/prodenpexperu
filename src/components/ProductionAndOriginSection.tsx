@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useRef, useState} from 'react';
 import {
   ArrowUpRight,
   Camera,
@@ -8,27 +8,41 @@ import {
   Globe2,
   MapPin,
   Mountain,
+  Pause,
+  Play,
   Store,
 } from 'lucide-react';
-import {AnimatePresence, motion} from 'motion/react';
+import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {COMPANY_CONFIG, PRODUCTION_AREAS} from '../data/companyConfig';
 import {assetUrl, navigateToSeoRoute, withBasePath} from '../seo';
-import {InquiryPurpose} from '../types';
 import {
-  FichaToggleButton,
+  handleKeyActivate,
   SLIDE_EASE,
   SlideReveal,
   SlideStaggerGrid,
   SlideStaggerItem,
 } from './MotionPrimitives';
 
-interface ProductionAndOriginSectionProps {
-  onCommercialAction: (purpose: InquiryPurpose, productHint?: string) => void;
-}
+export const ProductionAndOriginSection: React.FC = () => {
+  const prefersReducedMotion = useReducedMotion();
+  const harvestVideoRef = useRef<HTMLVideoElement | null>(null);
+  const [isHarvestReady, setIsHarvestReady] = useState(false);
+  const [isHarvestPlaying, setIsHarvestPlaying] = useState(!prefersReducedMotion);
 
-export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProps> = ({
-  onCommercialAction,
-}) => {
+  const toggleHarvestVideo = () => {
+    const videoEl = harvestVideoRef.current;
+    if (!videoEl) return;
+    if (videoEl.paused) {
+      videoEl
+        .play()
+        .then(() => setIsHarvestPlaying(true))
+        .catch(() => {});
+    } else {
+      videoEl.pause();
+      setIsHarvestPlaying(false);
+    }
+  };
+
   const [selectedAreaId, setSelectedAreaId] = useState<string>(PRODUCTION_AREAS[0].id);
   const [showNosotrosFicha, setShowNosotrosFicha] = useState(false);
   const [showOrigenFicha, setShowOrigenFicha] = useState(false);
@@ -56,118 +70,150 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
         className="bg-[#092808] text-white overflow-hidden"
       >
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 items-stretch">
-          {/* Left 50%: Factory Conveyor Photo */}
+          {/* Left 50%: Secondary Huayopata Tea Harvesting Video Cluster */}
           <SlideReveal
             direction="left"
-            className="relative min-h-[280px] lg:min-h-[400px] overflow-hidden"
+            className="relative min-h-[300px] lg:min-h-[420px] overflow-hidden bg-[#061C05]"
           >
-            <motion.img
-              initial={{scale: 1.06}}
-              whileInView={{scale: 1}}
-              viewport={{once: true, amount: 0.15}}
-              transition={{duration: 0.85, ease: SLIDE_EASE}}
-              src={assetUrl('/assets/optimized/tea_factory_conveyor.webp')}
-              alt="Procesamiento de hojas de té en la planta industrial de PRODENPEX en Huayopata, Cusco"
-              width={1200}
-              height={896}
+            <img
+              src={assetUrl('/assets/optimized/hero_peru_tea_plantation.webp')}
+              alt="Cosecha de hojas de té en las plantaciones de PRODENPEX en Huayopata, Cusco"
+              width={1376}
+              height={768}
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover brightness-[0.98] contrast-[1.06] saturate-[1.08]"
               referrerPolicy="no-referrer"
             />
+            <video
+              ref={harvestVideoRef}
+              src={assetUrl('/assets/aistudio/gemini_generated_video_4ce4c131_54f4af13.mp4')}
+              poster={assetUrl('/assets/optimized/hero_peru_tea_plantation.webp')}
+              autoPlay={!prefersReducedMotion}
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              onCanPlay={() => setIsHarvestReady(true)}
+              onLoadedData={() => setIsHarvestReady(true)}
+              className={`absolute inset-0 w-full h-full object-cover brightness-[1.03] contrast-[1.08] saturate-[1.1] transition-opacity duration-700 ${
+                isHarvestReady ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
             <div
-              className="absolute inset-0 bg-gradient-to-t from-[#061C05]/85 via-transparent to-transparent"
+              className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#061C05]/85 via-[#061C05]/30 to-transparent pointer-events-none"
               aria-hidden="true"
             />
-            <div className="absolute bottom-6 left-7 right-7">
-              <p className="font-display text-xl md:text-2xl font-bold uppercase tracking-wide text-white">
-                EL TÉ ES NUESTRO OFICIO.
-              </p>
-              <p className="text-xs text-white/75 mt-1">
-                {COMPANY_CONFIG.location.shortAddress}
-              </p>
+            <div className="absolute bottom-6 left-7 right-7 flex items-end justify-between gap-4">
+              <div>
+                <p className="font-display text-xl md:text-2xl font-bold uppercase tracking-wide text-white">
+                  EL TÉ ES NUESTRO OFICIO.
+                </p>
+                <p className="text-xs text-white/80 mt-1">
+                  {COMPANY_CONFIG.location.shortAddress}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={toggleHarvestVideo}
+                aria-label={isHarvestPlaying ? 'Pausar video de cosecha' : 'Reproducir video de cosecha'}
+                className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-black/55 backdrop-blur-sm border border-white/25 text-[11px] font-semibold uppercase tracking-wider text-white hover:text-[#EAC100] hover:border-[#EAC100]/60 transition-colors cursor-pointer"
+              >
+                {isHarvestPlaying ? (
+                  <>
+                    <Pause className="w-3.5 h-3.5 text-[#EAC100]" aria-hidden="true" />
+                    <span>Pausar</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-3.5 h-3.5 text-[#EAC100]" aria-hidden="true" />
+                    <span>Reproducir</span>
+                  </>
+                )}
+              </button>
             </div>
           </SlideReveal>
 
-          {/* Right 50%: Title + Subtitle + Key Numbers + Expandable Ficha */}
+          {/* Right 50%: Click anywhere on panel to unfold history details */}
           <SlideReveal
             direction="right"
             className="p-7 sm:p-10 lg:p-12 flex flex-col justify-center"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#EAC100]">
-              Nosotros · Identidad e Historia
-            </p>
-            <h2
-              id="nosotros-heading"
-              className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight leading-[0.94] mt-2 text-balance"
+            <div
+              role="button"
+              tabIndex={0}
+              aria-expanded={showNosotrosFicha}
+              onClick={() => setShowNosotrosFicha((prev) => !prev)}
+              onKeyDown={(e) => handleKeyActivate(e, () => setShowNosotrosFicha((prev) => !prev))}
+              className="cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100]"
             >
-              TRADICIÓN FAMILIAR
-              <br />
-              EN <span className="text-[#EAC100]">HUAYOPATA.</span>
-            </h2>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#EAC100]">
+                Nosotros · Identidad e Historia
+              </p>
+              <h2
+                id="nosotros-heading"
+                className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight leading-[0.94] mt-2 text-balance"
+              >
+                TRADICIÓN FAMILIAR
+                <br />
+                EN <span className="text-[#EAC100]">HUAYOPATA.</span>
+              </h2>
 
-            <p className="mt-3 text-sm md:text-base text-white/80 max-w-md leading-relaxed">
-              Plantaciones propias tipo jardín y planta procesadora en La Convención, Cusco.
-            </p>
+              <p className="mt-3 text-sm md:text-base text-white/80 max-w-md leading-relaxed">
+                Plantaciones propias tipo jardín y planta procesadora en La Convención, Cusco.
+              </p>
 
-            <div className="mt-5 pt-5 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-5 items-start">
-              <div>
-                <span className="font-display text-4xl md:text-5xl font-extrabold text-[#EAC100] tabular-nums leading-none">
-                  80+
-                </span>
-                <p className="text-xs font-semibold text-white mt-1.5">
-                  Años de trayectoria familiar
-                </p>
+              <div className="mt-5 pt-5 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-5 items-start">
+                <div>
+                  <span className="font-display text-4xl md:text-5xl font-extrabold text-[#EAC100] tabular-nums leading-none">
+                    80+
+                  </span>
+                  <p className="text-xs font-semibold text-white mt-1.5">
+                    Años de trayectoria familiar
+                  </p>
+                </div>
+
+                <div className="border-t sm:border-t-0 sm:border-l border-white/15 pt-4 sm:pt-0 sm:pl-6">
+                  <p className="text-[11px] uppercase tracking-wider text-[#EAC100] font-semibold">
+                    RUC histórico
+                  </p>
+                  <p className="font-display text-3xl font-bold text-white tabular-nums mt-1">
+                    {COMPANY_CONFIG.historicalRuc.value}
+                  </p>
+                </div>
               </div>
 
-              <div className="border-t sm:border-t-0 sm:border-l border-white/15 pt-4 sm:pt-0 sm:pl-6">
-                <p className="text-[11px] uppercase tracking-wider text-[#EAC100] font-semibold">
-                  RUC histórico
-                </p>
-                <p className="font-display text-3xl font-bold text-white tabular-nums mt-1">
-                  {COMPANY_CONFIG.historicalRuc.value}
-                </p>
-              </div>
+              <AnimatePresence>
+                {showNosotrosFicha && (
+                  <motion.div
+                    initial={{opacity: 0, height: 0}}
+                    animate={{opacity: 1, height: 'auto'}}
+                    exit={{opacity: 0, height: 0}}
+                    transition={{duration: 0.3, ease: SLIDE_EASE}}
+                    className="overflow-hidden"
+                  >
+                    <div className="mt-5 pt-4 border-t border-white/15 space-y-3 text-xs md:text-sm text-white/80 leading-relaxed max-w-lg">
+                      <p>
+                        PRODENPEX es una fábrica de té en Perú dedicada al procesamiento,
+                        fabricación y envasado de productos derivados del té desde el sector Yanayaco
+                        Chico s/n, distrito de Huayopata, Cusco.
+                      </p>
+                      <ul className="space-y-1.5 list-disc list-inside text-white/75">
+                        {COMPANY_CONFIG.history.pillars.map((pillar, idx) => (
+                          <li key={idx}>{pillar}</li>
+                        ))}
+                      </ul>
+                      <p className="text-[11px] text-white/60">
+                        Referencia histórica de trayectoria familiar e identificación RUC sujetas a
+                        confirmación documental.
+                      </p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
-            <AnimatePresence>
-              {showNosotrosFicha && (
-                <motion.div
-                  initial={{opacity: 0, height: 0}}
-                  animate={{opacity: 1, height: 'auto'}}
-                  exit={{opacity: 0, height: 0}}
-                  transition={{duration: 0.3, ease: SLIDE_EASE}}
-                  className="overflow-hidden"
-                >
-                  <div className="mt-5 pt-4 border-t border-white/15 space-y-3 text-xs md:text-sm text-white/80 leading-relaxed max-w-lg">
-                    <p>
-                      PRODENPEX es una fábrica de té en Perú dedicada al procesamiento, fabricación y
-                      envasado de productos derivados del té desde el sector Yanayaco Chico s/n,
-                      distrito de Huayopata, Cusco.
-                    </p>
-                    <ul className="space-y-1.5 list-disc list-inside text-white/75">
-                      {COMPANY_CONFIG.history.pillars.map((pillar, idx) => (
-                        <li key={idx}>{pillar}</li>
-                      ))}
-                    </ul>
-                    <p className="text-[11px] text-white/60">
-                      Referencia histórica de trayectoria familiar e identificación RUC sujetas a
-                      confirmación documental.
-                    </p>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
             <div className="mt-6 flex flex-wrap items-center gap-6">
-              <FichaToggleButton
-                isOpen={showNosotrosFicha}
-                onToggle={() => setShowNosotrosFicha((prev) => !prev)}
-                openLabel="Ver ficha histórica"
-                closeLabel="Ocultar ficha"
-                variant="gold"
-              />
-
               <motion.a
                 whileHover={{x: 3}}
                 href={withBasePath('/origen-huayopata')}
@@ -204,50 +250,58 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-6">
             <SlideReveal direction="left" className="lg:col-span-6">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#1E5D0C]">
-                Provincia de La Convención · Región Cusco
-              </p>
-              <h2
-                id="origen-heading"
-                className="font-display font-extrabold uppercase leading-[0.88] tracking-tight text-[#092808] text-5xl sm:text-6xl md:text-7xl mt-2 text-balance"
+              <div
+                role="button"
+                tabIndex={0}
+                aria-expanded={showOrigenFicha}
+                onClick={() => setShowOrigenFicha((prev) => !prev)}
+                onKeyDown={(e) => handleKeyActivate(e, () => setShowOrigenFicha((prev) => !prev))}
+                className="cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#092808]"
               >
-                HUAYOPATA,
-                <br />
-                <span className="text-[#1E5D0C]">CUSCO.</span>
-              </h2>
-              <p className="mt-3 text-sm md:text-base font-medium text-[#092808]/85 max-w-md">
-                Sector Yanayaco Chico s/n · Ceja de selva cusqueña.
-              </p>
+                <p className="text-xs font-bold uppercase tracking-widest text-[#1E5D0C]">
+                  Provincia de La Convención · Región Cusco
+                </p>
+                <h2
+                  id="origen-heading"
+                  className="font-display font-extrabold uppercase leading-[0.88] tracking-tight text-[#092808] text-5xl sm:text-6xl md:text-7xl mt-2 text-balance"
+                >
+                  HUAYOPATA,
+                  <br />
+                  <span className="text-[#1E5D0C]">CUSCO.</span>
+                </h2>
+                <p className="mt-3 text-sm md:text-base font-medium text-[#092808]/85 max-w-md">
+                  Sector Yanayaco Chico s/n · Ceja de selva cusqueña.
+                </p>
 
-              <AnimatePresence>
-                {showOrigenFicha && (
-                  <motion.p
-                    initial={{opacity: 0, height: 0}}
-                    animate={{opacity: 1, height: 'auto'}}
-                    exit={{opacity: 0, height: 0}}
-                    transition={{duration: 0.28, ease: SLIDE_EASE}}
-                    className="overflow-hidden mt-3 text-sm text-[#092808]/90 max-w-lg leading-relaxed"
-                  >
-                    En el distrito de Huayopata —Sector Yanayaco Chico s/n— se desarrolla la actividad
-                    productiva de PRODENPEX, conectando el entorno agrícola de ceja de selva cusqueña
-                    con el procesamiento industrial del té peruano.
-                  </motion.p>
-                )}
-              </AnimatePresence>
-
-              <FichaToggleButton
-                isOpen={showOrigenFicha}
-                onToggle={() => setShowOrigenFicha((prev) => !prev)}
-                openLabel="Ver ficha de origen"
-                closeLabel="Ocultar ficha de origen"
-                variant="dark"
-                className="mt-5"
-              />
+                <AnimatePresence>
+                  {showOrigenFicha && (
+                    <motion.p
+                      initial={{opacity: 0, height: 0}}
+                      animate={{opacity: 1, height: 'auto'}}
+                      exit={{opacity: 0, height: 0}}
+                      transition={{duration: 0.28, ease: SLIDE_EASE}}
+                      className="overflow-hidden mt-3 text-sm text-[#092808]/90 max-w-lg leading-relaxed"
+                    >
+                      En el distrito de Huayopata —Sector Yanayaco Chico s/n— se desarrolla la
+                      actividad productiva de PRODENPEX, conectando el entorno agrícola de ceja de
+                      selva cusqueña con el procesamiento industrial del té peruano.
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+              </div>
             </SlideReveal>
 
             <SlideStaggerGrid className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <SlideStaggerItem>
-                <motion.div whileHover={{y: -3}} className="bg-[#092808] text-white p-5 h-full">
+                <motion.div
+                  whileHover={{y: -3}}
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={showOrigenFicha}
+                  onClick={() => setShowOrigenFicha((prev) => !prev)}
+                  onKeyDown={(e) => handleKeyActivate(e, () => setShowOrigenFicha((prev) => !prev))}
+                  className="bg-[#092808] text-white p-5 h-full cursor-pointer"
+                >
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-[#EAC100]">
                     Ubicación de planta
                   </p>
@@ -272,7 +326,12 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
               <SlideStaggerItem>
                 <motion.div
                   whileHover={{y: -3}}
-                  className="bg-white/70 border border-[#092808]/15 p-5 h-full"
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={showOrigenFicha}
+                  onClick={() => setShowOrigenFicha((prev) => !prev)}
+                  onKeyDown={(e) => handleKeyActivate(e, () => setShowOrigenFicha((prev) => !prev))}
+                  className="bg-white/70 border border-[#092808]/15 p-5 h-full cursor-pointer"
                 >
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#1E5D0C]">
                     Plantaciones de té
@@ -299,7 +358,12 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
               <SlideStaggerItem>
                 <motion.div
                   whileHover={{y: -3}}
-                  className="bg-white/70 border border-[#092808]/15 p-5 h-full"
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={showOrigenFicha}
+                  onClick={() => setShowOrigenFicha((prev) => !prev)}
+                  onKeyDown={(e) => handleKeyActivate(e, () => setShowOrigenFicha((prev) => !prev))}
+                  className="bg-white/70 border border-[#092808]/15 p-5 h-full cursor-pointer"
                 >
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#1E5D0C]">
                     Identidad territorial
@@ -326,7 +390,12 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
               <SlideStaggerItem>
                 <motion.div
                   whileHover={{y: -3}}
-                  className="bg-white/70 border border-[#092808]/15 p-5 h-full"
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={showOrigenFicha}
+                  onClick={() => setShowOrigenFicha((prev) => !prev)}
+                  onKeyDown={(e) => handleKeyActivate(e, () => setShowOrigenFicha((prev) => !prev))}
+                  className="bg-white/70 border border-[#092808]/15 p-5 h-full cursor-pointer"
                 >
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#1E5D0C]">
                     Altitud referencial
@@ -410,7 +479,14 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
                     type="button"
                     whileHover={{x: 4}}
                     whileTap={{scale: 0.99}}
-                    onClick={() => setSelectedAreaId(area.id)}
+                    onClick={() => {
+                      if (isSelected) {
+                        setShowStageFicha((prev) => !prev);
+                      } else {
+                        setSelectedAreaId(area.id);
+                        setShowStageFicha(true);
+                      }
+                    }}
                     className={`relative w-full text-left px-4 py-3 border transition-colors flex items-center justify-between gap-4 overflow-hidden cursor-pointer ${
                       isSelected
                         ? 'bg-[#092808] text-white border-[#092808] shadow-md'
@@ -455,12 +531,19 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
               })}
             </SlideReveal>
 
-            {/* Right 6 cols: Interactive Presentation Stage + Ver ficha de etapa */}
+            {/* Right 6 cols: Click stage photo/card to toggle details */}
             <SlideReveal
               direction="right"
               className="lg:col-span-6 flex flex-col justify-between bg-[#FAF7EB] border border-[#0B2909]/12 overflow-hidden shadow-sm"
             >
-              <div className="relative flex-1 min-h-[300px] overflow-hidden bg-[#092808]">
+              <div
+                role="button"
+                tabIndex={0}
+                aria-expanded={showStageFicha}
+                onClick={() => setShowStageFicha((prev) => !prev)}
+                onKeyDown={(e) => handleKeyActivate(e, () => setShowStageFicha((prev) => !prev))}
+                className="relative flex-1 min-h-[300px] overflow-hidden bg-[#092808] cursor-pointer"
+              >
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeArea.id}
@@ -503,25 +586,18 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
               </div>
 
               <div className="bg-white border-t border-[#0B2909]/10">
-                <div className="p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
-                  <FichaToggleButton
-                    isOpen={showStageFicha}
-                    onToggle={() => setShowStageFicha((prev) => !prev)}
-                    openLabel="Ver ficha de etapa"
-                    closeLabel="Ocultar ficha de etapa"
-                    variant="dark"
-                  />
+                <div className="px-5 py-3 flex items-center justify-between gap-4">
+                  <span className="text-xs font-bold tabular-nums text-[#092808]/75">
+                    {activeArea.number} / 0{PRODUCTION_AREAS.length} · {activeArea.title}
+                  </span>
 
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-xs font-bold tabular-nums text-[#092808]/70 mr-1">
-                      {activeArea.number} / 0{PRODUCTION_AREAS.length}
-                    </span>
                     <motion.button
                       whileTap={{scale: 0.94}}
                       type="button"
                       onClick={() => handleStepStage(-1)}
                       aria-label="Etapa anterior de producción"
-                      className="w-9 h-9 border border-[#0B2909]/20 flex items-center justify-center text-[#092808] hover:bg-[#092808] hover:text-[#EAC100] transition-colors cursor-pointer"
+                      className="w-8 h-8 border border-[#0B2909]/20 flex items-center justify-center text-[#092808] hover:bg-[#092808] hover:text-[#EAC100] transition-colors cursor-pointer"
                     >
                       <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                     </motion.button>
@@ -530,7 +606,7 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
                       type="button"
                       onClick={() => handleStepStage(1)}
                       aria-label="Siguiente etapa de producción"
-                      className="w-9 h-9 bg-[#092808] text-[#EAC100] flex items-center justify-center hover:bg-[#1E5D0C] hover:text-white transition-colors cursor-pointer"
+                      className="w-8 h-8 bg-[#092808] text-[#EAC100] flex items-center justify-center hover:bg-[#1E5D0C] hover:text-white transition-colors cursor-pointer"
                     >
                       <ChevronRight className="w-4 h-4" aria-hidden="true" />
                     </motion.button>
@@ -589,57 +665,33 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
                 Canales nacionales e internacionales registrados en la historia de PRODENPEX.
               </p>
 
-              {/* 4 explicit Commercial CTAs */}
-              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <motion.button
-                  whileHover={{y: -2}}
-                  whileTap={{scale: 0.98}}
-                  type="button"
-                  onClick={() => onCommercialAction('Solicitar cotización')}
-                  className="px-4 py-3 bg-[#EAC100] text-[#092808] font-bold text-xs uppercase tracking-wider hover:bg-[#f6cf1a] transition-colors inline-flex items-center justify-between gap-2 cursor-pointer"
+              <div className="mt-6 flex flex-wrap items-center gap-6">
+                <motion.a
+                  whileHover={{x: 2}}
+                  href={withBasePath('/contacto')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToSeoRoute('/contacto', 'contacto');
+                  }}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#EAC100] border-b border-[#EAC100]/60 pb-1.5 hover:text-white hover:border-white transition-colors cursor-pointer"
                 >
-                  <span>Solicitar cotización</span>
-                  <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                </motion.button>
-                <motion.button
-                  whileHover={{y: -2}}
-                  whileTap={{scale: 0.98}}
-                  type="button"
-                  onClick={() =>
-                    onCommercialAction('Consultar por ventas mayoristas', 'Té a granel / Mayorista')
-                  }
-                  className="px-4 py-3 bg-[#092808] text-white font-semibold text-xs uppercase tracking-wider border border-white/25 hover:border-[#EAC100] hover:text-[#EAC100] transition-colors inline-flex items-center justify-between gap-2 cursor-pointer"
-                >
-                  <span>Ventas mayoristas</span>
-                  <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                </motion.button>
-                <motion.button
-                  whileHover={{y: -2}}
-                  whileTap={{scale: 0.98}}
-                  type="button"
-                  onClick={() => onCommercialAction('Consultar por distribución')}
-                  className="px-4 py-3 bg-[#092808] text-white font-semibold text-xs uppercase tracking-wider border border-white/25 hover:border-[#EAC100] hover:text-[#EAC100] transition-colors inline-flex items-center justify-between gap-2 cursor-pointer"
-                >
-                  <span>Distribución</span>
-                  <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                </motion.button>
-                <motion.button
-                  whileHover={{y: -2}}
-                  whileTap={{scale: 0.98}}
-                  type="button"
-                  onClick={() => onCommercialAction('Contacto comercial')}
-                  className="px-4 py-3 bg-white/10 text-white font-semibold text-xs uppercase tracking-wider border border-white/25 hover:bg-white hover:text-[#092808] transition-colors inline-flex items-center justify-between gap-2 cursor-pointer"
-                >
-                  <span>Contacto comercial</span>
-                  <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                </motion.button>
+                  <span>Ir a contacto comercial</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </motion.a>
               </div>
             </SlideReveal>
 
             <SlideStaggerGrid className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* National Channels: Titles Only at Rest + Ver Ficha Toggle */}
+              {/* National Channels: Click box directly to reveal channel details */}
               <SlideStaggerItem>
-                <div className="bg-[#092808]/60 border border-white/15 p-6 h-full flex flex-col justify-between">
+                <div
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={showNationalFicha}
+                  onClick={() => setShowNationalFicha((prev) => !prev)}
+                  onKeyDown={(e) => handleKeyActivate(e, () => setShowNationalFicha((prev) => !prev))}
+                  className="bg-[#092808]/60 border border-white/15 hover:border-[#EAC100]/50 p-6 h-full flex flex-col justify-between cursor-pointer transition-colors"
+                >
                   <div>
                     <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/15">
                       <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#EAC100]">
@@ -650,7 +702,10 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
 
                     <ul className="mt-4 space-y-3">
                       {COMPANY_CONFIG.markets.nationalChannelsHistorical.map((ch) => (
-                        <li key={ch.name} className="border-b border-white/10 pb-2.5 last:border-b-0 last:pb-0">
+                        <li
+                          key={ch.name}
+                          className="border-b border-white/10 pb-2.5 last:border-b-0 last:pb-0"
+                        >
                           <p className="font-bold text-sm text-white">{ch.name}</p>
                           <AnimatePresence>
                             {showNationalFicha && (
@@ -669,21 +724,19 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
                       ))}
                     </ul>
                   </div>
-
-                  <FichaToggleButton
-                    isOpen={showNationalFicha}
-                    onToggle={() => setShowNationalFicha((prev) => !prev)}
-                    openLabel="Ver ficha nacional"
-                    closeLabel="Ocultar ficha"
-                    variant="link-gold"
-                    className="mt-5 pt-3 border-t border-white/15"
-                  />
                 </div>
               </SlideStaggerItem>
 
-              {/* International Markets: Titles Only at Rest + Ver Ficha Toggle */}
+              {/* International Markets: Click box directly to reveal market notes */}
               <SlideStaggerItem>
-                <div className="bg-[#092808]/60 border border-white/15 p-6 h-full flex flex-col justify-between">
+                <div
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={showIntlFicha}
+                  onClick={() => setShowIntlFicha((prev) => !prev)}
+                  onKeyDown={(e) => handleKeyActivate(e, () => setShowIntlFicha((prev) => !prev))}
+                  className="bg-[#092808]/60 border border-white/15 hover:border-[#EAC100]/50 p-6 h-full flex flex-col justify-between cursor-pointer transition-colors"
+                >
                   <div>
                     <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/15">
                       <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#EAC100]">
@@ -694,7 +747,10 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
 
                     <ul className="mt-4 space-y-3">
                       {COMPANY_CONFIG.markets.internationalMarketsHistorical.map((mkt) => (
-                        <li key={mkt.name} className="border-b border-white/10 pb-2.5 last:border-b-0 last:pb-0">
+                        <li
+                          key={mkt.name}
+                          className="border-b border-white/10 pb-2.5 last:border-b-0 last:pb-0"
+                        >
                           <p className="font-bold text-sm text-white">{mkt.name}</p>
                           <AnimatePresence>
                             {showIntlFicha && (
@@ -728,15 +784,6 @@ export const ProductionAndOriginSection: React.FC<ProductionAndOriginSectionProp
                       )}
                     </AnimatePresence>
                   </div>
-
-                  <FichaToggleButton
-                    isOpen={showIntlFicha}
-                    onToggle={() => setShowIntlFicha((prev) => !prev)}
-                    openLabel="Ver ficha internacional"
-                    closeLabel="Ocultar ficha"
-                    variant="link-gold"
-                    className="mt-5 pt-3 border-t border-white/15"
-                  />
                 </div>
               </SlideStaggerItem>
             </SlideStaggerGrid>

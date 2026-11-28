@@ -9,7 +9,7 @@ import {
   useMap,
   useMapsLibrary,
 } from '@vis.gl/react-google-maps';
-import {Compass, ExternalLink, MapPin, Search} from 'lucide-react';
+import {ArrowUpRight, Compass, ExternalLink, MapPin, Search} from 'lucide-react';
 import {AnimatePresence, motion} from 'motion/react';
 import {COMPANY_CONFIG} from '../data/companyConfig';
 import {isStaticHosting, navigateToSeoRoute} from '../seo';
@@ -56,11 +56,7 @@ const HUAYOPATA_PRESETS = [
 // General Cusco / La Convención viewport before Places API resolves coordinates
 const CUSCO_VIEWPORT_CENTER: LatLngLiteral = {lat: -13.01, lng: -72.55};
 
-interface MapWorkspaceProps {
-  onSelectLocationForQuote?: (locationLabel: string) => void;
-}
-
-const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationForQuote}) => {
+const InteractiveHuayopataMap: React.FC = () => {
   const map = useMap();
   const placesLib = useMapsLibrary('places');
   const [markerRef, marker] = useAdvancedMarkerRef();
@@ -304,24 +300,20 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
                 {selectedNode.position.lng.toFixed(5)}
               </p>
 
-              <div className="mt-4 flex flex-wrap gap-3">
-                {onSelectLocationForQuote && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onSelectLocationForQuote(selectedNode.displayName);
-                      navigateToSeoRoute('/contacto', 'contacto');
-                    }}
-                    className="px-3.5 py-2 text-xs font-semibold bg-white text-[#092808] hover:bg-[#EAC100] transition-colors whitespace-nowrap"
-                  >
-                    Consultar distribución aquí
-                  </button>
-                )}
+              <div className="mt-4 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => navigateToSeoRoute('/contacto', 'contacto')}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#EAC100] hover:text-white transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <span>Solicitar distribución aquí</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
                 <a
                   href={directPlantHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium border border-white/30 text-white hover:border-[#EAC100] hover:text-[#EAC100] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-white/80 hover:text-[#EAC100] transition-colors whitespace-nowrap"
                 >
                   <span>
                     {activePresetId === 'huayopata-plant'
@@ -397,15 +389,9 @@ const InteractiveHuayopataMap: React.FC<MapWorkspaceProps> = ({onSelectLocationF
   );
 };
 
-interface PeruTeaMapsSectionProps {
-  onSelectLocationForQuote?: (locationLabel: string) => void;
-}
-
 const isLikelyGoogleMapsKey = (key: string) => /^AIza[0-9A-Za-z_-]{25,}$/.test(key);
 
-export const PeruTeaMapsSection: React.FC<PeruTeaMapsSectionProps> = ({
-  onSelectLocationForQuote,
-}) => {
+export const PeruTeaMapsSection: React.FC = () => {
   const cleanedInitial = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '')
     .trim()
     .replace(/^['"]|['"]$/g, '');
@@ -479,7 +465,7 @@ export const PeruTeaMapsSection: React.FC<PeruTeaMapsSectionProps> = ({
           </div>
         ) : apiKey && !mapsConfigError ? (
           <APIProvider apiKey={apiKey} libraries={['places', 'marker']} language="es" region="PE">
-            <InteractiveHuayopataMap onSelectLocationForQuote={onSelectLocationForQuote} />
+            <InteractiveHuayopataMap />
           </APIProvider>
         ) : (
           <SlideReveal
