@@ -1,5 +1,6 @@
 import express from 'express';
 import fs from 'fs';
+import http from 'http';
 import path from 'path';
 import {fileURLToPath} from 'url';
 import dotenv from 'dotenv';
@@ -230,6 +231,7 @@ function injectSeoHtml(templateHtml: string, req: express.Request): {html: strin
 
 async function startServer() {
   const app = express();
+  const httpServer = http.createServer(app);
   app.set('trust proxy', true);
   app.use(express.json());
 
@@ -359,8 +361,19 @@ async function startServer() {
 
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {
+    // Default HMR off in Express middleware mode unless explicitly enabled,
+    // avoiding failed standalone WebSocket attempts to port 24678 behind reverse proxies.
+    if (!process.env.DISABLE_HMR) {
+      process.env.DISABLE_HMR = 'true';
+    }
     const vite = await createViteServer({
-      server: {middlewareMode: true},
+      server: {
+        middlewareMode: true,
+        hmr: process.env.DISABLE_HMR !== 'true',
+        ws: {
+          server: httpServer,
+        },
+      },
       appType: 'custom',
     });
     app.use(vite.middlewares);
@@ -404,7 +417,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`PRODENPEX server running on http://0.0.0.0:${PORT}`);
   });
 }
