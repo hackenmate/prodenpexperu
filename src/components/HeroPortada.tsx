@@ -88,17 +88,17 @@ export const HeroPortada: React.FC = () => {
       aria-labelledby="hero-heading"
       className="relative bg-[#071A06] text-white overflow-hidden"
     >
-      {/* Full-Frame Bright & Sharp Video Portada (16:9 unobstructed, no opaque green wash) */}
-      <div className="relative w-full max-w-[1440px] mx-auto aspect-video max-h-[calc(100vh-4.25rem)] bg-[#071A06] overflow-hidden">
-        {/* Instant LCP poster before video buffers */}
+      {/* Full-Frame Bright & Sharp Video Portada (exact 16:9 unobstructed, zero old-model image) */}
+      <div className="relative w-[min(100%,calc((100vh-4.25rem)*16/9),1440px)] mx-auto aspect-video bg-[#071A06] overflow-hidden">
+        {/* Instant frame-0 poster matching the video 1:1 so zero old photo appears */}
         <img
-          src={assetUrl('/assets/optimized/hero_peru_tea_plantation.webp')}
-          alt="Portada de PRODENPEX Té Mar en Huayopata, Cusco"
-          width={1376}
-          height={768}
+          src={assetUrl('/assets/optimized/hero_portada_poster.webp')}
+          alt="Fábrica de Té PRODENPEX en Huayopata, Cusco"
+          width={1280}
+          height={720}
           fetchPriority="high"
           decoding="sync"
-          className={`w-full h-full object-contain brightness-[1.04] contrast-[1.06] transition-opacity duration-500 ${
+          className={`w-full h-full object-cover transition-opacity duration-300 ${
             isVideoReady ? 'opacity-0' : 'opacity-100'
           }`}
           referrerPolicy="no-referrer"
@@ -106,18 +106,19 @@ export const HeroPortada: React.FC = () => {
 
         <video
           ref={videoRef}
-          src={assetUrl('/assets/aistudio/prodenpexvideoentrada_4e9af02e.mp4')}
+          src={assetUrl('/assets/optimized/prodenpex-portada.mp4')}
+          poster={assetUrl('/assets/optimized/hero_portada_poster.webp')}
           autoPlay={!prefersReducedMotion}
           muted={isMuted}
           playsInline
           preload="auto"
+          onPlaying={() => setIsVideoReady(true)}
           onCanPlay={() => setIsVideoReady(true)}
-          onLoadedData={() => setIsVideoReady(true)}
           onEnded={() => {
             setIsPlaying(false);
             setHasEnded(true);
           }}
-          className={`absolute inset-0 w-full h-full object-contain brightness-[1.08] contrast-[1.1] saturate-[1.08] transition-opacity duration-500 ease-out ${
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ease-out ${
             isVideoReady ? 'opacity-100' : 'opacity-0'
           }`}
         />

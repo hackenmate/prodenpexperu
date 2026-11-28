@@ -376,6 +376,7 @@ async function startServer() {
       },
       appType: 'custom',
     });
+    app.use('/assets', express.static(path.resolve(__dirname, 'public/assets')));
     app.use(vite.middlewares);
 
     app.get('*', async (req, res, next) => {
