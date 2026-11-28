@@ -330,7 +330,9 @@ interface PeruTeaMapsSectionProps {
 export const PeruTeaMapsSection: React.FC<PeruTeaMapsSectionProps> = ({
   onSelectLocationForQuote,
 }) => {
-  const initialKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '').trim();
+  const initialKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '')
+    .trim()
+    .replace(/^['"]|['"]$/g, '');
   const [apiKey, setApiKey] = useState<string>(initialKey);
   const [loadingKey, setLoadingKey] = useState<boolean>(!initialKey);
 

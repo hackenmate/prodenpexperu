@@ -5,8 +5,12 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  const rawBase = (process.env.VITE_BASE_PATH || '/').trim();
+  const normalizedBase =
+    rawBase === '/' || !rawBase ? '/' : `/${rawBase.replace(/^\/+|\/+$/g, '')}/`;
+
   return {
-    base: process.env.VITE_BASE_PATH || '/',
+    base: normalizedBase,
     plugins: [
       react(),
       tailwindcss(),
