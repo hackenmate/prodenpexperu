@@ -15,7 +15,6 @@ const CATEGORIES: Array<'Todos' | BlogCategory> = [
   'Todos',
   'Té Verde',
   'Té Negro',
-  'Infusiones',
   'Origen y Tradición',
 ];
 
@@ -162,7 +161,9 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                     height={896}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${
+                      article.image.includes('image_66493ee5') ? 'object-[center_28%]' : 'object-center'
+                    }`}
                     referrerPolicy="no-referrer"
                   />
                 </div>
@@ -244,14 +245,16 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                 </button>
               </div>
 
-              <div className="aspect-[16/9] w-full overflow-hidden">
+              <div className="aspect-[16/9] w-full overflow-hidden bg-[#092808]/10">
                 <img
                   src={assetUrl(activeArticle.image)}
                   alt={activeArticle.title}
                   width={1200}
                   height={896}
                   decoding="async"
-                  className="w-full h-full object-cover"
+                  className={`w-full h-full object-cover ${
+                    activeArticle.image.includes('image_66493ee5') ? 'object-[center_28%]' : 'object-center'
+                  }`}
                   referrerPolicy="no-referrer"
                 />
               </div>

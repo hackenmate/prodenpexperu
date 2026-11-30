@@ -76,19 +76,19 @@ export const ProductionAndOriginSection: React.FC = () => {
             className="relative min-h-[300px] lg:min-h-[420px] overflow-hidden bg-[#061C05]"
           >
             <img
-              src={assetUrl('/assets/optimized/hero_peru_tea_plantation.webp')}
-              alt="Cosecha de hojas de té en las plantaciones de PRODENPEX en Huayopata, Cusco"
-              width={1376}
-              height={768}
+              src={assetUrl('/assets/aistudio/image_66493ee5.png')}
+              alt="Cosecha manual de hojas de té en las plantaciones de Fábrica de Té MAR – PRODENPEX en Huayopata, Cusco"
+              width={1181}
+              height={1181}
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover brightness-[0.98] contrast-[1.06] saturate-[1.08]"
+              className="w-full h-full object-cover object-[center_28%] brightness-[0.98] contrast-[1.06] saturate-[1.08]"
               referrerPolicy="no-referrer"
             />
             <video
               ref={harvestVideoRef}
               src={assetUrl('/assets/aistudio/gemini_generated_video_4ce4c131_54f4af13.mp4')}
-              poster={assetUrl('/assets/optimized/hero_peru_tea_plantation.webp')}
+              poster={assetUrl('/assets/aistudio/image_66493ee5.png')}
               autoPlay={!prefersReducedMotion}
               loop
               muted
@@ -194,9 +194,9 @@ export const ProductionAndOriginSection: React.FC = () => {
                   >
                     <div className="mt-5 pt-4 border-t border-white/15 space-y-3 text-xs md:text-sm text-white/80 leading-relaxed max-w-lg">
                       <p>
-                        PRODENPEX es una fábrica de té en Perú dedicada al procesamiento,
-                        fabricación y envasado de productos derivados del té desde el sector Yanayaco
-                        Chico s/n, distrito de Huayopata, Cusco.
+                        Fábrica de Té MAR – PRODENPEX está dedicada al procesamiento, fabricación y
+                        envasado de té verde y té negro desde el sector Yanayaco Chico s/n, distrito
+                        de Huayopata, La Convención, Cusco.
                       </p>
                       <ul className="space-y-1.5 list-disc list-inside text-white/75">
                         {COMPANY_CONFIG.history.pillars.map((pillar, idx) => (
@@ -282,9 +282,9 @@ export const ProductionAndOriginSection: React.FC = () => {
                       transition={{duration: 0.28, ease: SLIDE_EASE}}
                       className="overflow-hidden mt-3 text-sm text-[#092808]/90 max-w-lg leading-relaxed"
                     >
-                      En el distrito de Huayopata —Sector Yanayaco Chico s/n— se desarrolla la
-                      actividad productiva de PRODENPEX, conectando el entorno agrícola de ceja de
-                      selva cusqueña con el procesamiento industrial del té peruano.
+                      En el distrito de Huayopata —Sector Yanayaco Chico s/n— opera Fábrica de Té
+                      MAR – PRODENPEX, conectando el entorno agrícola de ceja de selva cusqueña con
+                      el procesamiento industrial del té peruano.
                     </motion.p>
                   )}
                 </AnimatePresence>
@@ -420,6 +420,109 @@ export const ProductionAndOriginSection: React.FC = () => {
             </SlideStaggerGrid>
           </div>
 
+          {/* Registro fotográfico real en Huayopata — encuadre vertical 4:5 a escala nativa sin recortes */}
+          <SlideStaggerGrid className="grid grid-cols-2 lg:grid-cols-4 gap-3 pb-6">
+            <SlideStaggerItem>
+              <figure className="bg-[#092808] border border-[#092808]/25 overflow-hidden flex flex-col h-full">
+                <div className="aspect-[4/5] w-full overflow-hidden bg-[#061C05]">
+                  <img
+                    src={assetUrl('/assets/aistudio/image_9e4ccd04.png')}
+                    alt="Plantación real de té Camellia sinensis bajo sombra arbórea en la ceja de selva de Huayopata, Cusco"
+                    width={379}
+                    height={809}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-center"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <figcaption className="px-3.5 py-2.5 text-white">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#EAC100]">
+                    Cultivo en ceja de selva
+                  </p>
+                  <p className="text-xs font-medium text-white/85 mt-0.5 leading-snug">
+                    Plantación bajo sombra natural
+                  </p>
+                </figcaption>
+              </figure>
+            </SlideStaggerItem>
+
+            <SlideStaggerItem>
+              <figure className="bg-[#092808] border border-[#092808]/25 overflow-hidden flex flex-col h-full">
+                <div className="aspect-[4/5] w-full overflow-hidden bg-[#061C05]">
+                  <img
+                    src={assetUrl('/assets/aistudio/image_ea75e9c7.png')}
+                    alt="Recolectora de Huayopata seleccionando brotes tiernos de té bajo copa de árboles"
+                    width={387}
+                    height={516}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <figcaption className="px-3.5 py-2.5 text-white">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#EAC100]">
+                    Recolección selectiva
+                  </p>
+                  <p className="text-xs font-medium text-white/85 mt-0.5 leading-snug">
+                    Selección manual de brotes
+                  </p>
+                </figcaption>
+              </figure>
+            </SlideStaggerItem>
+
+            <SlideStaggerItem>
+              <figure className="bg-[#092808] border border-[#092808]/25 overflow-hidden flex flex-col h-full">
+                <div className="aspect-[4/5] w-full overflow-hidden bg-[#061C05]">
+                  <img
+                    src={assetUrl('/assets/aistudio/image_66493ee5.png')}
+                    alt="Productores cosechando hojas frescas de té verde con lliclla tradicional en Huayopata"
+                    width={1181}
+                    height={1181}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-[center_28%]"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <figcaption className="px-3.5 py-2.5 text-white">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#EAC100]">
+                    Cosecha en campo
+                  </p>
+                  <p className="text-xs font-medium text-white/85 mt-0.5 leading-snug">
+                    Trabajo agrícola en Huayopata
+                  </p>
+                </figcaption>
+              </figure>
+            </SlideStaggerItem>
+
+            <SlideStaggerItem>
+              <figure className="bg-[#092808] border border-[#092808]/25 overflow-hidden flex flex-col h-full">
+                <div className="aspect-[4/5] w-full overflow-hidden bg-[#061C05]">
+                  <img
+                    src={assetUrl('/assets/aistudio/image_f5665fb2.png')}
+                    alt="Productor peruano sosteniendo hojas frescas de té: Perú también produce té, historia de más de un siglo"
+                    width={399}
+                    height={501}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-contain bg-[#11240E]"
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+                <figcaption className="px-3.5 py-2.5 text-white">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#EAC100]">
+                    Identidad peruana
+                  </p>
+                  <p className="text-xs font-medium text-white/85 mt-0.5 leading-snug">
+                    Historia tealera centenaria
+                  </p>
+                </figcaption>
+              </figure>
+            </SlideStaggerItem>
+          </SlideStaggerGrid>
+
           <div className="pt-5 border-t border-[#092808]/20 flex flex-wrap items-center justify-between gap-4 text-xs font-bold uppercase tracking-wider">
             <span>Productores de té en Cusco · Té de Huayopata</span>
             <motion.a
@@ -551,27 +654,55 @@ export const ProductionAndOriginSection: React.FC = () => {
                     animate={{opacity: 1, x: 0, scale: 1}}
                     exit={{opacity: 0, x: -28, scale: 0.99}}
                     transition={{duration: 0.36, ease: SLIDE_EASE}}
-                    className="absolute inset-0"
+                    className="absolute inset-0 bg-[#061C05]"
                   >
-                    <img
-                      src={assetUrl(activeArea.image)}
-                      alt={activeArea.photoSlotLabel}
-                      width={1200}
-                      height={896}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover"
-                      referrerPolicy="no-referrer"
-                    />
+                    {activeArea.isPortrait ? (
+                      <>
+                        <img
+                          src={assetUrl(activeArea.image)}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          decoding="async"
+                          className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-35 saturate-125 pointer-events-none"
+                          referrerPolicy="no-referrer"
+                        />
+                        <img
+                          src={assetUrl(activeArea.image)}
+                          alt={activeArea.photoSlotLabel}
+                          width={387}
+                          height={516}
+                          loading="lazy"
+                          decoding="async"
+                          className={`relative z-10 h-full w-auto max-w-full mx-auto object-contain py-3 ${
+                            activeArea.objectPositionClass || 'object-top'
+                          }`}
+                          referrerPolicy="no-referrer"
+                        />
+                      </>
+                    ) : (
+                      <img
+                        src={assetUrl(activeArea.image)}
+                        alt={activeArea.photoSlotLabel}
+                        width={1200}
+                        height={896}
+                        loading="lazy"
+                        decoding="async"
+                        className={`w-full h-full object-cover ${
+                          activeArea.objectPositionClass || 'object-center'
+                        }`}
+                        referrerPolicy="no-referrer"
+                      />
+                    )}
                     <div
-                      className="absolute inset-0 bg-gradient-to-t from-[#061C05]/90 via-[#061C05]/25 to-transparent"
+                      className="absolute inset-0 z-10 bg-gradient-to-t from-[#061C05]/90 via-[#061C05]/25 to-transparent pointer-events-none"
                       aria-hidden="true"
                     />
                     <motion.div
                       initial={{opacity: 0, y: 14}}
                       animate={{opacity: 1, y: 0}}
                       transition={{duration: 0.3, delay: 0.08, ease: SLIDE_EASE}}
-                      className="absolute bottom-6 left-6 right-6 text-white"
+                      className="absolute bottom-6 left-6 right-6 z-20 text-white"
                     >
                       <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#EAC100]">
                         <Camera className="w-3.5 h-3.5" aria-hidden="true" />

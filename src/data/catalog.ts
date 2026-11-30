@@ -6,30 +6,20 @@ export const PRODUCT_LINES: ProductLineMeta[] = [
     slug: 'te-verde',
     numberLabel: '01 / LÍNEA HISTÓRICA',
     name: 'Línea de té verde',
-    subtitle: 'Variedades puras, combinaciones aromáticas, formato a granel y esencia.',
+    subtitle: 'Variedades puras, combinaciones aromáticas, formato en sacos a granel y esencia.',
     description:
-      'El desarrollo de productos de té verde forma parte central de la trayectoria industrial de PRODENPEX en Huayopata, Cusco. La vigencia comercial actual de cada presentación se confirma al momento de la consulta.',
-    coverImage: '/assets/optimized/green_tea_leaves_macro.webp',
+      'El desarrollo de productos de té verde forma parte central de la trayectoria industrial de Fábrica de Té MAR – PRODENPEX en Huayopata, La Convención, Cusco. La vigencia comercial actual de cada presentación se confirma al momento de la consulta.',
+    coverImage: '/src/assets/images/peru_green_tea_huayopata_1796053835723.jpg',
   },
   {
     id: 'te-negro',
     slug: 'te-negro',
     numberLabel: '02 / LÍNEA HISTÓRICA',
     name: 'Línea de té negro',
-    subtitle: 'Té negro clásico puro, mezcla especiada con canela y clavo, y venta a granel.',
+    subtitle: 'Té negro clásico puro, mezcla especiada con canela y clavo, y venta en sacos a granel.',
     description:
-      'Elaboración tradicional de té negro peruano orientado a canales mayoristas, hotelería y distribución comercial. La disponibilidad de lotes vigentes se valida por pedido.',
-    coverImage: '/assets/optimized/black_tea_leaves_macro.webp',
-  },
-  {
-    id: 'infusiones',
-    slug: 'infusiones',
-    numberLabel: '03 / LÍNEA HISTÓRICA',
-    name: 'Línea de infusiones',
-    subtitle: 'Infusiones herbales tradicionales registradas en el catálogo histórico.',
-    description:
-      'Complemento botánico del portafolio histórico de PRODENPEX con manzanilla y anís fresco. Su producción y stock actual están sujetos a confirmación comercial.',
-    coverImage: '/assets/optimized/blog_peru_tea_cup.webp',
+      'Elaboración tradicional de té negro peruano en Fábrica de Té MAR – PRODENPEX orientado a canales mayoristas, hotelería y distribución comercial. La disponibilidad de lotes vigentes se valida por pedido.',
+    coverImage: '/src/assets/images/peru_black_tea_huayopata_1796053836868.jpg',
   },
 ];
 
@@ -39,13 +29,13 @@ export const HISTORICAL_PRODUCTS: HistoricalProduct[] = [
     id: 'te-verde-puro',
     lineId: 'te-verde',
     name: 'Té verde puro',
-    image: '/assets/optimized/green_tea_leaves_macro.webp',
+    image: '/src/assets/images/peru_green_tea_huayopata_1796053835723.jpg',
     description:
-      'Producto histórico elaborado a partir de hojas de té verde procesadas en Huayopata, sin adición de saborizantes.',
+      'Producto histórico elaborado a partir de hojas de té verde procesadas en Huayopata, La Convención, sin adición de saborizantes.',
     characteristics: [
-      'Perfil vegetal limpio de hoja de té verde peruano',
+      'Perfil vegetal limpio de hoja de té verde peruano de La Convención',
       'Procesamiento orientado a conservar el color y aroma natural de la hoja',
-      'Base del portafolio de té verde de PRODENPEX',
+      'Base del portafolio de té verde de Fábrica de Té MAR – PRODENPEX',
     ],
     presentations: ['Presentaciones comerciales y formato mayorista (sujeto a confirmación)'],
     commercialInfo:
@@ -57,12 +47,12 @@ export const HISTORICAL_PRODUCTS: HistoricalProduct[] = [
     id: 'te-verde-durazno',
     lineId: 'te-verde',
     name: 'Té verde con durazno',
-    image: '/assets/optimized/blog_peru_tea_cup.webp',
+    image: '/src/assets/images/peru_tea_cup_cusco_1796053838546.jpg',
     description:
-      'Combinación registrada en el catálogo histórico que integra té verde con notas frutales de durazno.',
+      'Combinación registrada en el catálogo histórico que integra té verde peruano con notas frutales de durazno.',
     characteristics: [
       'Mezcla aromática de té verde con perfil frutal',
-      'Diseñada históricamente para consumo en infusión y canales minoristas',
+      'Diseñada históricamente para consumo diario y canales minoristas',
     ],
     presentations: ['Presentación comercial por confirmar según lote'],
     commercialInfo:
@@ -74,9 +64,9 @@ export const HISTORICAL_PRODUCTS: HistoricalProduct[] = [
     id: 'te-verde-mandarina',
     lineId: 'te-verde',
     name: 'Té verde con mandarina',
-    image: '/assets/optimized/green_tea_leaves_macro.webp',
+    image: '/src/assets/images/peru_green_tea_huayopata_1796053835723.jpg',
     description:
-      'Variedad histórica de té verde aromatizada con notas cítricas de mandarina.',
+      'Variedad histórica de té verde peruano aromatizada con notas cítricas de mandarina.',
     characteristics: [
       'Combinación cítrica orientada a tiendas naturistas y autoservicios',
       'Parte del desarrollo histórico de la línea de té verde',
@@ -91,11 +81,11 @@ export const HISTORICAL_PRODUCTS: HistoricalProduct[] = [
     id: 'te-verde-hierba-luisa',
     lineId: 'te-verde',
     name: 'Té verde con hierba luisa',
-    image: '/assets/optimized/blog_peru_tea_cup.webp',
+    image: '/src/assets/images/peru_tea_cup_cusco_1796053838546.jpg',
     description:
-      'Mezcla histórica peruana de té verde con hierba luisa, valorada por su aroma herbal cítrico.',
+      'Mezcla histórica peruana de té verde con hierba luisa, valorada por su aroma fresco y notas cítricas.',
     characteristics: [
-      'Integración de hoja de té verde con hierba luisa tradicional',
+      'Integración de hoja de té verde de Huayopata con hierba luisa tradicional',
       'Perfil aromático fresco orientado a consumo diario e institucional',
     ],
     presentations: ['Presentación comercial y empaque por confirmar'],
@@ -108,16 +98,16 @@ export const HISTORICAL_PRODUCTS: HistoricalProduct[] = [
     id: 'te-verde-a-granel',
     lineId: 'te-verde',
     name: 'Té verde a granel',
-    image: '/assets/optimized/export_tea_logistics.webp',
+    image: '/src/assets/images/peru_tea_warehouse_sacks_1796053839949.jpg',
     description:
-      'Suministro mayorista de té verde peruano sin fraccionamiento minorista, orientado a envasadores y distribuidores.',
+      'Suministro mayorista en sacos de té verde peruano sin fraccionamiento minorista, orientado a envasadores y distribuidores.',
     characteristics: [
-      'Formato industrial para reenvasado, mezclas o uso institucional',
-      'Procesado en la planta de Huayopata, La Convención, Cusco',
+      'Formato industrial en sacos para reenvasado, mezclas o uso institucional',
+      'Procesado en la Fábrica de Té MAR – PRODENPEX, Sector Yanayaco Chico, Huayopata',
     ],
-    presentations: ['Formato a granel (pesos y empaques por confirmar según pedido)'],
+    presentations: ['Formato en sacos a granel (pesos y empaques por confirmar según pedido)'],
     commercialInfo:
-      'Orientado a proveedores de té a granel, hoteles y distribuidores mayoristas. Disponibilidad sujeta a consulta.',
+      'Orientado a compradores de té a granel, hoteles y distribuidores mayoristas. Disponibilidad sujeta a consulta.',
     availabilityStatus: 'por_confirmar',
     availabilityLabel: 'Catálogo histórico · Vigencia por confirmar',
   },
@@ -125,7 +115,7 @@ export const HISTORICAL_PRODUCTS: HistoricalProduct[] = [
     id: 'te-verde-en-esencia',
     lineId: 'te-verde',
     name: 'Té verde en esencia',
-    image: '/assets/optimized/green_tea_leaves_macro.webp',
+    image: '/src/assets/images/peru_green_tea_huayopata_1796053835723.jpg',
     description:
       'Presentación histórica registrada en el catálogo de PRODENPEX bajo formato concentrado o en esencia.',
     characteristics: [
@@ -144,11 +134,11 @@ export const HISTORICAL_PRODUCTS: HistoricalProduct[] = [
     id: 'te-negro-puro',
     lineId: 'te-negro',
     name: 'Té negro puro',
-    image: '/assets/optimized/black_tea_leaves_macro.webp',
+    image: '/src/assets/images/peru_black_tea_huayopata_1796053836868.jpg',
     description:
-      'Té negro peruano clásico elaborado mediante el procesamiento tradicional de hojas de té en Cusco.',
+      'Té negro peruano clásico elaborado mediante el procesamiento tradicional de hojas de té en Huayopata, La Convención, Cusco.',
     characteristics: [
-      'Infusión tradicional de té negro sin mezclas añadidas',
+      'Té negro tradicional de La Convención sin mezclas añadidas',
       'Producto representativo para autoservicios, hoteles y venta horizontal',
     ],
     presentations: ['Formatos comerciales y presentaciones por confirmar'],
@@ -161,12 +151,12 @@ export const HISTORICAL_PRODUCTS: HistoricalProduct[] = [
     id: 'te-negro-canela-clavo',
     lineId: 'te-negro',
     name: 'Té negro con canela y clavo',
-    image: '/assets/optimized/black_tea_leaves_macro.webp',
+    image: '/src/assets/images/peru_black_tea_huayopata_1796053836868.jpg',
     description:
       'Mezcla especiada histórica que combina té negro peruano con aromas tradicionales de canela y clavo.',
     characteristics: [
-      'Perfil especiado de alta aceptación en consumo tradicional',
-      'Registrado en el catálogo histórico de PRODENPEX',
+      'Perfil especiado de alta aceptación en consumo tradicional peruano',
+      'Registrado en el catálogo histórico de Fábrica de Té MAR – PRODENPEX',
     ],
     presentations: ['Presentación comercial sujeta a confirmación de línea'],
     commercialInfo:
@@ -178,52 +168,16 @@ export const HISTORICAL_PRODUCTS: HistoricalProduct[] = [
     id: 'te-negro-a-granel',
     lineId: 'te-negro',
     name: 'Té negro a granel',
-    image: '/assets/optimized/export_tea_logistics.webp',
+    image: '/src/assets/images/peru_tea_warehouse_sacks_1796053839949.jpg',
     description:
-      'Té negro peruano en formato a granel destinado a compradores mayoristas, industria alimentaria y envasadores.',
+      'Té negro peruano en formato en sacos a granel destinado a compradores mayoristas, industria alimentaria y envasadores.',
     characteristics: [
-      'Suministro directo de fábrica en formato no fraccionado',
+      'Suministro directo de Fábrica de Té MAR – PRODENPEX en sacos sin fraccionar',
       'Apto para evaluación de distribuidores nacionales e internacionales',
     ],
-    presentations: ['Empaque a granel (especificaciones según requerimiento comercial)'],
+    presentations: ['Empaque en sacos a granel (especificaciones según requerimiento comercial)'],
     commercialInfo:
-      'Ideal para consultas de proveedores de té a granel. Disponibilidad vigente sujeta a confirmación.',
-    availabilityStatus: 'por_confirmar',
-    availabilityLabel: 'Catálogo histórico · Vigencia por confirmar',
-  },
-
-  // LÍNEA DE INFUSIONES
-  {
-    id: 'te-de-manzanilla',
-    lineId: 'infusiones',
-    name: 'Té de manzanilla',
-    image: '/assets/optimized/blog_peru_tea_cup.webp',
-    description:
-      'Infusión herbal tradicional de manzanilla incluida en la línea histórica de infusiones de PRODENPEX.',
-    characteristics: [
-      'Infusión herbal clásica libre de teína',
-      'Orientada históricamente a canales de consumo masivo y hotelería',
-    ],
-    presentations: ['Presentación sujeta a verificación de catálogo vigente'],
-    commercialInfo:
-      'Registro histórico de la línea de infusiones. Consulta disponibilidad actual.',
-    availabilityStatus: 'por_confirmar',
-    availabilityLabel: 'Catálogo histórico · Vigencia por confirmar',
-  },
-  {
-    id: 'te-de-anis-fresco',
-    lineId: 'infusiones',
-    name: 'Té de anís fresco',
-    image: '/assets/optimized/blog_peru_tea_cup.webp',
-    description:
-      'Infusión aromática de anís fresco registrada dentro de la línea histórica de infusiones.',
-    characteristics: [
-      'Infusión digestiva tradicional peruana',
-      'Presente en los registros históricos de distribución comercial',
-    ],
-    presentations: ['Presentación comercial por confirmar'],
-    commercialInfo:
-      'Artículo histórico de la línea de infusiones. Vigencia actual pendiente de confirmación.',
+      'Ideal para consultas de té negro en sacos a granel. Disponibilidad vigente sujeta a confirmación.',
     availabilityStatus: 'por_confirmar',
     availabilityLabel: 'Catálogo histórico · Vigencia por confirmar',
   },

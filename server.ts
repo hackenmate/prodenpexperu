@@ -4,7 +4,6 @@ import http from 'http';
 import path from 'path';
 import {fileURLToPath} from 'url';
 import dotenv from 'dotenv';
-import {createServer as createViteServer} from 'vite';
 import {SEO_ROUTES} from './src/data/seoRoutes.ts';
 import {SEED_BLOG_ARTICLES} from './src/data/blogSeed.ts';
 import {slugifySpanish} from './src/seo.ts';
@@ -15,7 +14,7 @@ dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const DATA_DIR = path.resolve(__dirname, 'data');
 const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.json');
 const BLOG_FILE = path.join(DATA_DIR, 'blog.json');
@@ -23,17 +22,29 @@ const DEFAULT_CANONICAL_ORIGIN = 'https://www.prodenpex.pe';
 
 const LEGACY_IMAGE_MAP: Record<string, string> = {
   '/src/assets/images/green_tea_leaves_macro_1795823602518.jpg':
-    '/assets/optimized/green_tea_leaves_macro.webp',
+    '/src/assets/images/peru_green_tea_huayopata_1796053835723.jpg',
+  '/assets/optimized/green_tea_leaves_macro.webp':
+    '/src/assets/images/peru_green_tea_huayopata_1796053835723.jpg',
   '/src/assets/images/black_tea_leaves_macro_1795823602038.jpg':
-    '/assets/optimized/black_tea_leaves_macro.webp',
+    '/src/assets/images/peru_black_tea_huayopata_1796053836868.jpg',
+  '/assets/optimized/black_tea_leaves_macro.webp':
+    '/src/assets/images/peru_black_tea_huayopata_1796053836868.jpg',
   '/src/assets/images/hero_peru_tea_plantation_1795823602109.jpg':
-    '/assets/optimized/hero_peru_tea_plantation.webp',
+    '/assets/aistudio/image_66493ee5.png',
+  '/assets/optimized/hero_peru_tea_plantation.webp':
+    '/assets/aistudio/image_66493ee5.png',
+  '/src/assets/images/huayopata_cusco_tea_valley_1796053838432.jpg':
+    '/assets/aistudio/image_66493ee5.png',
   '/src/assets/images/blog_peru_tea_cup_1795823603130.jpg':
-    '/assets/optimized/blog_peru_tea_cup.webp',
+    '/src/assets/images/peru_tea_cup_cusco_1796053838546.jpg',
+  '/assets/optimized/blog_peru_tea_cup.webp':
+    '/src/assets/images/peru_tea_cup_cusco_1796053838546.jpg',
   '/src/assets/images/tea_factory_conveyor_1795823602867.jpg':
     '/assets/optimized/tea_factory_conveyor.webp',
   '/src/assets/images/export_tea_logistics_1795823602351.jpg':
-    '/assets/optimized/export_tea_logistics.webp',
+    '/src/assets/images/peru_tea_warehouse_sacks_1796053839949.jpg',
+  '/assets/optimized/export_tea_logistics.webp':
+    '/src/assets/images/peru_tea_warehouse_sacks_1796053839949.jpg',
 };
 
 function ensureDataDir() {
@@ -71,7 +82,14 @@ function writeJsonFile<T>(filePath: string, data: T) {
 function getBlogArticles(): BlogArticle[] {
   const articles = readJsonFile<BlogArticle[]>(BLOG_FILE, seedBlog);
   let migrated = false;
-  const normalized = articles.map((art) => {
+  const filtered = articles.filter((art) => {
+    if (art.slug === 'infusiones-tradicionales-manzanilla-y-anis-fresco') {
+      migrated = true;
+      return false;
+    }
+    return true;
+  });
+  const normalized = filtered.map((art) => {
     const mapped = LEGACY_IMAGE_MAP[art.image];
     if (mapped && mapped !== art.image) {
       migrated = true;
@@ -366,6 +384,7 @@ async function startServer() {
     if (!process.env.DISABLE_HMR) {
       process.env.DISABLE_HMR = 'true';
     }
+    const {createServer: createViteServer} = await import('vite');
     const vite = await createViteServer({
       server: {
         middlewareMode: true,

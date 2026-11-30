@@ -1,4 +1,4 @@
-export type TeaLineId = 'te-verde' | 'te-negro' | 'infusiones';
+export type TeaLineId = 'te-verde' | 'te-negro';
 
 export type AvailabilityStatus = 'por_confirmar' | 'vigente';
 
@@ -37,7 +37,6 @@ export interface ProductionArea {
 export type BlogCategory =
   | 'Té Verde'
   | 'Té Negro'
-  | 'Infusiones'
   | 'Origen y Tradición';
 
 export interface BlogArticle {

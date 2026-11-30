@@ -127,17 +127,17 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             >
               CATÁLOGO HISTÓRICO.
               <br />
-              <span className="text-[#1E5D0C]">TRES LÍNEAS DE TÉ.</span>
+              <span className="text-[#1E5D0C]">DOS LÍNEAS DE TÉ.</span>
             </h2>
           </div>
 
           <p className="max-w-sm text-sm text-[#0B2909]/70 font-medium">
-            Té verde, té negro e infusiones de Huayopata, Cusco.
+            Té verde y té negro de Huayopata, La Convención, Cusco.
           </p>
         </SlideReveal>
 
-        {/* 3 Visual Line Overview Cards (Title + Subtitle Only) */}
-        <SlideStaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+        {/* 2 Visual Line Overview Cards (Title + Subtitle Only) */}
+        <SlideStaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
           {PRODUCT_LINES.map((line) => {
             const isSelected = line.id === activeLine;
             return (

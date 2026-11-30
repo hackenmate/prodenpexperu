@@ -34,10 +34,11 @@ interface ResolvedPlaceNode {
 const HUAYOPATA_PRESETS = [
   {
     id: 'huayopata-plant',
-    label: 'Fábrica De Té Yanayaco · Planta Industrial',
+    label: 'Prodenpexperu · Fábrica de Té MAR',
     role: 'Sector Yanayaco Chico s/n, distrito de Huayopata, La Convención, Cusco',
-    query: 'Fabrica De TÉ YANAYACO, Huayopata, La Convención, Cusco, Perú',
-    fallbackQuery: 'Yanayaco Chico, Huayopata, La Convención, Cusco, Perú',
+    placeId: COMPANY_CONFIG.location.googleMapsPlaceId,
+    query: 'Prodenpexperu, Sector Yanayaco chico S/N, Huayopata, Cusco, Perú',
+    fallbackQuery: 'Sector Yanayaco Chico, Huayopata, La Convención, Cusco, Perú',
   },
   {
     id: 'quillabamba-hub',
@@ -53,8 +54,8 @@ const HUAYOPATA_PRESETS = [
   },
 ];
 
-// General Cusco / La Convención viewport before Places API resolves coordinates
-const CUSCO_VIEWPORT_CENTER: LatLngLiteral = {lat: -13.01, lng: -72.55};
+// Yanayaco Chico, Huayopata viewport before Places API (New) resolves Prodenpexperu Place details
+const CUSCO_VIEWPORT_CENTER: LatLngLiteral = {lat: -12.9995332, lng: -72.5318479};
 
 const InteractiveHuayopataMap: React.FC = () => {
   const map = useMap();
@@ -74,7 +75,8 @@ const InteractiveHuayopataMap: React.FC = () => {
       presetId: string,
       label: string,
       role: string,
-      fallbackQuery?: string
+      fallbackQuery?: string,
+      placeId?: string
     ) => {
       if (!placesLib) return;
       setIsSearching(true);
@@ -82,23 +84,41 @@ const InteractiveHuayopataMap: React.FC = () => {
       setActivePresetId(presetId);
 
       try {
-        let {places} = await placesLib.Place.searchByText({
-          textQuery: query,
-          fields: ['id', 'displayName', 'formattedAddress', 'location', 'googleMapsURI'],
-          maxResultCount: 1,
-          language: 'es',
-        });
+        type PlacesSearchPlace = Awaited<
+          ReturnType<typeof placesLib.Place.searchByText>
+        >['places'][number];
+        let place: PlacesSearchPlace | undefined;
 
-        let place = places?.[0];
-        if ((!place || !place.location) && fallbackQuery) {
-          const retry = await placesLib.Place.searchByText({
-            textQuery: fallbackQuery,
+        if (placeId) {
+          const directPlace = new placesLib.Place({
+            id: placeId,
+            requestedLanguage: 'es',
+          });
+          const res = await directPlace.fetchFields({
+            fields: ['id', 'displayName', 'formattedAddress', 'location', 'googleMapsURI'],
+          });
+          place = res.place;
+        }
+
+        if (!place || !place.location) {
+          let {places} = await placesLib.Place.searchByText({
+            textQuery: query,
             fields: ['id', 'displayName', 'formattedAddress', 'location', 'googleMapsURI'],
             maxResultCount: 1,
             language: 'es',
           });
-          places = retry.places;
+
           place = places?.[0];
+          if ((!place || !place.location) && fallbackQuery) {
+            const retry = await placesLib.Place.searchByText({
+              textQuery: fallbackQuery,
+              fields: ['id', 'displayName', 'formattedAddress', 'location', 'googleMapsURI'],
+              maxResultCount: 1,
+              language: 'es',
+            });
+            places = retry.places;
+            place = places?.[0];
+          }
         }
 
         if (!place || !place.location) {
@@ -116,12 +136,15 @@ const InteractiveHuayopataMap: React.FC = () => {
           label,
           role,
           query,
-          displayName: place.displayName || label,
+          displayName:
+            presetId === 'huayopata-plant'
+              ? `${place.displayName || 'Prodenpexperu'} · ${COMPANY_CONFIG.location.placeName}`
+              : place.displayName || label,
           formattedAddress: place.formattedAddress || query,
           position,
           googleMapsURI:
             presetId === 'huayopata-plant'
-              ? place.googleMapsURI || COMPANY_CONFIG.location.googleMapsUrl
+              ? COMPANY_CONFIG.location.googleMapsUrl
               : place.googleMapsURI || undefined,
         };
 
@@ -130,7 +153,7 @@ const InteractiveHuayopataMap: React.FC = () => {
 
         if (map) {
           map.panTo(position);
-          map.setZoom(presetId === 'huayopata-plant' ? 16 : 11);
+          map.setZoom(presetId === 'huayopata-plant' ? 17 : 11);
         }
       } catch (err: unknown) {
         const msg = err instanceof Error ? err.message : String(err);
@@ -151,7 +174,7 @@ const InteractiveHuayopataMap: React.FC = () => {
 
   const hasAttemptedInitialRef = useRef(false);
 
-  // Focus initially on Fabrica De TÉ YANAYACO in Huayopata, La Convención, Cusco via Places API (New)
+  // Focus initially on Prodenpexperu in Yanayaco Chico, Huayopata, La Convención, Cusco via Places API (New)
   useEffect(() => {
     if (placesLib && !hasAttemptedInitialRef.current) {
       hasAttemptedInitialRef.current = true;
@@ -161,7 +184,8 @@ const InteractiveHuayopataMap: React.FC = () => {
         initial.id,
         initial.label,
         initial.role,
-        'fallbackQuery' in initial ? initial.fallbackQuery : undefined
+        'fallbackQuery' in initial ? initial.fallbackQuery : undefined,
+        'placeId' in initial ? initial.placeId : undefined
       );
     }
   }, [placesLib, runPlacesSearch]);
@@ -211,7 +235,8 @@ const InteractiveHuayopataMap: React.FC = () => {
                       preset.id,
                       preset.label,
                       preset.role,
-                      'fallbackQuery' in preset ? preset.fallbackQuery : undefined
+                      'fallbackQuery' in preset ? preset.fallbackQuery : undefined,
+                      'placeId' in preset ? preset.placeId : undefined
                     )
                   }
                   className={`w-full text-left p-4 border transition-colors duration-150 flex items-start justify-between gap-3 ${
@@ -272,7 +297,7 @@ const InteractiveHuayopataMap: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#EAC100] underline hover:text-white"
               >
-                <span>Abrir Fábrica De Té Yanayaco en Google Maps</span>
+                <span>Abrir Fábrica de Té MAR – PRODENPEX en Google Maps</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>
@@ -317,7 +342,7 @@ const InteractiveHuayopataMap: React.FC = () => {
                 >
                   <span>
                     {activePresetId === 'huayopata-plant'
-                      ? 'Abrir Fábrica De Té Yanayaco en Google Maps'
+                      ? 'Abrir Fábrica de Té MAR – PRODENPEX en Google Maps'
                       : 'Abrir en Google Maps'}
                   </span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -332,7 +357,7 @@ const InteractiveHuayopataMap: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium border border-[#EAC100]/50 text-[#EAC100] hover:bg-[#EAC100] hover:text-[#092808] transition-colors whitespace-nowrap"
               >
-                <span>Abrir Fábrica De Té Yanayaco en Google Maps</span>
+                <span>Abrir Fábrica de Té MAR – PRODENPEX en Google Maps</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>
@@ -495,7 +520,7 @@ export const PeruTeaMapsSection: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-3 bg-[#EAC100] text-[#092808] text-xs font-bold uppercase tracking-wider hover:bg-[#f6cf1a] transition-colors whitespace-nowrap shrink-0"
             >
-              <span>Abrir Fábrica De Té Yanayaco en Google Maps</span>
+              <span>Abrir Fábrica de Té MAR – PRODENPEX en Google Maps</span>
               <ExternalLink className="w-4 h-4" aria-hidden="true" />
             </motion.a>
           </SlideReveal>

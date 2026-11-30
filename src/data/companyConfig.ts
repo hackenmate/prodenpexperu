@@ -12,7 +12,8 @@
 export const COMPANY_CONFIG = {
   tradeName: 'PRODENPEX',
   brandMarkName: 'Té Mar®',
-  activity: 'Procesamiento, fabricación y envasado de productos derivados del té.',
+  factoryName: 'Fábrica de Té MAR – PRODENPEX',
+  activity: 'Procesamiento, fabricación y envasado de té verde y té negro peruano.',
   historicalRuc: {
     value: '20400222011',
     note: 'RUC histórico publicado',
@@ -21,15 +22,16 @@ export const COMPANY_CONFIG = {
   legalEntityNote:
     'Denominación societaria legal sujeta a verificación documental antes de su fijación definitiva.',
   location: {
-    placeName: 'Fabrica De TÉ YANAYACO',
+    placeName: 'Fábrica de Té MAR – PRODENPEX',
     address: 'Sector Yanayaco Chico s/n, distrito de Huayopata, provincia de La Convención, Cusco, Perú',
     shortAddress: 'Sector Yanayaco Chico s/n, Huayopata, La Convención, Cusco, Perú',
     district: 'Huayopata',
     province: 'La Convención',
     region: 'Cusco',
     country: 'Perú',
+    googleMapsPlaceId: 'ChIJ45PzAQCHbZERvr9fVJl-iRU',
     googleMapsUrl:
-      'https://www.google.com/maps/place/Fabrica+De+T%C3%89+YANAYACO/@-12.9995261,-72.5361638,16z/data=!4m15!1m8!3m7!1s0x916d863baf4e0e13:0x3562fa27eec66faf!2sHuayopata!3b1!8m2!3d-13.0056949!4d-72.5521364!16s%2Fm%2F043p1qr!3m5!1s0x916d863ad04663a1:0x7f3adfea512117be!8m2!3d-12.9982925!4d-72.5328635!16s%2Fg%2F11c6fb7qn2!10m2!1e3!2e10?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
+      'https://www.google.com/maps/place/Prodenpexperu/@-12.999724,-72.5331059,18z/data=!4m6!3m5!1s0x916d870001f393e3:0x15897e99545fbfbe!8m2!3d-12.9995332!4d-72.5318479!16s%2Fg%2F11_0npwy4c?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
     historicalAltitudeMsnm: {
       value: '1,853 m s. n. m.',
       label: 'Altitud referencial mencionada históricamente (pendiente de verificación)',
@@ -46,8 +48,8 @@ export const COMPANY_CONFIG = {
     },
     pillars: [
       'Tradición familiar vinculada a la elaboración e industria del té en el sur del Perú.',
-      'Actividad industrial situada en Huayopata, provincia de La Convención, Cusco.',
-      'Desarrollo de productos de té verde, té negro e infusiones a partir del procesamiento de hojas de té.',
+      'Planta Fábrica de Té MAR – PRODENPEX ubicada en Sector Yanayaco Chico s/n, Huayopata, La Convención, Cusco.',
+      'Desarrollo de productos de té verde y té negro a partir del procesamiento de hojas de té.',
       'Plantaciones propias descritas históricamente como tipo jardín.',
     ],
   },
@@ -95,7 +97,7 @@ export const COMPANY_CONFIG = {
       },
       {
         name: 'Tiendas naturistas',
-        detail: 'Puntos especializados en productos botánicos, té verde e infusiones naturales.',
+        detail: 'Puntos especializados en té verde peruano y productos naturales de hoja de té.',
       },
       {
         name: 'Hoteles',
@@ -123,31 +125,45 @@ export const COMPANY_CONFIG = {
   },
 };
 
-export const PRODUCTION_AREAS = [
+export interface ProductionArea {
+  number: string;
+  id: string;
+  title: string;
+  description: string;
+  photoSlotLabel: string;
+  image: string;
+  isPortrait?: boolean;
+  objectPositionClass?: string;
+}
+
+export const PRODUCTION_AREAS: ProductionArea[] = [
   {
     number: '01',
     id: 'origen-cultivo',
     title: 'Origen y cultivo del té',
     description:
-      'Las hojas provienen del entorno agrícola de Huayopata, en La Convención, Cusco, donde históricamente se han cultivado plantaciones propias descritas como tipo jardín.',
-    photoSlotLabel: 'Plantaciones de té en Huayopata, Cusco',
-    image: '/assets/optimized/hero_peru_tea_plantation.webp',
+      'Las hojas provienen del entorno agrícola de Huayopata, en La Convención, Cusco, donde históricamente se han cultivado plantaciones propias descritas como tipo jardín bajo sombra arbórea.',
+    photoSlotLabel: 'Cultivo y selección manual bajo sombra en Huayopata',
+    image: '/assets/aistudio/image_ea75e9c7.png',
+    isPortrait: true,
+    objectPositionClass: 'object-top',
   },
   {
     number: '02',
     id: 'materia-prima',
     title: 'Materia prima',
     description:
-      'Recepción y selección de hojas frescas de té recolectadas para iniciar las distintas líneas de elaboración industrial de la planta.',
-    photoSlotLabel: 'Selección de hoja fresca en planta',
-    image: '/assets/optimized/green_tea_leaves_macro.webp',
+      'Recepción y selección de hojas y brotes frescos de Camellia sinensis recolectados manualmente para iniciar las líneas de té verde y té negro de Fábrica de Té MAR – PRODENPEX.',
+    photoSlotLabel: 'Cosecha manual de brotes frescos en campo',
+    image: '/assets/aistudio/image_66493ee5.png',
+    objectPositionClass: 'object-[center_28%]',
   },
   {
     number: '03',
     id: 'procesamiento',
     title: 'Procesamiento',
     description:
-      'Transformación industrial de la hoja de té en nuestras instalaciones de Sector Yanayaco Chico s/n, Huayopata, siguiendo flujos diferenciados por variedad.',
+      'Transformación industrial de la hoja de té en Fábrica de Té MAR – PRODENPEX, ubicada en Sector Yanayaco Chico s/n, Huayopata, siguiendo flujos diferenciados por variedad.',
     photoSlotLabel: 'Área de procesamiento en planta industrial',
     image: '/assets/optimized/tea_factory_conveyor.webp',
   },
@@ -156,35 +172,35 @@ export const PRODUCTION_AREAS = [
     id: 'elaboracion-te-verde',
     title: 'Elaboración de té verde',
     description:
-      'Línea enfocada en preservar el carácter vegetal de la hoja verde, utilizada tanto para formatos puros y mezclados con botánicos como para presentaciones a granel o en esencia.',
+      'Línea enfocada en preservar el carácter vegetal de la hoja verde, utilizada tanto para formatos puros y aromáticos como para presentaciones en sacos a granel o en esencia.',
     photoSlotLabel: 'Proceso de té verde peruano',
-    image: '/assets/optimized/green_tea_leaves_macro.webp',
+    image: '/src/assets/images/peru_green_tea_huayopata_1796053835723.jpg',
   },
   {
     number: '05',
     id: 'elaboracion-te-negro',
     title: 'Elaboración de té negro',
     description:
-      'Proceso tradicional orientado al desarrollo de té negro puro, combinaciones especiadas con canela y clavo, y suministro en formato a granel.',
+      'Proceso tradicional orientado al desarrollo de té negro puro, combinaciones especiadas con canela y clavo, y suministro en sacos a granel.',
     photoSlotLabel: 'Proceso de té negro peruano',
-    image: '/assets/optimized/black_tea_leaves_macro.webp',
+    image: '/src/assets/images/peru_black_tea_huayopata_1796053836868.jpg',
   },
   {
     number: '06',
     id: 'envasado',
     title: 'Envasado',
     description:
-      'Acondicionamiento y empaque de productos derivados del té y líneas de infusiones adaptadas a requerimientos comerciales y de distribución.',
-    photoSlotLabel: 'Zona de envasado y empaque',
-    image: '/assets/optimized/export_tea_logistics.webp',
+      'Acondicionamiento y empaque de productos de té verde y té negro en formatos comerciales y sacos a granel adaptados a requerimientos de distribución.',
+    photoSlotLabel: 'Zona de envasado y sacos a granel',
+    image: '/src/assets/images/peru_tea_warehouse_sacks_1796053839949.jpg',
   },
   {
     number: '07',
     id: 'productos-terminados',
     title: 'Productos terminados',
     description:
-      'Lotes preparados para despacho comercial en presentaciones minoristas, institucionales o a granel, según disponibilidad vigente confirmada.',
+      'Lotes preparados para despacho comercial en presentaciones minoristas, institucionales o en sacos a granel, según disponibilidad vigente confirmada.',
     photoSlotLabel: 'Productos terminados listos para distribución',
-    image: '/assets/optimized/blog_peru_tea_cup.webp',
+    image: '/src/assets/images/peru_tea_cup_cusco_1796053838546.jpg',
   },
 ];

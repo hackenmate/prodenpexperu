@@ -1,4 +1,4 @@
-import {SEO_ROUTES, SeoMetaConfig} from './data/seoRoutes';
+import {SEO_ROUTES, type SeoMetaConfig} from './data/seoRoutes.ts';
 
 export {SEO_ROUTES};
 export type {SeoMetaConfig};
@@ -13,7 +13,7 @@ export function slugifySpanish(value: string): string {
 }
 
 export function isStaticHosting(): boolean {
-  if (import.meta.env.VITE_STATIC_MODE === 'true') return true;
+  if (import.meta.env?.VITE_STATIC_MODE === 'true') return true;
   if (typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io')) {
     return true;
   }
@@ -21,7 +21,7 @@ export function isStaticHosting(): boolean {
 }
 
 export function getBasePath(): string {
-  const base = (import.meta.env.BASE_URL || '/').trim();
+  const base = (import.meta.env?.BASE_URL || '/').trim();
   if (base === '/' || !base) return '';
   return `/${base.replace(/^\/+|\/+$/g, '')}`;
 }

@@ -84,8 +84,6 @@ export default function App() {
         setActiveTeaLine('te-verde');
       } else if (path === '/productos/te-negro') {
         setActiveTeaLine('te-negro');
-      } else if (path === '/productos/infusiones') {
-        setActiveTeaLine('infusiones');
       }
 
       const route = SEO_ROUTES.find((r) => r.path === path);
@@ -218,7 +216,7 @@ export default function App() {
                 {/* 3. NOSOTROS, ORIGEN HUAYOPATA, PRODUCCIÓN INDUSTRIAL Y MERCADOS */}
                 <ProductionAndOriginSection />
 
-                {/* 4. MAPA INTERACTIVO EN GOOGLE MAPS (Fábrica De Té Yanayaco - Huayopata, Cusco) */}
+                {/* 4. MAPA INTERACTIVO EN GOOGLE MAPS (Fábrica de Té MAR – PRODENPEX - Huayopata, Cusco) */}
                 <Suspense
                   fallback={
                     <section
