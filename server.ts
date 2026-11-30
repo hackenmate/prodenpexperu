@@ -6,8 +6,7 @@ import {fileURLToPath} from 'url';
 import dotenv from 'dotenv';
 import {SEO_ROUTES} from './src/data/seoRoutes.ts';
 import {SEED_BLOG_ARTICLES} from './src/data/blogSeed.ts';
-import {slugifySpanish} from './src/seo.ts';
-import type {BlogArticle, ContactInquiry, InquiryPurpose} from './src/types.ts';
+import type {BlogArticle} from './src/types.ts';
 
 dotenv.config();
 
@@ -16,7 +15,6 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const DATA_DIR = path.resolve(__dirname, 'data');
-const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.json');
 const BLOG_FILE = path.join(DATA_DIR, 'blog.json');
 const DEFAULT_CANONICAL_ORIGIN = 'https://www.prodenpex.pe';
 
@@ -36,9 +34,9 @@ const LEGACY_IMAGE_MAP: Record<string, string> = {
   '/src/assets/images/huayopata_cusco_tea_valley_1796053838432.jpg':
     '/assets/aistudio/image_66493ee5.png',
   '/src/assets/images/blog_peru_tea_cup_1795823603130.jpg':
-    '/src/assets/images/peru_tea_cup_cusco_1796053838546.jpg',
+    '/assets/aistudio/image_66493ee5.png',
   '/assets/optimized/blog_peru_tea_cup.webp':
-    '/src/assets/images/peru_tea_cup_cusco_1796053838546.jpg',
+    '/assets/aistudio/image_66493ee5.png',
   '/src/assets/images/tea_factory_conveyor_1795823602867.jpg':
     '/assets/optimized/tea_factory_conveyor.webp',
   '/src/assets/images/export_tea_logistics_1795823602351.jpg':
@@ -259,76 +257,10 @@ async function startServer() {
     res.json({apiKey});
   });
 
-  // Commercial contact & quotation inquiries endpoint
-  app.post('/api/inquiries', (req, res) => {
-    const body = req.body ?? {};
-    const name = String(body.name || '').trim();
-    const company = String(body.company || '').trim();
-    const email = String(body.email || '').trim();
-    const message = String(body.message || '').trim();
-
-    if (!name || !email || !email.includes('@')) {
-      return res.status(400).json({
-        error: 'Por favor ingresa tu nombre y un correo electrónico válido.',
-      });
-    }
-
-    const inquiries = readJsonFile<ContactInquiry[]>(INQUIRIES_FILE, () => []);
-    const inquiry: ContactInquiry = {
-      id: `inq-${Date.now()}`,
-      name,
-      company: company || 'Particular / Sin especificar',
-      email,
-      phone: String(body.phone || '').trim(),
-      market: String(body.market || 'Perú').trim(),
-      purpose: String(body.purpose || 'Contacto comercial') as InquiryPurpose,
-      productInterest: String(body.productInterest || 'Consulta general'),
-      message: message || 'Solicitud de información comercial.',
-      createdAt: new Date().toISOString(),
-    };
-
-    writeJsonFile(INQUIRIES_FILE, [inquiry, ...inquiries]);
-    res.status(201).json({inquiry});
-  });
-
-  // Blog endpoints
+  // Blog endpoint
   app.get('/api/blog', (_req, res) => {
     const articles = getBlogArticles();
     res.json({articles});
-  });
-
-  app.post('/api/blog', (req, res) => {
-    const body = req.body ?? {};
-    const title = String(body.title || '').trim();
-    const excerpt = String(body.excerpt || '').trim();
-    if (!title || !excerpt) {
-      return res.status(400).json({error: 'Título y resumen son obligatorios.'});
-    }
-    const slugBase = slugifySpanish(title);
-
-    const articles = getBlogArticles();
-    const newArticle: BlogArticle = {
-      slug: `${slugBase || 'articulo'}-${Date.now().toString().slice(-4)}`,
-      title,
-      category: body.category || 'Té Verde',
-      excerpt,
-      content: Array.isArray(body.content)
-        ? body.content
-        : String(body.content || excerpt)
-            .split('\n\n')
-            .filter(Boolean),
-      author: String(body.author || 'Equipo Editorial PRODENPEX'),
-      publishedAt: 'Publicación reciente',
-      readMinutes: Math.max(2, Number(body.readMinutes) || 4),
-      image: body.image || '/assets/optimized/blog_peru_tea_cup.webp',
-      seoKeywords: Array.isArray(body.seoKeywords)
-        ? body.seoKeywords
-        : ['té peruano', 'PRODENPEX'],
-    };
-
-    const updated = [newArticle, ...articles];
-    writeJsonFile(BLOG_FILE, updated);
-    res.status(201).json({article: newArticle});
   });
 
   // Dynamic robots.txt using centralized SITE_URL

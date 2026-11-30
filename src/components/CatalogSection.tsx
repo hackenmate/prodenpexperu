@@ -119,20 +119,20 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
         >
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#1E5D0C]">
-              Archivo de Líneas Productivas · PRODENPEX
+              Líneas Productivas · PRODENPEX
             </p>
             <h2
               id="catalogo-heading"
               className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight leading-[0.94] text-[#0B2909] mt-2 text-balance"
             >
-              CATÁLOGO HISTÓRICO.
+              VENTA A GRANEL.
               <br />
-              <span className="text-[#1E5D0C]">DOS LÍNEAS DE TÉ.</span>
+              <span className="text-[#1E5D0C]">DOS LÍNEAS EN SACOS.</span>
             </h2>
           </div>
 
           <p className="max-w-sm text-sm text-[#0B2909]/70 font-medium">
-            Té verde y té negro de Huayopata, La Convención, Cusco.
+            Té verde y té negro de Huayopata comercializados únicamente a granel en sacos, sin subproductos ni infusiones.
           </p>
         </SlideReveal>
 
@@ -280,9 +280,9 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                   <div className="flex items-start gap-3 bg-[#FAF7EB] border border-[#0B2909]/12 px-4 py-3 text-xs text-[#0B2909]/80">
                     <Info className="w-4 h-4 text-[#1E5D0C] shrink-0 mt-0.5" aria-hidden="true" />
                     <span>
-                      <strong>Vigencia comercial:</strong> Catálogo histórico de PRODENPEX. Los
-                      productos marcados como <em>vigencia por confirmar</em> requieren consulta
-                      directa para verificar producción actual.
+                      <strong>Modalidad comercial:</strong> Venta exclusiva a granel en sacos (sin
+                      subproductos ni fraccionamiento en infusiones). Consulta disponibilidad de
+                      lotes vigentes.
                     </span>
                   </div>
                 </div>
@@ -298,10 +298,15 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
               animate={{opacity: 1, x: 0}}
               exit={{opacity: 0, x: -24}}
               transition={{duration: 0.28, ease: SLIDE_EASE}}
-              className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch"
+              className={`mt-6 grid gap-5 items-stretch ${
+                lineProducts.length === 1
+                  ? 'grid-cols-1'
+                  : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+              }`}
             >
               {lineProducts.map((product, idx) => {
                 const isExpanded = Boolean(expandedProductIds[product.id]);
+                const isSingleBulk = lineProducts.length === 1;
 
                 return (
                   <motion.article
@@ -329,9 +334,19 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                           animate={{opacity: 1, y: 0}}
                           exit={{opacity: 0, y: -12}}
                           transition={{duration: 0.24, ease: SLIDE_EASE}}
-                          className="flex-1 flex flex-col justify-between"
+                          className={
+                            isSingleBulk
+                              ? 'grid grid-cols-1 md:grid-cols-12 items-stretch flex-1'
+                              : 'flex-1 flex flex-col justify-between'
+                          }
                         >
-                          <div className="aspect-[4/3] w-full overflow-hidden bg-[#092808]/10">
+                          <div
+                            className={
+                              isSingleBulk
+                                ? 'md:col-span-5 aspect-[16/10] md:aspect-auto md:min-h-[260px] w-full overflow-hidden bg-[#092808]/10'
+                                : 'aspect-[4/3] w-full overflow-hidden bg-[#092808]/10'
+                            }
+                          >
                             <img
                               src={assetUrl(product.image)}
                               alt={`${product.name} – PRODENPEX`}
@@ -344,13 +359,24 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                             />
                           </div>
 
-                          <div className="p-4">
+                          <div
+                            className={
+                              isSingleBulk
+                                ? 'md:col-span-7 p-6 md:p-8 flex flex-col justify-center space-y-2.5'
+                                : 'p-4'
+                            }
+                          >
                             <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1E5D0C]">
                               {product.availabilityLabel}
                             </p>
-                            <h4 className="font-display text-2xl font-bold uppercase text-[#092808] mt-0.5 leading-tight">
+                            <h4 className="font-display text-2xl md:text-3xl font-bold uppercase text-[#092808] leading-tight">
                               {product.name}
                             </h4>
+                            {isSingleBulk && (
+                              <p className="text-sm text-[#0B2909]/75 leading-relaxed max-w-xl">
+                                {product.description}
+                              </p>
+                            )}
                           </div>
                         </motion.div>
                       ) : (
@@ -360,7 +386,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                           animate={{opacity: 1, y: 0}}
                           exit={{opacity: 0, y: -10}}
                           transition={{duration: 0.26, ease: SLIDE_EASE}}
-                          className="flex-1 flex flex-col justify-between p-5"
+                          className="flex-1 flex flex-col justify-between p-5 md:p-6"
                         >
                           <div className="space-y-3">
                             <div className="flex items-start justify-between gap-3 pb-3 border-b border-white/15">

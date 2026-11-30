@@ -9,6 +9,8 @@
  * - Mercados históricos (Europa, EE. UU., Sudamérica) y canales nacionales: distinguir alcance histórico de operaciones vigentes confirmadas.
  */
 
+import type {ProductionArea} from '../types';
+
 export const COMPANY_CONFIG = {
   tradeName: 'PRODENPEX',
   brandMarkName: 'Té Mar®',
@@ -49,7 +51,7 @@ export const COMPANY_CONFIG = {
     pillars: [
       'Tradición familiar vinculada a la elaboración e industria del té en el sur del Perú.',
       'Planta Fábrica de Té MAR – PRODENPEX ubicada en Sector Yanayaco Chico s/n, Huayopata, La Convención, Cusco.',
-      'Desarrollo de productos de té verde y té negro a partir del procesamiento de hojas de té.',
+      'Elaboración de té verde y té negro comercializados íntegramente a granel en sacos.',
       'Plantaciones propias descritas históricamente como tipo jardín.',
     ],
   },
@@ -105,7 +107,7 @@ export const COMPANY_CONFIG = {
       },
       {
         name: 'Venta horizontal',
-        detail: 'Distribución tradicional en comercios minoristas y puntos de venta regionales.',
+        detail: 'Abastecimiento en sacos a granel para distribuidores y puntos comerciales regionales.',
       },
     ],
     internationalMarketsHistorical: [
@@ -124,17 +126,6 @@ export const COMPANY_CONFIG = {
     ],
   },
 };
-
-export interface ProductionArea {
-  number: string;
-  id: string;
-  title: string;
-  description: string;
-  photoSlotLabel: string;
-  image: string;
-  isPortrait?: boolean;
-  objectPositionClass?: string;
-}
 
 export const PRODUCTION_AREAS: ProductionArea[] = [
   {
@@ -172,8 +163,8 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
     id: 'elaboracion-te-verde',
     title: 'Elaboración de té verde',
     description:
-      'Línea enfocada en preservar el carácter vegetal de la hoja verde, utilizada tanto para formatos puros y aromáticos como para presentaciones en sacos a granel o en esencia.',
-    photoSlotLabel: 'Proceso de té verde peruano',
+      'Línea enfocada en preservar el carácter vegetal de la hoja verde, destinada exclusivamente a su comercialización a granel en sacos sin subproductos.',
+    photoSlotLabel: 'Proceso de té verde peruano a granel',
     image: '/src/assets/images/peru_green_tea_huayopata_1796053835723.jpg',
   },
   {
@@ -181,17 +172,17 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
     id: 'elaboracion-te-negro',
     title: 'Elaboración de té negro',
     description:
-      'Proceso tradicional orientado al desarrollo de té negro puro, combinaciones especiadas con canela y clavo, y suministro en sacos a granel.',
-    photoSlotLabel: 'Proceso de té negro peruano',
+      'Proceso tradicional de té negro peruano orientado exclusivamente a la venta mayorista a granel en sacos, sin mezclas ni subproductos.',
+    photoSlotLabel: 'Proceso de té negro peruano a granel',
     image: '/src/assets/images/peru_black_tea_huayopata_1796053836868.jpg',
   },
   {
     number: '06',
     id: 'envasado',
-    title: 'Envasado',
+    title: 'Ensacado a granel',
     description:
-      'Acondicionamiento y empaque de productos de té verde y té negro en formatos comerciales y sacos a granel adaptados a requerimientos de distribución.',
-    photoSlotLabel: 'Zona de envasado y sacos a granel',
+      'Acondicionamiento, pesaje y cierre de té verde y té negro exclusivamente en sacos a granel para despacho mayorista e industrial.',
+    photoSlotLabel: 'Zona de ensacado y sacos a granel',
     image: '/src/assets/images/peru_tea_warehouse_sacks_1796053839949.jpg',
   },
   {
@@ -199,8 +190,8 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
     id: 'productos-terminados',
     title: 'Productos terminados',
     description:
-      'Lotes preparados para despacho comercial en presentaciones minoristas, institucionales o en sacos a granel, según disponibilidad vigente confirmada.',
-    photoSlotLabel: 'Productos terminados listos para distribución',
-    image: '/src/assets/images/peru_tea_cup_cusco_1796053838546.jpg',
+      'Lotes de té verde y té negro preparados exclusivamente en sacos a granel para despacho comercial, según disponibilidad vigente confirmada.',
+    photoSlotLabel: 'Lotes en sacos listos para despacho a granel',
+    image: '/src/assets/images/peru_tea_warehouse_sacks_1796053839949.jpg',
   },
 ];

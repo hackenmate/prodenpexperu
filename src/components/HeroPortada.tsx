@@ -12,137 +12,6 @@ import {motion, useReducedMotion} from 'motion/react';
 import {assetUrl, navigateToSeoRoute, withBasePath} from '../seo';
 import {SLIDE_EASE} from './MotionPrimitives';
 
-interface SproutInstance {
-  x: number;
-  y: number;
-  rotate: number;
-  scaleX: number;
-  scaleY: number;
-  budFill: string;
-  upperLeafFill: string;
-  lowerLeafFill: string;
-}
-
-const SPROUT_TILE_INSTANCES: SproutInstance[] = [
-  {
-    x: 56,
-    y: 62,
-    rotate: -15,
-    scaleX: 1,
-    scaleY: 1,
-    budFill: '#8fc441',
-    upperLeafFill: '#3f7a2a',
-    lowerLeafFill: '#2f6320',
-  },
-  {
-    x: 162,
-    y: 138,
-    rotate: 21,
-    scaleX: -0.78,
-    scaleY: 0.78,
-    budFill: '#8fc441',
-    upperLeafFill: '#2f6320',
-    lowerLeafFill: '#3f7a2a',
-  },
-  {
-    x: 82,
-    y: 236,
-    rotate: 12,
-    scaleX: 1.12,
-    scaleY: 1.12,
-    budFill: '#8fc441',
-    upperLeafFill: '#3f7a2a',
-    lowerLeafFill: '#2f6320',
-  },
-  {
-    x: 168,
-    y: 336,
-    rotate: -24,
-    scaleX: 0.86,
-    scaleY: 0.86,
-    budFill: '#8fc441',
-    upperLeafFill: '#2f6320',
-    lowerLeafFill: '#3f7a2a',
-  },
-  {
-    x: 48,
-    y: 418,
-    rotate: 17,
-    scaleX: -0.72,
-    scaleY: 0.72,
-    budFill: '#8fc441',
-    upperLeafFill: '#3f7a2a',
-    lowerLeafFill: '#2f6320',
-  },
-];
-
-const TeaSproutPattern: React.FC<{patternId: string; mirrored?: boolean}> = ({
-  patternId,
-  mirrored = false,
-}) => (
-  <svg
-    aria-hidden="true"
-    className={`absolute inset-0 w-full h-full opacity-35 pointer-events-none select-none ${
-      mirrored ? 'scale-x-[-1]' : ''
-    }`}
-  >
-    <defs>
-      <pattern
-        id={patternId}
-        width="220"
-        height="480"
-        patternUnits="userSpaceOnUse"
-      >
-        {SPROUT_TILE_INSTANCES.map((item, idx) => (
-          <g
-            key={idx}
-            transform={`translate(${item.x} ${item.y}) rotate(${item.rotate}) scale(${item.scaleX} ${item.scaleY})`}
-          >
-            {/* Tallo del brote */}
-            <path
-              d="M0,34 Q-1,14 0,-8"
-              fill="none"
-              stroke={item.upperLeafFill}
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-            {/* Cogollo apical */}
-            <path
-              d="M0,-8 C-4,-17 -3.5,-28 0,-37 C3.5,-28 4,-17 0,-8 Z"
-              fill={item.budFill}
-            />
-            {/* Primera hoja superior */}
-            <path
-              d="M0,-3 C9,-14 23,-17 34,-11 C25,0 11,4 0,-3 Z"
-              fill={item.upperLeafFill}
-            />
-            <path
-              d="M2,-3 Q16,-11 29,-10"
-              fill="none"
-              stroke="#8fc441"
-              strokeWidth="1"
-              strokeLinecap="round"
-            />
-            {/* Segunda hoja inferior */}
-            <path
-              d="M0,11 C-12,-2 -28,-4 -40,5 C-30,17 -14,20 0,11 Z"
-              fill={item.lowerLeafFill}
-            />
-            <path
-              d="M-2,11 Q-19,4 -35,6"
-              fill="none"
-              stroke="#8fc441"
-              strokeWidth="1"
-              strokeLinecap="round"
-            />
-          </g>
-        ))}
-      </pattern>
-    </defs>
-    <rect width="100%" height="100%" fill={`url(#${patternId})`} />
-  </svg>
-);
-
 export const HeroPortada: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -219,23 +88,13 @@ export const HeroPortada: React.FC = () => {
       aria-labelledby="hero-heading"
       className="relative bg-[#0b2a0f] text-white overflow-hidden"
     >
-      {/* Widescreen 3-Column Stage: Left Tea Sprout Side | Exact 16:9 Video | Mirrored Right Side */}
-      <div className="w-full min-[900px]:flex min-[900px]:items-stretch bg-[#0b2a0f]">
-        {/* Left Botanical Side Column (auto-fills leftover space on ultrawide screens, collapses on <=16:9 and <900px) */}
-        <div
-          aria-hidden="true"
-          className="hidden min-[900px]:block flex-1 min-w-0 bg-[#0b2a0f] relative overflow-hidden"
-        >
-          <TeaSproutPattern patternId="prodenpex-tea-sprouts-left" />
-          <div className="absolute inset-y-0 right-0 w-[2px] bg-[#F5C400]" />
-        </div>
-
-        {/* Center Exact 16:9 Primary Video Portada */}
-        <div className="relative w-full min-[900px]:w-[min(100%,calc((100vh-4.25rem)*16/9))] min-[900px]:shrink-0 aspect-video bg-[#0b2a0f] overflow-hidden">
+      {/* Centered 16:9 Video Portada */}
+      <div className="w-full flex justify-center bg-[#0b2a0f]">
+        <div className="relative w-full min-[900px]:w-[min(100%,calc((100vh-5rem)*16/9))] min-[900px]:shrink-0 aspect-video bg-[#0b2a0f] overflow-hidden">
           {/* Instant frame-0 poster matching the video 1:1 so zero old photo appears */}
           <img
             src={assetUrl('/assets/optimized/hero_portada_poster.webp')}
-            alt="Fábrica de Té PRODENPEX en Huayopata, Cusco"
+            alt="Fábrica de Té MAR – PRODENPEX en Huayopata, Cusco"
             width={1280}
             height={720}
             fetchPriority="high"
@@ -248,7 +107,7 @@ export const HeroPortada: React.FC = () => {
 
           <video
             ref={videoRef}
-            src={assetUrl('/assets/optimized/prodenpex-portada.mp4')}
+            src={assetUrl('/assets/aistudio/prodenpexvidoentrada2.0_60960358.mp4')}
             poster={assetUrl('/assets/optimized/hero_portada_poster.webp')}
             autoPlay={!prefersReducedMotion}
             muted={isMuted}
@@ -366,15 +225,6 @@ export const HeroPortada: React.FC = () => {
               </button>
             </div>
           </motion.div>
-        </div>
-
-        {/* Right Botanical Side Column (mirrored horizontally for visual variety) */}
-        <div
-          aria-hidden="true"
-          className="hidden min-[900px]:block flex-1 min-w-0 bg-[#0b2a0f] relative overflow-hidden"
-        >
-          <div className="absolute inset-y-0 left-0 w-[2px] bg-[#F5C400]" />
-          <TeaSproutPattern patternId="prodenpex-tea-sprouts-right" mirrored />
         </div>
       </div>
 

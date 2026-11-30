@@ -30,27 +30,27 @@ export const SEO_ROUTES: SeoMetaConfig[] = [
   {
     path: '/productos',
     sectionId: 'productos',
-    title: 'Catálogo Histórico de Productos | Fábrica de Té MAR – PRODENPEX',
+    title: 'Líneas de Té Verde y Té Negro a Granel en Sacos | Fábrica de Té MAR – PRODENPEX',
     description:
-      'Explora el catálogo histórico de PRODENPEX: línea de té verde peruano, línea de té negro peruano y presentaciones en sacos a granel.',
+      'Explora las dos líneas productivas de PRODENPEX: té verde peruano y té negro peruano comercializados exclusivamente a granel en sacos.',
     changefreq: 'weekly',
     priority: '0.9',
   },
   {
     path: '/productos/te-verde',
     sectionId: 'productos',
-    title: 'Línea de Té Verde Peruano y a Granel | Fábrica de Té MAR – PRODENPEX',
+    title: 'Línea de Té Verde Peruano a Granel en Sacos | Fábrica de Té MAR – PRODENPEX',
     description:
-      'Catálogo histórico de té verde peruano PRODENPEX: puro, con durazno, mandarina, hierba luisa, a granel y en esencia elaborado en Huayopata, Cusco.',
+      'Té verde peruano PRODENPEX elaborado en Huayopata, Cusco y comercializado exclusivamente a granel en sacos, sin subproductos ni infusiones.',
     changefreq: 'weekly',
     priority: '0.85',
   },
   {
     path: '/productos/te-negro',
     sectionId: 'productos',
-    title: 'Línea de Té Negro Peruano y a Granel | Fábrica de Té MAR – PRODENPEX',
+    title: 'Línea de Té Negro Peruano a Granel en Sacos | Fábrica de Té MAR – PRODENPEX',
     description:
-      'Catálogo histórico de té negro peruano PRODENPEX: té negro puro, con canela y clavo, y té negro a granel desde Huayopata, Perú.',
+      'Té negro peruano PRODENPEX comercializado exclusivamente a granel en sacos desde Huayopata, La Convención, Cusco, Perú.',
     changefreq: 'weekly',
     priority: '0.85',
   },
@@ -59,7 +59,7 @@ export const SEO_ROUTES: SeoMetaConfig[] = [
     sectionId: 'produccion',
     title: 'Producción e Industria – Procesamiento de Té en Perú | Fábrica de Té MAR',
     description:
-      'Conoce las áreas productivas de Fábrica de Té MAR – PRODENPEX: cultivo, materia prima, procesamiento, elaboración de té verde y té negro, envasado y producto terminado.',
+      'Conoce las áreas productivas de Fábrica de Té MAR – PRODENPEX: cultivo, materia prima, procesamiento, elaboración de té verde y té negro y ensacado a granel.',
     changefreq: 'monthly',
     priority: '0.85',
   },

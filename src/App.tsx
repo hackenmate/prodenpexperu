@@ -204,7 +204,7 @@ export default function App() {
                   </div>
                 )}
 
-                {/* 1. HERO PORTADA (Video de entrada + animación del logo hacia el costado superior derecho) */}
+                {/* 1. HERO PORTADA (Video de entrada institucional) */}
                 <HeroPortada />
 
                 {/* 2. CATÁLOGO HISTÓRICO DE PRODUCTOS */}

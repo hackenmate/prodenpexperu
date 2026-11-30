@@ -31,7 +31,9 @@ export interface ProductionArea {
   title: string;
   description: string;
   photoSlotLabel: string;
-  image?: string;
+  image: string;
+  isPortrait?: boolean;
+  objectPositionClass?: string;
 }
 
 export type BlogCategory =
@@ -50,23 +52,4 @@ export interface BlogArticle {
   readMinutes: number;
   image: string;
   seoKeywords: string[];
-}
-
-export type InquiryPurpose =
-  | 'Solicitar cotización'
-  | 'Consultar por ventas mayoristas'
-  | 'Consultar por distribución'
-  | 'Contacto comercial';
-
-export interface ContactInquiry {
-  id: string;
-  name: string;
-  company: string;
-  email: string;
-  phone: string;
-  market: string;
-  purpose: InquiryPurpose;
-  productInterest: string;
-  message: string;
-  createdAt: string;
 }

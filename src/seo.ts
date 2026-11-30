@@ -3,15 +3,6 @@ import {SEO_ROUTES, type SeoMetaConfig} from './data/seoRoutes.ts';
 export {SEO_ROUTES};
 export type {SeoMetaConfig};
 
-export function slugifySpanish(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-}
-
 export function isStaticHosting(): boolean {
   if (import.meta.env?.VITE_STATIC_MODE === 'true') return true;
   if (typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io')) {

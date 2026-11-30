@@ -10,7 +10,7 @@ export const SEED_BLOG_ARTICLES: BlogArticle[] = [
     content: [
       'El té verde se obtiene a partir de hojas de Camellia sinensis que no pasan por una etapa de oxidación prolongada. Gracias a ello, mantiene sus polifenoles naturales, su color vegetal y una bebida ligera y aromática.',
       'En el distrito de Huayopata, provincia de La Convención, Cusco, el cultivo y procesamiento del té verde forma parte de la tradición agrícola e industrial sostenida por Fábrica de Té MAR – PRODENPEX.',
-      'Tanto en su versión pura como en combinaciones con durazno, mandarina o hierba luisa, el té verde peruano ofrece una alternativa versátil para consumidores que buscan una bebida cotidiana con bajo contenido calórico.',
+      'En Fábrica de Té MAR – PRODENPEX, el té verde peruano se elabora sin aditivos ni subproductos y se comercializa íntegramente a granel en sacos para envasadores y compradores mayoristas.',
     ],
     author: 'Equipo Editorial PRODENPEX',
     publishedAt: 'Archivo informativo',
@@ -23,11 +23,11 @@ export const SEED_BLOG_ARTICLES: BlogArticle[] = [
     title: 'Té negro peruano: aroma cálido, cuerpo y tradición de La Convención',
     category: 'Té Negro',
     excerpt:
-      'El procesamiento tradicional de la hoja de té negro desarrolla su color ámbar característico y combina de forma natural con especias como la canela y el clavo.',
+      'El procesamiento tradicional de la hoja de té negro desarrolla su color ámbar característico y cuerpo firme para abastecimiento a granel en sacos.',
     content: [
       'En la elaboración de té negro, las hojas pasan por marchitamiento, enrollado y oxidación controlada antes del secado. Este proceso transforma los compuestos de la hoja fresca y aporta un sabor más intenso y redondo en taza.',
-      'Dentro de los registros históricos de Fábrica de Té MAR – PRODENPEX, el té negro ocupa un lugar central tanto en formato puro como en mezcla especiada con canela y clavo, así como en presentaciones en sacos a granel para el comercio mayorista.',
-      'Su versatilidad permite prepararlo solo o acompañado, siendo habitual en servicios de hotelería, autoservicios y distribución tradicional.',
+      'Dentro de la producción de Fábrica de Té MAR – PRODENPEX, el té negro se elabora sin subproductos ni mezclas, comercializándose íntegramente a granel en sacos para el comercio mayorista e industria.',
+      'Su calidad constante permite abastecer a distribuidores, envasadores, hotelería y compradores mayoristas que requieren volumen en sacos.',
     ],
     author: 'Equipo Editorial PRODENPEX',
     publishedAt: 'Archivo informativo',

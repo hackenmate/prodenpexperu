@@ -31,24 +31,24 @@ export const Navbar: React.FC<NavbarProps> = ({activePath}) => {
 
   return (
     <header className="sticky top-0 z-40 bg-[#092808]/95 backdrop-blur-sm border-b border-white/10 text-white">
-      <div className="max-w-[1440px] mx-auto h-16 px-6 md:px-10 flex items-center justify-between gap-8">
+      <div className="max-w-[1440px] mx-auto h-[72px] sm:h-20 px-6 md:px-10 flex items-center justify-between gap-8">
         {/* Zone 1: Brand Wordmark with official PRODENPEX logo */}
         <a
           href={withBasePath('/')}
           onClick={(e) => handleNavClick(e, '/', 'inicio')}
-          className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] rounded group"
+          className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] rounded group"
           aria-label="PRODENPEX – Fábrica de Té en Perú, Ir al inicio"
         >
           <img
             src={assetUrl('/assets/optimized/prodenpex-logo.webp')}
             alt="Logo Té Mar PRODENPEX"
-            width={32}
-            height={32}
+            width={56}
+            height={56}
             decoding="async"
-            className="w-8 h-8 rounded object-cover border border-[#EAC100]/40 shrink-0 transition-transform duration-200 group-hover:scale-105"
+            className="w-12 h-12 sm:w-14 sm:h-14 rounded-md object-contain bg-[#061C05]/50 border border-[#EAC100]/45 shrink-0 transition-transform duration-200 group-hover:scale-105"
             referrerPolicy="no-referrer"
           />
-          <span className="font-display text-2xl font-extrabold tracking-wide uppercase text-white">
+          <span className="font-display text-2xl sm:text-[26px] font-extrabold tracking-wide uppercase text-white">
             PRODENPEX
           </span>
         </a>
