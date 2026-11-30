@@ -8,7 +8,7 @@ import {ProductionAndOriginSection} from './components/ProductionAndOriginSectio
 import {BlogSection} from './components/BlogSection';
 import {ContactSection} from './components/ContactSection';
 import {SharePage} from './components/SharePage';
-import {SLIDE_EASE, SlideReveal} from './components/MotionPrimitives';
+import {SLIDE_EASE} from './components/MotionPrimitives';
 import {COMPANY_CONFIG} from './data/companyConfig';
 import {SEED_BLOG_ARTICLES} from './data/blogSeed';
 import {
@@ -26,10 +26,23 @@ const PeruTeaMapsSection = lazy(() =>
   import('./components/PeruTeaMapsSection').then((m) => ({default: m.PeruTeaMapsSection}))
 );
 
+const SCROLL_SECTIONS = [
+  'inicio',
+  'productos',
+  'nosotros',
+  'origen-huayopata',
+  'produccion',
+  'mercados',
+  'mapa-huayopata',
+  'blog',
+  'contacto',
+];
+
 export default function App() {
   const [activePath, setActivePath] = useState<string>(() =>
     stripBasePath(window.location.pathname || '/')
   );
+  const [activeSectionId, setActiveSectionId] = useState<string>('inicio');
   const [activeTeaLine, setActiveTeaLine] = useState<TeaLineId>('te-verde');
   const [articles, setArticles] = useState<BlogArticle[]>(SEED_BLOG_ARTICLES);
   const [selectedArticleSlug, setSelectedArticleSlug] = useState<string | null>(null);
@@ -42,7 +55,7 @@ export default function App() {
     return () => window.removeEventListener('gmp-quota-exceeded', onQuota);
   }, []);
 
-  // Load Blog articles from backend (skip on static hosts like GitHub Pages to avoid 404 console errors)
+  // Load Blog articles from backend (skip on static hosts like GitHub Pages)
   useEffect(() => {
     if (isStaticHosting()) return;
     fetch('/api/blog')
@@ -75,6 +88,7 @@ export default function App() {
         const slug = path.replace('/blog-beneficios-te-peruano/', '').trim();
         setSelectedArticleSlug(slug || null);
         setIsUnknownRoute(false);
+        setActiveSectionId('blog');
         pendingScrollSectionRef.current = comingFromShare ? 'blog' : null;
         return;
       }
@@ -89,6 +103,7 @@ export default function App() {
       const route = SEO_ROUTES.find((r) => r.path === path);
       if (route) {
         setIsUnknownRoute(false);
+        setActiveSectionId(route.sectionId);
         updateDocumentSeo({
           title: route.title,
           description: route.description,
@@ -110,7 +125,86 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Deterministically scroll after route/view mount (prevents race when leaving /compartir)
+  // ScrollSpy via IntersectionObserver across all page sections + bottom-of-page guard for Contacto
+  useEffect(() => {
+    if (activePath === '/compartir') return;
+
+    const sectionRatio = new Map<string, number>();
+
+    const updateClosestSection = () => {
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 100;
+      if (nearBottom) {
+        setActiveSectionId('contacto');
+        return;
+      }
+
+      let bestId = '';
+      let bestScore = -1;
+      for (const id of SCROLL_SECTIONS) {
+        const ratio = sectionRatio.get(id) ?? 0;
+        if (ratio > bestScore) {
+          bestScore = ratio;
+          bestId = id;
+        }
+      }
+
+      if (bestScore > 0 && bestId) {
+        setActiveSectionId(bestId);
+        return;
+      }
+
+      // Positional fallback relative to viewport anchor line
+      const anchorY = 140;
+      let fallbackId = 'inicio';
+      for (const id of SCROLL_SECTIONS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= anchorY && rect.bottom > anchorY) {
+          fallbackId = id;
+          break;
+        }
+      }
+      setActiveSectionId(fallbackId);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = entry.target.getAttribute('id');
+          if (id) {
+            sectionRatio.set(id, entry.isIntersecting ? entry.intersectionRatio : 0);
+          }
+        }
+        updateClosestSection();
+      },
+      {
+        rootMargin: '-18% 0px -48% 0px',
+        threshold: [0, 0.1, 0.25, 0.5, 0.75],
+      }
+    );
+
+    const observeAll = () => {
+      for (const id of SCROLL_SECTIONS) {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      }
+    };
+
+    observeAll();
+    // Re-observe once lazy Maps section resolves
+    const lazyRetry = window.setTimeout(observeAll, 900);
+
+    window.addEventListener('scroll', updateClosestSection, {passive: true});
+    return () => {
+      window.clearTimeout(lazyRetry);
+      observer.disconnect();
+      window.removeEventListener('scroll', updateClosestSection);
+    };
+  }, [activePath]);
+
+  // Deterministically scroll after route/view mount
   useEffect(() => {
     if (activePath === '/compartir') return;
     const sectionId = pendingScrollSectionRef.current;
@@ -139,10 +233,16 @@ export default function App() {
     }
   }, [selectedArticleSlug, articles]);
 
+  const footerRoutes = SEO_ROUTES.filter(
+    (r) =>
+      r.path !== '/' &&
+      r.path !== '/productos/te-verde' &&
+      r.path !== '/productos/te-negro'
+  );
+
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#FAF7EB] text-[#0B2909]">
-        {/* Google Maps Demo-Key Quota Banner (Case A Requirement) */}
+      <div className="min-h-screen flex flex-col bg-[#FAF7EB] text-[#174B14]">
         {quotaExceeded && (
           <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
             <span>
@@ -160,7 +260,7 @@ export default function App() {
           </div>
         )}
 
-        <Navbar activePath={activePath} />
+        <Navbar activeSectionId={activeSectionId} />
 
         <main className="flex-1">
           {activePath === '/compartir' ? (
@@ -178,140 +278,100 @@ export default function App() {
               />
             </motion.div>
           ) : (
-            <motion.div
-              key="route-main-deck"
-              initial={{opacity: 0}}
-              animate={{opacity: 1}}
-              transition={{duration: 0.2}}
-            >
-                {isUnknownRoute && (
-                  <div
-                    role="alert"
-                    className="bg-[#EAC100] text-[#092808] px-6 py-3 text-xs md:text-sm font-medium flex flex-wrap items-center justify-center gap-3 border-b border-[#092808]/15"
-                  >
-                    <span>La ruta solicitada no existe (404).</span>
-                    <a
-                      href="/"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        setIsUnknownRoute(false);
-                        navigateToSeoRoute('/', 'inicio');
-                      }}
-                      className="font-bold underline hover:text-[#1E5D0C]"
-                    >
-                      Volver a la página principal de PRODENPEX
-                    </a>
-                  </div>
-                )}
-
-                {/* 1. HERO PORTADA (Video de entrada institucional) */}
-                <HeroPortada />
-
-                {/* 2. CATÁLOGO HISTÓRICO DE PRODUCTOS */}
-                <CatalogSection
-                  activeLine={activeTeaLine}
-                  onSelectLine={setActiveTeaLine}
-                />
-
-                {/* 3. NOSOTROS, ORIGEN HUAYOPATA, PRODUCCIÓN INDUSTRIAL Y MERCADOS */}
-                <ProductionAndOriginSection />
-
-                {/* 4. MAPA INTERACTIVO EN GOOGLE MAPS (Fábrica de Té MAR – PRODENPEX - Huayopata, Cusco) */}
-                <Suspense
-                  fallback={
-                    <section
-                      id="mapa-huayopata"
-                      aria-label="Cargando mapa de Huayopata, Cusco"
-                      className="bg-[#FAF7EB] py-12 px-6 md:px-10 min-h-[380px] flex items-center justify-center border-t border-[#0B2909]/10"
-                    >
-                      <p className="text-sm text-[#0B2909]/70">
-                        Cargando mapa interactivo de Huayopata, Cusco...
-                      </p>
-                    </section>
-                  }
+            <div key="route-main-deck">
+              {isUnknownRoute && (
+                <div
+                  role="alert"
+                  className="bg-[#EAC100] text-[#174B14] px-6 py-3 text-sm font-medium flex flex-wrap items-center justify-center gap-3 border-b border-[#174B14]/15"
                 >
-                  <PeruTeaMapsSection />
-                </Suspense>
-
-                {/* 5. BLOG SOBRE BENEFICIOS DEL TÉ PERUANO */}
-                <BlogSection
-                  articles={articles}
-                  selectedSlug={selectedArticleSlug}
-                  onSelectArticle={(art) => setSelectedArticleSlug(art ? art.slug : null)}
-                />
-
-                {/* 6. CONTACTO EMPRESARIAL */}
-                <ContactSection />
-
-                {/* Sticker flotante del certificado debajo de Contacto */}
-                <SlideReveal direction="zoom" className="bg-[#FAF7EB] pt-0 pb-8 px-6 flex justify-center">
-                  <motion.div
-                    whileHover={{y: -4, scale: 1.025}}
-                    transition={{duration: 0.22, ease: SLIDE_EASE}}
-                    className="relative overflow-hidden px-7 py-4.5 rounded-xl border border-slate-400/75 ring-1 ring-inset ring-white/85 bg-[linear-gradient(135deg,#d7dee6_0%,#f8fafc_20%,#b4c0cc_44%,#ffffff_53%,#cdd6e0_76%,#98a4b3_100%)] shadow-[0_12px_28px_-8px_rgba(15,23,42,0.28),inset_0_1px_1px_rgba(255,255,255,0.95)]"
+                  <span>La ruta solicitada no existe (404).</span>
+                  <a
+                    href="/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setIsUnknownRoute(false);
+                      navigateToSeoRoute('/', 'inicio');
+                    }}
+                    className="font-bold underline hover:text-[#246E12]"
                   >
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/55 via-transparent to-slate-500/15"
-                    />
-                    <img
-                      src={assetUrl('/assets/optimized/iso-sticker.webp')}
-                      alt="Certificado ISO 9001:2015"
-                      width={600}
-                      height={231}
-                      loading="lazy"
-                      decoding="async"
-                      className="relative z-10 h-20 md:h-24 w-auto object-contain mix-blend-multiply grayscale contrast-[1.22] brightness-[0.96] drop-shadow-[0_1px_0_rgba(255,255,255,0.85)]"
-                      referrerPolicy="no-referrer"
-                    />
-                    <motion.div
-                      aria-hidden="true"
-                      initial={{x: '-140%'}}
-                      animate={{x: '240%'}}
-                      transition={{
-                        repeat: Infinity,
-                        repeatDelay: 3,
-                        duration: 1.5,
-                        ease: 'easeInOut',
-                      }}
-                      className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/2 z-20 skew-x-[-24deg] bg-gradient-to-r from-transparent via-white/75 to-transparent"
-                    />
-                  </motion.div>
-                </SlideReveal>
-            </motion.div>
+                    Volver a la página principal de PRODENPEX
+                  </a>
+                </div>
+              )}
+
+              {/* 1. HERO PORTADA (#174B14) */}
+              <HeroPortada />
+
+              {/* 2. PRODUCTOS A GRANEL (#FAF7EB) */}
+              <CatalogSection
+                activeLine={activeTeaLine}
+                onSelectLine={setActiveTeaLine}
+              />
+
+              {/* 3. NOSOTROS (#174B14), HUAYOPATA (#FAF7EB), PRODUCCIÓN (#174B14), MERCADOS (#FAF7EB) */}
+              <ProductionAndOriginSection />
+
+              {/* 4. MAPA EN GOOGLE MAPS (#174B14) */}
+              <Suspense
+                fallback={
+                  <section
+                    id="mapa-huayopata"
+                    data-scroll-section="mapa-huayopata"
+                    aria-label="Cargando mapa de Huayopata, Cusco"
+                    className="bg-[#174B14] text-white py-12 px-6 md:px-10 min-h-[380px] flex items-center justify-center"
+                  >
+                    <p className="text-base text-white/90">
+                      Cargando mapa interactivo de Huayopata, Cusco...
+                    </p>
+                  </section>
+                }
+              >
+                <PeruTeaMapsSection />
+              </Suspense>
+
+              {/* 5. BLOG (#FAF7EB) */}
+              <BlogSection
+                articles={articles}
+                selectedSlug={selectedArticleSlug}
+                onSelectArticle={(art) => setSelectedArticleSlug(art ? art.slug : null)}
+              />
+
+              {/* 6. CONTACTO COMERCIAL & ISO 9001:2015 (#174B14) */}
+              <ContactSection />
+            </div>
           )}
         </main>
 
         {/* FOOTER */}
-        <footer className="bg-[#092808] text-white border-t border-white/10 px-6 md:px-10 py-10">
+        <footer className="bg-[#10360E] text-white border-t-2 border-[#EAC100] px-6 md:px-10 py-10">
           <div className="max-w-[1440px] mx-auto">
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
-              <div className="flex items-center gap-3">
+            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-8 border-b border-white/15">
+              <div className="flex items-center gap-3.5">
                 <img
                   src={assetUrl('/assets/optimized/prodenpex-logo.webp')}
-                  alt="Logo PRODENPEX Té Mar"
-                  width={40}
-                  height={40}
+                  alt="Logo PRODENPEX Té MAR"
+                  width={48}
+                  height={48}
                   loading="lazy"
                   decoding="async"
-                  className="w-10 h-10 object-cover border border-[#EAC100]/40"
+                  className="w-12 h-12 rounded-xl object-contain bg-[#174B14] border border-[#EAC100]/45"
                   referrerPolicy="no-referrer"
                 />
                 <div>
                   <p className="font-display text-2xl font-extrabold uppercase tracking-wide text-[#EAC100]">
-                    {COMPANY_CONFIG.tradeName}
+                    {COMPANY_CONFIG.tradeName} · {COMPANY_CONFIG.brandMarkName}
                   </p>
-                  <p className="text-xs text-white/70">
-                    {COMPANY_CONFIG.location.shortAddress}
+                  <p className="text-sm text-white/85">
+                    Fábrica de Té MAR · {COMPANY_CONFIG.location.shortAddress}
                   </p>
                 </div>
               </div>
 
               <nav
                 aria-label="Enlaces del pie de página"
-                className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-white/75"
+                className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/85"
               >
-                {SEO_ROUTES.slice(1).map((route) => (
+                {footerRoutes.map((route) => (
                   <a
                     key={route.path}
                     href={withBasePath(route.path)}
@@ -319,17 +379,11 @@ export default function App() {
                       e.preventDefault();
                       navigateToSeoRoute(route.path, route.sectionId);
                     }}
-                    className="hover:text-[#EAC100] transition-colors"
+                    className="hover:text-[#EAC100] transition-colors py-1"
                   >
-                    {route.path.replace('/', '').replace(/\//g, ' · ').replace(/-/g, ' ')}
+                    {route.footerLabel}
                   </a>
                 ))}
-                <a
-                  href={withBasePath('/sitemap.xml')}
-                  className="hover:text-[#EAC100] transition-colors"
-                >
-                  sitemap.xml
-                </a>
               </nav>
 
               <a
@@ -338,19 +392,20 @@ export default function App() {
                   e.preventDefault();
                   navigateToSeoRoute('/', 'inicio');
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-[#EAC100] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full border border-white/20 hover:border-[#EAC100] hover:bg-white/5 text-sm font-semibold text-white hover:text-[#EAC100] transition-all whitespace-nowrap shrink-0"
               >
                 <span>Volver al inicio</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
 
-            <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/55">
+            <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm text-white/80">
               <span>
-                © {new Date().getFullYear()} {COMPANY_CONFIG.tradeName}. Fabricante de té peruano
-                en Huayopata, Cusco.
+                © {new Date().getFullYear()} {COMPANY_CONFIG.tradeName} ({COMPANY_CONFIG.factoryName}). Fabricante de té verde y té negro a granel en Huayopata, Cusco.
               </span>
-              <span>RUC histórico publicado: {COMPANY_CONFIG.historicalRuc.value}</span>
+              <span className="font-semibold text-[#EAC100]">
+                RUC: {COMPANY_CONFIG.ruc.value}
+              </span>
             </div>
           </div>
         </footer>

@@ -1,6 +1,7 @@
 export interface SeoMetaConfig {
   path: string;
   sectionId: string;
+  footerLabel: string;
   title: string;
   description: string;
   changefreq: 'weekly' | 'monthly';
@@ -12,108 +13,120 @@ export const SEO_ROUTES: SeoMetaConfig[] = [
   {
     path: '/',
     sectionId: 'inicio',
-    title: 'PRODENPEX | Fábrica de Té MAR en Huayopata – Té Verde y Té Negro de Cusco',
+    footerLabel: 'Inicio',
+    title: 'Fábrica de Té en Perú | Té MAR – PRODENPEX (Té a Granel)',
     description:
-      'Fábrica de Té MAR – PRODENPEX en Huayopata, La Convención, Cusco. Procesamiento de té verde peruano, té negro peruano y suministro en sacos a granel.',
+      'Fábrica de té en Perú con 81 años de trayectoria. Té verde y té negro peruano marca Té MAR en sacos a granel desde Huayopata, Cusco. Cotiza directo.',
     changefreq: 'weekly',
     priority: '1.0',
   },
   {
-    path: '/nosotros',
-    sectionId: 'nosotros',
-    title: 'Nosotros – Trayectoria Familiar y Fábrica de Té MAR en Cusco | PRODENPEX',
-    description:
-      'Tradición familiar vinculada al procesamiento de hojas de té y desarrollo de té verde y té negro en Fábrica de Té MAR – PRODENPEX, Sector Yanayaco Chico s/n, Huayopata.',
-    changefreq: 'monthly',
-    priority: '0.9',
-  },
-  {
     path: '/productos',
     sectionId: 'productos',
-    title: 'Líneas de Té Verde y Té Negro a Granel en Sacos | Fábrica de Té MAR – PRODENPEX',
+    footerLabel: 'Productos a granel',
+    title: 'Té Perú a Granel en Sacos | Fábrica de Té MAR – PRODENPEX',
     description:
-      'Explora las dos líneas productivas de PRODENPEX: té verde peruano y té negro peruano comercializados exclusivamente a granel en sacos.',
+      'Líneas de té verde y té negro del Perú marca Té MAR elaboradas en Huayopata, Cusco y comercializadas exclusivamente a granel en sacos para industria.',
     changefreq: 'weekly',
     priority: '0.9',
   },
   {
     path: '/productos/te-verde',
     sectionId: 'productos',
-    title: 'Línea de Té Verde Peruano a Granel en Sacos | Fábrica de Té MAR – PRODENPEX',
+    footerLabel: 'Té verde a granel',
+    title: 'Té Verde Perú a Granel en Sacos | Fábrica de Té MAR',
     description:
-      'Té verde peruano PRODENPEX elaborado en Huayopata, Cusco y comercializado exclusivamente a granel en sacos, sin subproductos ni infusiones.',
+      'Té verde del Perú marca Té MAR elaborado por PRODENPEX en Huayopata, Cusco. Venta mayorista directa de fábrica en sacos a granel.',
     changefreq: 'weekly',
     priority: '0.85',
   },
   {
     path: '/productos/te-negro',
     sectionId: 'productos',
-    title: 'Línea de Té Negro Peruano a Granel en Sacos | Fábrica de Té MAR – PRODENPEX',
+    footerLabel: 'Té negro a granel',
+    title: 'Té Negro Perú a Granel en Sacos | Fábrica de Té MAR',
     description:
-      'Té negro peruano PRODENPEX comercializado exclusivamente a granel en sacos desde Huayopata, La Convención, Cusco, Perú.',
+      'Té negro del Perú marca Té MAR procesado por PRODENPEX en Huayopata, La Convención, Cusco. Despacho mayorista en sacos a granel.',
     changefreq: 'weekly',
     priority: '0.85',
   },
   {
-    path: '/produccion-industrial',
-    sectionId: 'produccion',
-    title: 'Producción e Industria – Procesamiento de Té en Perú | Fábrica de Té MAR',
+    path: '/nosotros',
+    sectionId: 'nosotros',
+    footerLabel: 'Nosotros',
+    title: 'Fábrica de Té en Perú – 81 Años | PRODENPEX Té MAR',
     description:
-      'Conoce las áreas productivas de Fábrica de Té MAR – PRODENPEX: cultivo, materia prima, procesamiento, elaboración de té verde y té negro y ensacado a granel.',
-    changefreq: 'monthly',
-    priority: '0.85',
-  },
-  {
-    path: '/origen-huayopata',
-    sectionId: 'origen-huayopata',
-    title: 'Té de Huayopata, La Convención, Cusco | Fábrica de Té MAR – PRODENPEX',
-    description:
-      'Huayopata, provincia de La Convención, Cusco: entorno agrícola, plantaciones tipo jardín e identidad territorial del té producido por Fábrica de Té MAR – PRODENPEX.',
+      'Conoce PRODENPEX, fábrica de té en Perú con 81 años de tradición familiar en Huayopata, Cusco, elaborando té verde y té negro marca Té MAR.',
     changefreq: 'monthly',
     priority: '0.9',
   },
   {
+    path: '/origen-huayopata',
+    sectionId: 'origen-huayopata',
+    footerLabel: 'Origen Huayopata',
+    title: 'Té de Huayopata, Cusco – Té Perú | PRODENPEX Té MAR',
+    description:
+      'Huayopata, La Convención, Cusco: zona agrícola tealera a 1,853 m s. n. m. donde PRODENPEX cultiva y procesa té verde y té negro del Perú.',
+    changefreq: 'monthly',
+    priority: '0.9',
+  },
+  {
+    path: '/produccion-industrial',
+    sectionId: 'produccion',
+    footerLabel: 'Producción industrial',
+    title: 'Producción Industrial de Té en Perú | Fábrica de Té MAR',
+    description:
+      'Descubre las 7 etapas productivas de Fábrica de Té MAR – PRODENPEX en Perú: cultivo en jardín, cosecha manual, procesamiento y ensacado a granel.',
+    changefreq: 'monthly',
+    priority: '0.85',
+  },
+  {
     path: '/mercados',
     sectionId: 'mercados',
-    title: 'Mercado Nacional e Internacional | Fábrica de Té MAR – PRODENPEX',
+    footerLabel: 'Mercados y canales',
+    title: 'Exportador de Té Perú a Granel | PRODENPEX Té MAR',
     description:
-      'Proyección comercial nacional e internacional de Fábrica de Té MAR – PRODENPEX para autoservicios, tiendas naturistas, hoteles, venta horizontal y distribución.',
+      'Fábrica de té en Perú con abastecimiento mayorista de té verde y té negro en sacos a granel para mercado nacional y exportación internacional.',
     changefreq: 'monthly',
     priority: '0.8',
   },
   {
     path: '/ubicacion-huayopata',
     sectionId: 'mapa-huayopata',
-    title: 'Ubicación en Huayopata, Cusco | Mapa Fábrica de Té MAR – PRODENPEX',
+    footerLabel: 'Ubicación en Huayopata',
+    title: 'Ubicación Fábrica de Té Perú – Huayopata | PRODENPEX',
     description:
-      'Ubica en Google Maps el Sector Yanayaco Chico s/n en Huayopata, La Convención, Cusco, sede de Fábrica de Té MAR – PRODENPEX.',
+      'Ubica en Google Maps nuestra fábrica de té en Perú: Sector Yanayaco Chico s/n, Huayopata, La Convención, Cusco (Fábrica de Té MAR – PRODENPEX).',
     changefreq: 'monthly',
     priority: '0.8',
   },
   {
     path: '/blog-beneficios-te-peruano',
     sectionId: 'blog',
-    title: 'Blog sobre Beneficios del Té Peruano y Origen | Fábrica de Té MAR – PRODENPEX',
+    footerLabel: 'Blog del té peruano',
+    title: 'Blog del Té Perú: Té Verde y Té Negro | PRODENPEX',
     description:
-      'Artículos informativos sobre el té verde peruano, el té negro peruano y la tradición tealera de Huayopata, La Convención, Cusco.',
+      'Artículos técnicos sobre el té verde del Perú, té negro peruano y la tradición productora de Huayopata, Cusco por PRODENPEX – Té MAR.',
     changefreq: 'weekly',
     priority: '0.85',
   },
   {
     path: '/contacto',
     sectionId: 'contacto',
-    title: 'Contacto Comercial | Fábrica de Té MAR – PRODENPEX Perú',
+    footerLabel: 'Contacto comercial',
+    title: 'Contacto Comercial – Fábrica de Té Perú | PRODENPEX',
     description:
-      'Canales directos de contacto para ventas mayoristas, distribución y suministro a granel con Fábrica de Té MAR – PRODENPEX en Huayopata, Cusco.',
+      'Cotiza directo con nuestra fábrica de té en Perú. Despacho mayorista en sacos a granel de té verde y té negro marca Té MAR – PRODENPEX.',
     changefreq: 'monthly',
     priority: '0.9',
   },
   {
     path: '/compartir',
     sectionId: 'compartir',
-    title: 'Compartir Enlace y Código QR | Fábrica de Té MAR – PRODENPEX',
+    footerLabel: 'Compartir enlace y QR',
+    title: 'Compartir Enlace y Código QR | PRODENPEX – Té MAR',
     description:
-      'Comparte el enlace oficial y código QR de Fábrica de Té MAR – PRODENPEX por WhatsApp, correo o redes sociales.',
+      'Comparte el enlace oficial y código QR de PRODENPEX – Fábrica de Té MAR por WhatsApp, correo o redes sociales.',
     changefreq: 'monthly',
     priority: '0.4',
     indexable: false,

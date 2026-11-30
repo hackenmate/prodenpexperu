@@ -6,7 +6,7 @@ import {fileURLToPath} from 'url';
 import dotenv from 'dotenv';
 import {SEO_ROUTES} from './src/data/seoRoutes.ts';
 import {SEED_BLOG_ARTICLES} from './src/data/blogSeed.ts';
-import type {BlogArticle} from './src/types.ts';
+import type {BlogArticle, ContactInquiry} from './src/types.ts';
 
 dotenv.config();
 
@@ -16,34 +16,8 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const DATA_DIR = path.resolve(__dirname, 'data');
 const BLOG_FILE = path.join(DATA_DIR, 'blog.json');
-const DEFAULT_CANONICAL_ORIGIN = 'https://www.prodenpex.pe';
-
-const LEGACY_IMAGE_MAP: Record<string, string> = {
-  '/src/assets/images/green_tea_leaves_macro_1795823602518.jpg':
-    '/src/assets/images/peru_green_tea_huayopata_1796053835723.jpg',
-  '/assets/optimized/green_tea_leaves_macro.webp':
-    '/src/assets/images/peru_green_tea_huayopata_1796053835723.jpg',
-  '/src/assets/images/black_tea_leaves_macro_1795823602038.jpg':
-    '/src/assets/images/peru_black_tea_huayopata_1796053836868.jpg',
-  '/assets/optimized/black_tea_leaves_macro.webp':
-    '/src/assets/images/peru_black_tea_huayopata_1796053836868.jpg',
-  '/src/assets/images/hero_peru_tea_plantation_1795823602109.jpg':
-    '/assets/aistudio/image_66493ee5.png',
-  '/assets/optimized/hero_peru_tea_plantation.webp':
-    '/assets/aistudio/image_66493ee5.png',
-  '/src/assets/images/huayopata_cusco_tea_valley_1796053838432.jpg':
-    '/assets/aistudio/image_66493ee5.png',
-  '/src/assets/images/blog_peru_tea_cup_1795823603130.jpg':
-    '/assets/aistudio/image_66493ee5.png',
-  '/assets/optimized/blog_peru_tea_cup.webp':
-    '/assets/aistudio/image_66493ee5.png',
-  '/src/assets/images/tea_factory_conveyor_1795823602867.jpg':
-    '/assets/optimized/tea_factory_conveyor.webp',
-  '/src/assets/images/export_tea_logistics_1795823602351.jpg':
-    '/src/assets/images/peru_tea_warehouse_sacks_1796053839949.jpg',
-  '/assets/optimized/export_tea_logistics.webp':
-    '/src/assets/images/peru_tea_warehouse_sacks_1796053839949.jpg',
-};
+const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.json');
+const DEFAULT_CANONICAL_ORIGIN = 'https://prodenpexperu.com';
 
 function ensureDataDir() {
   if (!fs.existsSync(DATA_DIR)) {
@@ -52,7 +26,11 @@ function ensureDataDir() {
 }
 
 function seedBlog(): BlogArticle[] {
-  return SEED_BLOG_ARTICLES.map((art) => ({...art, content: [...art.content], seoKeywords: [...art.seoKeywords]}));
+  return SEED_BLOG_ARTICLES.map((art) => ({
+    ...art,
+    content: [...art.content],
+    seoKeywords: [...art.seoKeywords],
+  }));
 }
 
 function readJsonFile<T>(filePath: string, fallbackFactory: () => T): T {
@@ -78,27 +56,7 @@ function writeJsonFile<T>(filePath: string, data: T) {
 }
 
 function getBlogArticles(): BlogArticle[] {
-  const articles = readJsonFile<BlogArticle[]>(BLOG_FILE, seedBlog);
-  let migrated = false;
-  const filtered = articles.filter((art) => {
-    if (art.slug === 'infusiones-tradicionales-manzanilla-y-anis-fresco') {
-      migrated = true;
-      return false;
-    }
-    return true;
-  });
-  const normalized = filtered.map((art) => {
-    const mapped = LEGACY_IMAGE_MAP[art.image];
-    if (mapped && mapped !== art.image) {
-      migrated = true;
-      return {...art, image: mapped};
-    }
-    return art;
-  });
-  if (migrated) {
-    writeJsonFile(BLOG_FILE, normalized);
-  }
-  return normalized;
+  return readJsonFile<BlogArticle[]>(BLOG_FILE, seedBlog);
 }
 
 function getSiteUrl(req?: express.Request): string {
@@ -140,7 +98,12 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
-function replaceMetaContent(html: string, attrKey: 'name' | 'property', attrVal: string, content: string): string {
+function replaceMetaContent(
+  html: string,
+  attrKey: 'name' | 'property',
+  attrVal: string,
+  content: string
+): string {
   const escaped = escapeHtmlAttr(content);
   const regex = new RegExp(
     `(<meta\\s+[^>]*${attrKey}="${attrVal}"[^>]*content=")([^"]*)("[^>]*>)`,
@@ -238,18 +201,23 @@ function injectSeoHtml(templateHtml: string, req: express.Request): {html: strin
     return {html, status: 200};
   }
 
-  // Unknown route: return real HTTP 404 + noindex to avoid Soft-404 indexing
   html = html.replace(/<title>[\s\S]*?<\/title>/i, '<title>Página no encontrada (404) | PRODENPEX</title>');
   html = replaceMetaContent(html, 'name', 'robots', 'noindex, nofollow');
   html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>\s*/i, '');
   return {html, status: 404};
 }
 
+const VALID_PRODUCT_INTERESTS = new Set([
+  'Línea de té verde (a granel)',
+  'Línea de té negro (a granel)',
+  'Ambas líneas (a granel)',
+]);
+
 async function startServer() {
   const app = express();
   const httpServer = http.createServer(app);
   app.set('trust proxy', true);
-  app.use(express.json());
+  app.use(express.json({limit: '32kb'}));
 
   // Google Maps runtime config endpoint
   app.get('/api/maps-config', (_req, res) => {
@@ -261,6 +229,50 @@ async function startServer() {
   app.get('/api/blog', (_req, res) => {
     const articles = getBlogArticles();
     res.json({articles});
+  });
+
+  // Commercial B2B inquiry endpoint
+  app.post('/api/inquiries', (req, res) => {
+    const body = (req.body || {}) as Partial<ContactInquiry>;
+    const name = typeof body.name === 'string' ? body.name.trim().slice(0, 120) : '';
+    const company = typeof body.company === 'string' ? body.company.trim().slice(0, 140) : '';
+    const email = typeof body.email === 'string' ? body.email.trim().slice(0, 140) : '';
+    const phone = typeof body.phone === 'string' ? body.phone.trim().slice(0, 40) : '';
+    const productInterest =
+      typeof body.productInterest === 'string' && VALID_PRODUCT_INTERESTS.has(body.productInterest)
+        ? (body.productInterest as ContactInquiry['productInterest'])
+        : 'Ambas líneas (a granel)';
+    const estimatedQuantity =
+      typeof body.estimatedQuantity === 'string' ? body.estimatedQuantity.trim().slice(0, 100) : '';
+    const message = typeof body.message === 'string' ? body.message.trim().slice(0, 1200) : '';
+
+    if (name.length < 2) {
+      return res.status(400).json({error: 'Ingresa un nombre válido para tu solicitud.'});
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({error: 'Ingresa un correo electrónico válido.'});
+    }
+    if (message.length < 5) {
+      return res.status(400).json({error: 'Indícanos brevemente tu requerimiento comercial.'});
+    }
+
+    const record: ContactInquiry = {
+      id: `inq-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      name,
+      company: company || 'Comprador mayorista',
+      email,
+      phone,
+      productInterest,
+      estimatedQuantity: estimatedQuantity || 'Por definir',
+      message,
+      createdAt: new Date().toISOString(),
+    };
+
+    const existing = readJsonFile<ContactInquiry[]>(INQUIRIES_FILE, () => []);
+    existing.push(record);
+    writeJsonFile(INQUIRIES_FILE, existing.slice(-500));
+
+    return res.status(201).json({ok: true, inquiryId: record.id});
   });
 
   // Dynamic robots.txt using centralized SITE_URL
@@ -311,8 +323,6 @@ async function startServer() {
 
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {
-    // Default HMR off in Express middleware mode unless explicitly enabled,
-    // avoiding failed standalone WebSocket attempts to port 24678 behind reverse proxies.
     if (!process.env.DISABLE_HMR) {
       process.env.DISABLE_HMR = 'true';
     }

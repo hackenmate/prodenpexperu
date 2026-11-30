@@ -5,18 +5,18 @@ import {assetUrl, navigateToSeoRoute, withBasePath} from '../seo';
 import {SLIDE_EASE, SlideProgressBar} from './MotionPrimitives';
 
 interface NavbarProps {
-  activePath: string;
+  activeSectionId: string;
 }
 
 const NAV_ITEMS = [
-  {label: 'Nosotros', path: '/nosotros', sectionId: 'nosotros'},
   {label: 'Productos', path: '/productos', sectionId: 'productos'},
-  {label: 'Producción', path: '/produccion-industrial', sectionId: 'produccion'},
+  {label: 'Nosotros', path: '/nosotros', sectionId: 'nosotros'},
   {label: 'Huayopata', path: '/origen-huayopata', sectionId: 'origen-huayopata'},
+  {label: 'Producción', path: '/produccion-industrial', sectionId: 'produccion'},
   {label: 'Blog', path: '/blog-beneficios-te-peruano', sectionId: 'blog'},
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({activePath}) => {
+export const Navbar: React.FC<NavbarProps> = ({activeSectionId}) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNavClick = (
@@ -29,46 +29,45 @@ export const Navbar: React.FC<NavbarProps> = ({activePath}) => {
     navigateToSeoRoute(path, sectionId);
   };
 
+  const isContactoActive = activeSectionId === 'contacto';
+
   return (
-    <header className="sticky top-0 z-40 bg-[#092808]/95 backdrop-blur-sm border-b border-white/10 text-white">
-      <div className="max-w-[1440px] mx-auto h-[72px] sm:h-20 px-6 md:px-10 flex items-center justify-between gap-8">
-        {/* Zone 1: Brand Wordmark with official PRODENPEX logo */}
+    <header className="sticky top-0 z-40 bg-[#123E10]/95 backdrop-blur-md border-b border-white/15 text-white shadow-sm">
+      <div className="max-w-[1440px] mx-auto h-[72px] sm:h-20 px-6 md:px-10 flex items-center justify-between gap-6">
         <a
           href={withBasePath('/')}
           onClick={(e) => handleNavClick(e, '/', 'inicio')}
-          className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] rounded group"
-          aria-label="PRODENPEX – Fábrica de Té en Perú, Ir al inicio"
+          className="flex items-center gap-3.5 whitespace-nowrap shrink-0 min-h-[44px] rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] group"
+          aria-label="PRODENPEX – Fábrica de Té MAR, Ir al inicio"
         >
           <img
             src={assetUrl('/assets/optimized/prodenpex-logo.webp')}
-            alt="Logo Té Mar PRODENPEX"
+            alt="Logo Té MAR PRODENPEX"
             width={56}
             height={56}
             decoding="async"
-            className="w-12 h-12 sm:w-14 sm:h-14 rounded-md object-contain bg-[#061C05]/50 border border-[#EAC100]/45 shrink-0 transition-transform duration-200 group-hover:scale-105"
+            className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-contain bg-[#10360E]/60 border border-[#EAC100]/45 shrink-0 transition-transform duration-200 group-hover:scale-105"
             referrerPolicy="no-referrer"
           />
-          <span className="font-display text-2xl sm:text-[26px] font-extrabold tracking-wide uppercase text-white">
+          <span className="font-display text-2xl sm:text-[28px] font-extrabold tracking-wide uppercase text-white">
             PRODENPEX
           </span>
         </a>
 
-        {/* Zone 2: 5 concise single-line SEO navigation links */}
         <nav
           aria-label="Navegación principal"
-          className="hidden lg:flex items-center gap-7 text-sm font-medium text-white/85"
+          className="hidden lg:flex items-center gap-6 text-sm font-medium text-white/90"
         >
           {NAV_ITEMS.map((item) => {
-            const isActive =
-              activePath === item.path ||
-              (item.path === '/productos' && activePath.startsWith('/productos/'));
+            const isActive = activeSectionId === item.sectionId;
             return (
               <a
                 key={item.path}
                 href={withBasePath(item.path)}
                 onClick={(e) => handleNavClick(e, item.path, item.sectionId)}
-                className={`relative whitespace-nowrap shrink-0 py-1.5 transition-colors duration-150 ${
-                  isActive ? 'text-[#EAC100]' : 'hover:text-white'
+                aria-current={isActive ? 'location' : undefined}
+                className={`relative whitespace-nowrap shrink-0 inline-flex items-center min-h-[44px] px-2 rounded-lg transition-colors duration-150 ${
+                  isActive ? 'text-[#EAC100] font-semibold' : 'text-white/90 hover:text-white'
                 }`}
               >
                 {item.label}
@@ -76,7 +75,7 @@ export const Navbar: React.FC<NavbarProps> = ({activePath}) => {
                   <motion.span
                     layoutId="navbar-active-indicator"
                     transition={{type: 'spring', stiffness: 420, damping: 32}}
-                    className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#EAC100]"
+                    className="absolute left-2 right-2 bottom-1.5 h-[2.5px] rounded-full bg-[#EAC100]"
                   />
                 )}
               </a>
@@ -84,59 +83,67 @@ export const Navbar: React.FC<NavbarProps> = ({activePath}) => {
           })}
         </nav>
 
-        {/* Zone 3: 1 primary CTA button */}
         <div className="flex items-center gap-3 shrink-0">
-          <motion.a
-            whileHover={{y: -1}}
-            whileTap={{scale: 0.98}}
+          <a
             href={withBasePath('/contacto')}
             onClick={(e) => handleNavClick(e, '/contacto', 'contacto')}
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-wide text-[#EAC100] border border-[#EAC100]/75 hover:bg-[#EAC100] hover:text-[#092808] transition-colors duration-150 whitespace-nowrap shrink-0"
+            aria-current={isContactoActive ? 'location' : undefined}
+            className={`hidden sm:inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider border transition-all duration-200 whitespace-nowrap shrink-0 ${
+              isContactoActive
+                ? 'bg-[#EAC100] text-[#174B14] border-[#EAC100] shadow-sm'
+                : 'text-[#EAC100] border-[#EAC100]/75 hover:bg-[#EAC100] hover:text-[#174B14]'
+            }`}
           >
             <span>Contacto comercial</span>
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </motion.a>
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          </a>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 text-white hover:text-[#EAC100] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100]"
+            className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl bg-white/10 text-white hover:text-[#EAC100] hover:bg-white/15 transition-colors cursor-pointer"
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Presentation-style Reading / Slide Progress Bar */}
       <SlideProgressBar />
 
-      {/* Mobile responsive navigation drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{opacity: 0, y: -10}}
             animate={{opacity: 1, y: 0}}
             exit={{opacity: 0, y: -10}}
-            transition={{duration: 0.22, ease: SLIDE_EASE}}
-            className="lg:hidden bg-[#092808] border-b border-white/15 px-6 py-5 space-y-3 shadow-xl"
+            transition={{duration: 0.2, ease: SLIDE_EASE}}
+            className="lg:hidden bg-[#123E10] border-b border-white/15 px-6 py-5 space-y-2 shadow-xl"
           >
-            <nav className="flex flex-col space-y-2" aria-label="Navegación móvil">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.path}
-                  href={withBasePath(item.path)}
-                  onClick={(e) => handleNavClick(e, item.path, item.sectionId)}
-                  className="py-2.5 px-2 text-base font-medium text-white/90 hover:text-[#EAC100] border-b border-white/10"
-                >
-                  {item.label}
-                </a>
-              ))}
+            <nav className="flex flex-col space-y-1.5" aria-label="Navegación móvil">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSectionId === item.sectionId;
+                return (
+                  <a
+                    key={item.path}
+                    href={withBasePath(item.path)}
+                    onClick={(e) => handleNavClick(e, item.path, item.sectionId)}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`min-h-[44px] flex items-center px-3.5 rounded-xl text-base font-medium transition-colors ${
+                      isActive
+                        ? 'bg-white/10 text-[#EAC100] font-semibold'
+                        : 'text-white/90 hover:bg-white/5 hover:text-[#EAC100]'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
               <a
                 href={withBasePath('/contacto')}
                 onClick={(e) => handleNavClick(e, '/contacto', 'contacto')}
-                className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold bg-[#EAC100] text-[#092808]"
+                className="mt-3 inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 rounded-full text-sm font-bold uppercase tracking-wider bg-[#EAC100] text-[#174B14] shadow-sm"
               >
                 <span>Contacto comercial</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

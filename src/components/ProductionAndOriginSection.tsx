@@ -4,10 +4,8 @@ import {
   Camera,
   ChevronLeft,
   ChevronRight,
-  Factory,
   Globe2,
   MapPin,
-  Mountain,
   Pause,
   Play,
   Store,
@@ -16,12 +14,13 @@ import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {COMPANY_CONFIG, PRODUCTION_AREAS} from '../data/companyConfig';
 import {assetUrl, navigateToSeoRoute, withBasePath} from '../seo';
 import {
-  handleKeyActivate,
+  AnimatedCounter,
   SLIDE_EASE,
   SlideReveal,
   SlideStaggerGrid,
   SlideStaggerItem,
 } from './MotionPrimitives';
+import {AndeanTeaTerraceIcon, TeaFactoryIcon, TeaSackIcon} from './TeaIcons';
 
 export const ProductionAndOriginSection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
@@ -45,10 +44,7 @@ export const ProductionAndOriginSection: React.FC = () => {
 
   const [selectedAreaId, setSelectedAreaId] = useState<string>(PRODUCTION_AREAS[0].id);
   const [showNosotrosFicha, setShowNosotrosFicha] = useState(false);
-  const [showOrigenFicha, setShowOrigenFicha] = useState(false);
-  const [showStageFicha, setShowStageFicha] = useState(false);
-  const [showNationalFicha, setShowNationalFicha] = useState(false);
-  const [showIntlFicha, setShowIntlFicha] = useState(false);
+  const [showStageFicha, setShowStageFicha] = useState(true);
 
   const activeIndex = Math.max(
     0,
@@ -61,19 +57,30 @@ export const ProductionAndOriginSection: React.FC = () => {
     setSelectedAreaId(PRODUCTION_AREAS[nextIdx].id);
   };
 
+  const handleStageKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      handleStepStage(1);
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      handleStepStage(-1);
+    }
+  };
+
   return (
     <>
-      {/* 1. NOSOTROS — HISTORIA Y TRAYECTORIA */}
+      {/* 1. NOSOTROS — LIGHTER BOTANICAL GREEN (#174B14) */}
       <section
         id="nosotros"
+        data-scroll-section="nosotros"
         aria-labelledby="nosotros-heading"
-        className="bg-[#092808] text-white overflow-hidden"
+        className="bg-[#174B14] text-white overflow-hidden"
       >
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 items-stretch">
-          {/* Left 50%: Secondary Huayopata Tea Harvesting Video Cluster */}
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 items-stretch gap-0 lg:gap-8 lg:px-10 lg:py-10">
+          {/* Left 50%: Soft Rounded Huayopata Tea Harvesting Video */}
           <SlideReveal
             direction="left"
-            className="relative min-h-[300px] lg:min-h-[420px] overflow-hidden bg-[#061C05]"
+            className="relative min-h-[320px] lg:min-h-[460px] lg:rounded-3xl overflow-hidden bg-[#10360E] shadow-lg"
           >
             <img
               src={assetUrl('/assets/aistudio/image_66493ee5.png')}
@@ -96,20 +103,20 @@ export const ProductionAndOriginSection: React.FC = () => {
               preload="metadata"
               onCanPlay={() => setIsHarvestReady(true)}
               onLoadedData={() => setIsHarvestReady(true)}
-              className={`absolute inset-0 w-full h-full object-cover brightness-[1.03] contrast-[1.08] saturate-[1.1] transition-opacity duration-700 ${
+              className={`absolute inset-0 w-full h-full object-cover brightness-[1.03] contrast-[1.08] saturate-[1.1] transition-opacity duration-500 ${
                 isHarvestReady ? 'opacity-100' : 'opacity-0'
               }`}
             />
             <div
-              className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#061C05]/85 via-[#061C05]/30 to-transparent pointer-events-none"
+              className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#10360E]/90 via-[#10360E]/35 to-transparent pointer-events-none"
               aria-hidden="true"
             />
             <div className="absolute bottom-6 left-7 right-7 flex items-end justify-between gap-4">
               <div>
-                <p className="font-display text-xl md:text-2xl font-bold uppercase tracking-wide text-white">
+                <p className="font-display text-2xl font-bold uppercase tracking-wide text-white">
                   EL TÉ ES NUESTRO OFICIO.
                 </p>
-                <p className="text-xs text-white/80 mt-1">
+                <p className="text-sm text-white/90 mt-1">
                   {COMPANY_CONFIG.location.shortAddress}
                 </p>
               </div>
@@ -117,16 +124,16 @@ export const ProductionAndOriginSection: React.FC = () => {
                 type="button"
                 onClick={toggleHarvestVideo}
                 aria-label={isHarvestPlaying ? 'Pausar video de cosecha' : 'Reproducir video de cosecha'}
-                className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-black/55 backdrop-blur-sm border border-white/25 text-[11px] font-semibold uppercase tracking-wider text-white hover:text-[#EAC100] hover:border-[#EAC100]/60 transition-colors cursor-pointer"
+                className="shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-4 py-2 rounded-full bg-[#10360E]/80 backdrop-blur-xs border border-white/30 text-xs font-semibold uppercase tracking-wider text-white hover:text-[#EAC100] hover:border-[#EAC100] transition-all cursor-pointer"
               >
                 {isHarvestPlaying ? (
                   <>
-                    <Pause className="w-3.5 h-3.5 text-[#EAC100]" aria-hidden="true" />
+                    <Pause className="w-4 h-4 text-[#EAC100]" aria-hidden="true" />
                     <span>Pausar</span>
                   </>
                 ) : (
                   <>
-                    <Play className="w-3.5 h-3.5 text-[#EAC100]" aria-hidden="true" />
+                    <Play className="w-4 h-4 text-[#EAC100]" aria-hidden="true" />
                     <span>Reproducir</span>
                   </>
                 )}
@@ -134,21 +141,14 @@ export const ProductionAndOriginSection: React.FC = () => {
             </div>
           </SlideReveal>
 
-          {/* Right 50%: Click anywhere on panel to unfold history details */}
+          {/* Right 50%: Brand Identity & Trajectory */}
           <SlideReveal
             direction="right"
-            className="p-7 sm:p-10 lg:p-12 flex flex-col justify-center"
+            className="p-7 sm:p-10 lg:py-8 lg:px-4 flex flex-col justify-center"
           >
-            <div
-              role="button"
-              tabIndex={0}
-              aria-expanded={showNosotrosFicha}
-              onClick={() => setShowNosotrosFicha((prev) => !prev)}
-              onKeyDown={(e) => handleKeyActivate(e, () => setShowNosotrosFicha((prev) => !prev))}
-              className="cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100]"
-            >
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#EAC100]">
-                Nosotros · Identidad e Historia
+            <div>
+              <p className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#EAC100]">
+                Nosotros · Empresa y Planta Industrial
               </p>
               <h2
                 id="nosotros-heading"
@@ -159,275 +159,204 @@ export const ProductionAndOriginSection: React.FC = () => {
                 EN <span className="text-[#EAC100]">HUAYOPATA.</span>
               </h2>
 
-              <p className="mt-3 text-sm md:text-base text-white/80 max-w-md leading-relaxed">
-                Plantaciones propias tipo jardín y planta procesadora en La Convención, Cusco.
+              <p className="mt-4 text-base text-white/90 max-w-lg leading-relaxed">
+                <strong>PRODENPEX</strong> produce la línea mayorista <strong>Té MAR</strong> en nuestra{' '}
+                <strong>Fábrica de Té MAR</strong>, combinando plantaciones propias tipo jardín y procesamiento directo en La Convención, Cusco.
               </p>
 
-              <div className="mt-5 pt-5 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-5 items-start">
+              <div className="mt-6 pt-6 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-5 items-start">
                 <div>
-                  <span className="font-display text-4xl md:text-5xl font-extrabold text-[#EAC100] tabular-nums leading-none">
-                    80+
-                  </span>
-                  <p className="text-xs font-semibold text-white mt-1.5">
+                  <AnimatedCounter
+                    value={COMPANY_CONFIG.history.experienceYears}
+                    className="font-display text-3xl md:text-4xl font-extrabold text-[#EAC100] leading-none block"
+                  />
+                  <p className="text-sm font-medium text-white mt-1.5">
                     Años de trayectoria familiar
                   </p>
                 </div>
 
-                <div className="border-t sm:border-t-0 sm:border-l border-white/15 pt-4 sm:pt-0 sm:pl-6">
-                  <p className="text-[11px] uppercase tracking-wider text-[#EAC100] font-semibold">
-                    RUC histórico
+                <div className="border-t sm:border-t-0 sm:border-l border-white/15 pt-4 sm:pt-0 sm:pl-5">
+                  <AnimatedCounter
+                    value={2}
+                    className="font-display text-3xl md:text-4xl font-extrabold text-[#EAC100] leading-none block"
+                  />
+                  <p className="text-sm font-medium text-white mt-1.5">
+                    Líneas puras: verde y negro
                   </p>
-                  <p className="font-display text-3xl font-bold text-white tabular-nums mt-1">
-                    {COMPANY_CONFIG.historicalRuc.value}
+                </div>
+
+                <div className="border-t sm:border-t-0 sm:border-l border-white/15 pt-4 sm:pt-0 sm:pl-5">
+                  <AnimatedCounter
+                    value={100}
+                    suffix="%"
+                    className="font-display text-3xl md:text-4xl font-extrabold text-[#EAC100] leading-none block"
+                  />
+                  <p className="text-sm font-medium text-white mt-1.5">
+                    Despacho en sacos a granel
                   </p>
                 </div>
               </div>
 
-              <AnimatePresence>
-                {showNosotrosFicha && (
-                  <motion.div
-                    initial={{opacity: 0, height: 0}}
-                    animate={{opacity: 1, height: 'auto'}}
-                    exit={{opacity: 0, height: 0}}
-                    transition={{duration: 0.3, ease: SLIDE_EASE}}
-                    className="overflow-hidden"
-                  >
-                    <div className="mt-5 pt-4 border-t border-white/15 space-y-3 text-xs md:text-sm text-white/80 leading-relaxed max-w-lg">
-                      <p>
-                        Fábrica de Té MAR – PRODENPEX está dedicada al procesamiento, fabricación y
-                        envasado de té verde y té negro desde el sector Yanayaco Chico s/n, distrito
-                        de Huayopata, La Convención, Cusco.
-                      </p>
-                      <ul className="space-y-1.5 list-disc list-inside text-white/75">
-                        {COMPANY_CONFIG.history.pillars.map((pillar, idx) => (
-                          <li key={idx}>{pillar}</li>
-                        ))}
-                      </ul>
-                      <p className="text-[11px] text-white/60">
-                        Referencia histórica de trayectoria familiar e identificación RUC sujetas a
-                        confirmación documental.
-                      </p>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              <div className="mt-5">
+                <button
+                  type="button"
+                  aria-expanded={showNosotrosFicha}
+                  onClick={() => setShowNosotrosFicha((prev) => !prev)}
+                  className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 text-sm font-semibold text-[#EAC100] hover:text-white transition-all cursor-pointer"
+                >
+                  <span>
+                    {showNosotrosFicha
+                      ? 'Ocultar pilares institucionales'
+                      : 'Ver pilares de Fábrica de Té MAR'}
+                  </span>
+                  <ChevronRight
+                    className={`w-4 h-4 transition-transform ${showNosotrosFicha ? 'rotate-90' : ''}`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {showNosotrosFicha && (
+                    <motion.div
+                      initial={prefersReducedMotion ? false : {opacity: 0, height: 0}}
+                      animate={{opacity: 1, height: 'auto'}}
+                      exit={prefersReducedMotion ? undefined : {opacity: 0, height: 0}}
+                      transition={{duration: 0.25, ease: SLIDE_EASE}}
+                      className="overflow-hidden"
+                    >
+                      <div className="mt-3 p-4 rounded-2xl bg-[#10360E]/60 border border-white/15 space-y-3 text-base text-white/90 leading-relaxed max-w-lg">
+                        <ul className="space-y-2 list-disc list-inside text-white/90">
+                          {COMPANY_CONFIG.history.pillars.map((pillar, idx) => (
+                            <li key={idx}>{pillar}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-6">
-              <motion.a
-                whileHover={{x: 3}}
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <a
                 href={withBasePath('/origen-huayopata')}
                 onClick={(e) => {
                   e.preventDefault();
                   navigateToSeoRoute('/origen-huayopata', 'origen-huayopata');
                 }}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-white border-b border-white/60 pb-1.5 hover:text-[#EAC100] hover:border-[#EAC100] transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-white/35 text-sm font-semibold text-white hover:text-[#EAC100] hover:border-[#EAC100] transition-all"
               >
-                <span>Explorar origen</span>
+                <span>Explorar origen Huayopata</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </motion.a>
+              </a>
             </div>
           </SlideReveal>
         </div>
       </section>
 
-      {/* 2. ORIGEN: HUAYOPATA, CUSCO */}
+      {/* 2. ORIGEN HUAYOPATA — CREAM (#FAF7EB) WITH SOFT ROUNDED CARDS */}
       <section
         id="origen-huayopata"
+        data-scroll-section="origen-huayopata"
         aria-labelledby="origen-heading"
-        className="bg-[#EAC100] text-[#092808] py-8 md:py-10 px-6 md:px-10 overflow-hidden"
+        className="bg-[#FAF7EB] text-[#174B14] py-12 md:py-16 px-6 md:px-10 overflow-hidden"
       >
         <div className="max-w-[1440px] mx-auto">
           <SlideReveal
             direction="left"
-            className="flex items-center justify-between gap-4 pb-4 border-b border-[#092808]/20"
+            className="flex items-center justify-between gap-4 pb-4 border-b border-[#174B14]/15"
           >
-            <p className="text-xs font-bold uppercase tracking-[0.16em]">
+            <p className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#246E12]">
               Origen geográfico e identidad territorial
             </p>
-            <Mountain className="w-6 h-6 text-[#092808]" aria-hidden="true" />
+            <AndeanTeaTerraceIcon className="w-7 h-7 text-[#174B14]" />
           </SlideReveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-6">
-            <SlideReveal direction="left" className="lg:col-span-6">
-              <div
-                role="button"
-                tabIndex={0}
-                aria-expanded={showOrigenFicha}
-                onClick={() => setShowOrigenFicha((prev) => !prev)}
-                onKeyDown={(e) => handleKeyActivate(e, () => setShowOrigenFicha((prev) => !prev))}
-                className="cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#092808]"
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-8">
+            <SlideReveal direction="left" className="lg:col-span-6 space-y-3">
+              <p className="text-xs sm:text-[13px] font-bold uppercase tracking-widest text-[#246E12]">
+                Provincia de La Convención · Región Cusco
+              </p>
+              <h2
+                id="origen-heading"
+                className="font-display font-extrabold uppercase leading-[0.88] tracking-tight text-[#174B14] text-5xl sm:text-6xl md:text-7xl text-balance"
               >
-                <p className="text-xs font-bold uppercase tracking-widest text-[#1E5D0C]">
-                  Provincia de La Convención · Región Cusco
-                </p>
-                <h2
-                  id="origen-heading"
-                  className="font-display font-extrabold uppercase leading-[0.88] tracking-tight text-[#092808] text-5xl sm:text-6xl md:text-7xl mt-2 text-balance"
-                >
-                  HUAYOPATA,
-                  <br />
-                  <span className="text-[#1E5D0C]">CUSCO.</span>
-                </h2>
-                <p className="mt-3 text-sm md:text-base font-medium text-[#092808]/85 max-w-md">
-                  Sector Yanayaco Chico s/n · Ceja de selva cusqueña.
-                </p>
-
-                <AnimatePresence>
-                  {showOrigenFicha && (
-                    <motion.p
-                      initial={{opacity: 0, height: 0}}
-                      animate={{opacity: 1, height: 'auto'}}
-                      exit={{opacity: 0, height: 0}}
-                      transition={{duration: 0.28, ease: SLIDE_EASE}}
-                      className="overflow-hidden mt-3 text-sm text-[#092808]/90 max-w-lg leading-relaxed"
-                    >
-                      En el distrito de Huayopata —Sector Yanayaco Chico s/n— opera Fábrica de Té
-                      MAR – PRODENPEX, conectando el entorno agrícola de ceja de selva cusqueña con
-                      el procesamiento industrial del té peruano.
-                    </motion.p>
-                  )}
-                </AnimatePresence>
-              </div>
+                HUAYOPATA,
+                <br />
+                <span className="text-[#246E12]">CUSCO.</span>
+              </h2>
+              <p className="text-base text-[#174B14]/90 max-w-lg leading-relaxed pt-1">
+                En el Sector Yanayaco Chico s/n opera nuestra <strong>Fábrica de Té MAR – PRODENPEX</strong>, conectando plantaciones tipo jardín en ceja de selva con el procesamiento industrial del té peruano.
+              </p>
             </SlideReveal>
 
             <SlideStaggerGrid className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <SlideStaggerItem>
-                <motion.div
-                  whileHover={{y: -3}}
-                  role="button"
-                  tabIndex={0}
-                  aria-expanded={showOrigenFicha}
-                  onClick={() => setShowOrigenFicha((prev) => !prev)}
-                  onKeyDown={(e) => handleKeyActivate(e, () => setShowOrigenFicha((prev) => !prev))}
-                  className="bg-[#092808] text-white p-5 h-full cursor-pointer"
-                >
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#EAC100]">
+                <div className="bg-[#174B14] text-white rounded-2xl border border-[#EAC100]/40 p-5 h-full shadow-sm">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#EAC100]">
                     Ubicación de planta
                   </p>
                   <p className="font-display text-2xl font-bold uppercase mt-1.5 leading-tight">
                     Yanayaco Chico s/n
                   </p>
-                  <AnimatePresence>
-                    {showOrigenFicha && (
-                      <motion.p
-                        initial={{opacity: 0, y: 6}}
-                        animate={{opacity: 1, y: 0}}
-                        exit={{opacity: 0, y: -4}}
-                        className="text-xs text-white/80 mt-2 leading-relaxed"
-                      >
-                        {COMPANY_CONFIG.location.address}
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
+                  <p className="text-sm text-white/90 mt-2 leading-relaxed">
+                    Distrito de Huayopata, provincia de La Convención, Cusco.
+                  </p>
+                </div>
               </SlideStaggerItem>
 
               <SlideStaggerItem>
-                <motion.div
-                  whileHover={{y: -3}}
-                  role="button"
-                  tabIndex={0}
-                  aria-expanded={showOrigenFicha}
-                  onClick={() => setShowOrigenFicha((prev) => !prev)}
-                  onKeyDown={(e) => handleKeyActivate(e, () => setShowOrigenFicha((prev) => !prev))}
-                  className="bg-white/70 border border-[#092808]/15 p-5 h-full cursor-pointer"
-                >
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#1E5D0C]">
-                    Plantaciones de té
+                <div className="bg-white rounded-2xl border border-[#174B14]/12 p-5 h-full shadow-xs">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+                    Plantaciones propias
                   </p>
-                  <p className="font-display text-2xl font-bold uppercase text-[#092808] mt-1.5 leading-tight">
+                  <p className="font-display text-2xl font-bold uppercase text-[#174B14] mt-1.5 leading-tight">
                     Cultivo tipo jardín
                   </p>
-                  <AnimatePresence>
-                    {showOrigenFicha && (
-                      <motion.p
-                        initial={{opacity: 0, y: 6}}
-                        animate={{opacity: 1, y: 0}}
-                        exit={{opacity: 0, y: -4}}
-                        className="text-xs text-[#092808]/85 mt-2 leading-relaxed"
-                      >
-                        Plantaciones propias descritas históricamente como tipo jardín, integradas al
-                        entorno agrícola de La Convención.
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
+                  <p className="text-sm text-[#174B14]/85 mt-2 leading-relaxed">
+                    Lotes agrícolas bajo sombra natural adaptados al clima de ceja de selva.
+                  </p>
+                </div>
               </SlideStaggerItem>
 
               <SlideStaggerItem>
-                <motion.div
-                  whileHover={{y: -3}}
-                  role="button"
-                  tabIndex={0}
-                  aria-expanded={showOrigenFicha}
-                  onClick={() => setShowOrigenFicha((prev) => !prev)}
-                  onKeyDown={(e) => handleKeyActivate(e, () => setShowOrigenFicha((prev) => !prev))}
-                  className="bg-white/70 border border-[#092808]/15 p-5 h-full cursor-pointer"
-                >
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#1E5D0C]">
+                <div className="bg-white rounded-2xl border border-[#174B14]/12 p-5 h-full shadow-xs">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
                     Identidad territorial
                   </p>
-                  <p className="font-display text-2xl font-bold uppercase text-[#092808] mt-1.5 leading-tight">
+                  <p className="font-display text-2xl font-bold uppercase text-[#174B14] mt-1.5 leading-tight">
                     Valle La Convención
                   </p>
-                  <AnimatePresence>
-                    {showOrigenFicha && (
-                      <motion.p
-                        initial={{opacity: 0, y: 6}}
-                        animate={{opacity: 1, y: 0}}
-                        exit={{opacity: 0, y: -4}}
-                        className="text-xs text-[#092808]/85 mt-2 leading-relaxed"
-                      >
-                        La producción de té de Huayopata responde a la vocación agrícola histórica de
-                        los valles cusqueños.
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
+                  <p className="text-sm text-[#174B14]/85 mt-2 leading-relaxed">
+                    Zona tealera emblemática del sur del Perú para té verde y té negro.
+                  </p>
+                </div>
               </SlideStaggerItem>
 
               <SlideStaggerItem>
-                <motion.div
-                  whileHover={{y: -3}}
-                  role="button"
-                  tabIndex={0}
-                  aria-expanded={showOrigenFicha}
-                  onClick={() => setShowOrigenFicha((prev) => !prev)}
-                  onKeyDown={(e) => handleKeyActivate(e, () => setShowOrigenFicha((prev) => !prev))}
-                  className="bg-white/70 border border-[#092808]/15 p-5 h-full cursor-pointer"
-                >
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#1E5D0C]">
-                    Altitud referencial
+                <div className="bg-white rounded-2xl border border-[#174B14]/12 p-5 h-full shadow-xs">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+                    Altitud de zona agrícola
                   </p>
-                  <p className="font-display text-3xl font-extrabold text-[#092808] tabular-nums mt-1">
-                    {COMPANY_CONFIG.location.historicalAltitudeMsnm.value}
+                  <p className="font-display text-3xl font-extrabold text-[#174B14] mt-1.5 leading-none">
+                    <AnimatedCounter value={COMPANY_CONFIG.location.altitudeMsnm} /> m s. n. m.
                   </p>
-                  <AnimatePresence>
-                    {showOrigenFicha && (
-                      <motion.p
-                        initial={{opacity: 0, y: 6}}
-                        animate={{opacity: 1, y: 0}}
-                        exit={{opacity: 0, y: -4}}
-                        className="text-[11px] text-[#092808]/75 mt-2 leading-snug"
-                      >
-                        Mencionada en registros históricos; dato pendiente de verificación técnica.
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
+                  <p className="text-sm text-[#174B14]/85 mt-2 leading-relaxed">
+                    Piso ecológico de Huayopata favorable para brotes tiernos de Camellia sinensis.
+                  </p>
+                </div>
               </SlideStaggerItem>
             </SlideStaggerGrid>
           </div>
 
-          {/* Registro fotográfico real en Huayopata — encuadre vertical 4:5 a escala nativa sin recortes */}
-          <SlideStaggerGrid className="grid grid-cols-2 lg:grid-cols-4 gap-3 pb-6">
+          {/* 4-Card Huayopata Field Gallery */}
+          <SlideStaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-6">
             <SlideStaggerItem>
-              <figure className="bg-[#092808] border border-[#092808]/25 overflow-hidden flex flex-col h-full">
-                <div className="aspect-[4/5] w-full overflow-hidden bg-[#061C05]">
+              <figure className="bg-[#174B14] rounded-2xl border border-[#174B14]/15 overflow-hidden flex flex-col h-full shadow-sm">
+                <div className="aspect-[4/5] w-full overflow-hidden bg-[#10360E]">
                   <img
                     src={assetUrl('/assets/aistudio/image_9e4ccd04.png')}
-                    alt="Plantación real de té Camellia sinensis bajo sombra arbórea en la ceja de selva de Huayopata, Cusco"
+                    alt="Plantación real de té Camellia sinensis bajo sombra arbórea en Huayopata, Cusco"
                     width={379}
                     height={809}
                     loading="lazy"
@@ -436,11 +365,11 @@ export const ProductionAndOriginSection: React.FC = () => {
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <figcaption className="px-3.5 py-2.5 text-white">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#EAC100]">
+                <figcaption className="px-4 py-3.5 text-white">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#EAC100]">
                     Cultivo en ceja de selva
                   </p>
-                  <p className="text-xs font-medium text-white/85 mt-0.5 leading-snug">
+                  <p className="text-sm font-medium text-white/95 mt-0.5 leading-snug">
                     Plantación bajo sombra natural
                   </p>
                 </figcaption>
@@ -448,8 +377,8 @@ export const ProductionAndOriginSection: React.FC = () => {
             </SlideStaggerItem>
 
             <SlideStaggerItem>
-              <figure className="bg-[#092808] border border-[#092808]/25 overflow-hidden flex flex-col h-full">
-                <div className="aspect-[4/5] w-full overflow-hidden bg-[#061C05]">
+              <figure className="bg-[#174B14] rounded-2xl border border-[#174B14]/15 overflow-hidden flex flex-col h-full shadow-sm">
+                <div className="aspect-[4/5] w-full overflow-hidden bg-[#10360E]">
                   <img
                     src={assetUrl('/assets/aistudio/image_ea75e9c7.png')}
                     alt="Recolectora de Huayopata seleccionando brotes tiernos de té bajo copa de árboles"
@@ -461,11 +390,11 @@ export const ProductionAndOriginSection: React.FC = () => {
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <figcaption className="px-3.5 py-2.5 text-white">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#EAC100]">
+                <figcaption className="px-4 py-3.5 text-white">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#EAC100]">
                     Recolección selectiva
                   </p>
-                  <p className="text-xs font-medium text-white/85 mt-0.5 leading-snug">
+                  <p className="text-sm font-medium text-white/95 mt-0.5 leading-snug">
                     Selección manual de brotes
                   </p>
                 </figcaption>
@@ -473,8 +402,8 @@ export const ProductionAndOriginSection: React.FC = () => {
             </SlideStaggerItem>
 
             <SlideStaggerItem>
-              <figure className="bg-[#092808] border border-[#092808]/25 overflow-hidden flex flex-col h-full">
-                <div className="aspect-[4/5] w-full overflow-hidden bg-[#061C05]">
+              <figure className="bg-[#174B14] rounded-2xl border border-[#174B14]/15 overflow-hidden flex flex-col h-full shadow-sm">
+                <div className="aspect-[4/5] w-full overflow-hidden bg-[#10360E]">
                   <img
                     src={assetUrl('/assets/aistudio/image_66493ee5.png')}
                     alt="Productores cosechando hojas frescas de té verde con lliclla tradicional en Huayopata"
@@ -486,11 +415,11 @@ export const ProductionAndOriginSection: React.FC = () => {
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <figcaption className="px-3.5 py-2.5 text-white">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#EAC100]">
+                <figcaption className="px-4 py-3.5 text-white">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#EAC100]">
                     Cosecha en campo
                   </p>
-                  <p className="text-xs font-medium text-white/85 mt-0.5 leading-snug">
+                  <p className="text-sm font-medium text-white/95 mt-0.5 leading-snug">
                     Trabajo agrícola en Huayopata
                   </p>
                 </figcaption>
@@ -498,125 +427,120 @@ export const ProductionAndOriginSection: React.FC = () => {
             </SlideStaggerItem>
 
             <SlideStaggerItem>
-              <figure className="bg-[#092808] border border-[#092808]/25 overflow-hidden flex flex-col h-full">
-                <div className="aspect-[4/5] w-full overflow-hidden bg-[#061C05]">
+              <figure className="bg-[#174B14] rounded-2xl border border-[#174B14]/15 overflow-hidden flex flex-col h-full shadow-sm">
+                <div className="aspect-[4/5] w-full overflow-hidden bg-[#10360E]">
                   <img
                     src={assetUrl('/assets/aistudio/image_f5665fb2.png')}
-                    alt="Productor peruano sosteniendo hojas frescas de té: Perú también produce té, historia de más de un siglo"
+                    alt="Productor peruano sosteniendo hojas frescas de té de Huayopata, Cusco"
                     width={399}
                     height={501}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-contain bg-[#11240E]"
+                    className="w-full h-full object-contain bg-[#174B14]"
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <figcaption className="px-3.5 py-2.5 text-white">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#EAC100]">
+                <figcaption className="px-4 py-3.5 text-white">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#EAC100]">
                     Identidad peruana
                   </p>
-                  <p className="text-xs font-medium text-white/85 mt-0.5 leading-snug">
-                    Historia tealera centenaria
+                  <p className="text-sm font-medium text-white/95 mt-0.5 leading-snug">
+                    {COMPANY_CONFIG.history.experienceYears} años de tradición tealera
                   </p>
                 </figcaption>
               </figure>
             </SlideStaggerItem>
           </SlideStaggerGrid>
 
-          <div className="pt-5 border-t border-[#092808]/20 flex flex-wrap items-center justify-between gap-4 text-xs font-bold uppercase tracking-wider">
-            <span>Productores de té en Cusco · Té de Huayopata</span>
-            <motion.a
-              whileHover={{x: 2}}
+          <div className="pt-5 border-t border-[#174B14]/12 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm font-bold uppercase tracking-wider">
+            <span>Productores de té en Cusco · Té MAR de Huayopata</span>
+            <a
               href={withBasePath('/ubicacion-huayopata')}
               onClick={(e) => {
                 e.preventDefault();
                 navigateToSeoRoute('/ubicacion-huayopata', 'mapa-huayopata');
               }}
-              className="inline-flex items-center gap-1.5 underline hover:text-[#1E5D0C]"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2 rounded-full bg-[#174B14] text-[#EAC100] hover:bg-[#246E12] hover:text-white transition-all"
             >
-              <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Ver Huayopata en el mapa</span>
-            </motion.a>
+              <MapPin className="w-4 h-4" aria-hidden="true" />
+              <span>Ver planta en el mapa</span>
+            </a>
           </div>
         </div>
       </section>
 
-      {/* 3. PRODUCCIÓN E INDUSTRIA (Interactive 7-Slide Process Showcase) */}
+      {/* 3. PRODUCCIÓN E INDUSTRIA — BOTANICAL GREEN (#174B14), SOFT ROUNDED CARDS */}
       <section
         id="produccion"
+        data-scroll-section="produccion"
         aria-labelledby="produccion-heading"
-        className="bg-white py-8 md:py-10 px-6 md:px-10 border-t border-[#0B2909]/10 overflow-hidden"
+        className="bg-[#174B14] text-white py-12 md:py-16 px-6 md:px-10 overflow-hidden"
       >
         <div className="max-w-[1440px] mx-auto">
           <SlideReveal
             direction="left"
-            className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6"
+            className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8"
           >
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#1E5D0C]">
-                Actividad Industrial · Procesamiento de Té en Perú
+              <p className="text-xs sm:text-[13px] font-bold uppercase tracking-widest text-[#EAC100]">
+                Actividad Industrial · Fábrica de Té MAR – PRODENPEX
               </p>
               <h2
                 id="produccion-heading"
-                className="font-display text-4xl md:text-6xl font-extrabold uppercase tracking-tight text-[#0B2909] leading-[0.95] mt-2 text-balance"
+                className="font-display text-4xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-[0.95] mt-2 text-balance"
               >
                 PRODUCCIÓN E
                 <br />
-                <span className="text-[#1E5D0C]">INDUSTRIA.</span>
+                <span className="text-[#EAC100]">INDUSTRIA.</span>
               </h2>
             </div>
 
-            <p className="max-w-sm text-sm text-[#0B2909]/70 font-medium">
-              Siete áreas de proceso industrial en Huayopata.
+            <p className="max-w-md text-base text-white/90 font-normal">
+              <strong className="text-[#EAC100] font-bold">
+                <AnimatedCounter value={PRODUCTION_AREAS.length} /> etapas productivas
+              </strong>{' '}
+              desde la selección manual en jardín hasta el despacho mayorista en sacos a granel.
             </p>
           </SlideReveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Left 6 cols: Clean 7-stage Titles Only */}
-            <SlideReveal direction="left" className="lg:col-span-6 space-y-2">
+            <div
+              className="lg:col-span-6 space-y-2.5"
+              role="listbox"
+              aria-label="Etapas de producción industrial"
+              onKeyDown={handleStageKeyDown}
+            >
               {PRODUCTION_AREAS.map((area) => {
                 const isSelected = area.id === activeArea.id;
                 return (
-                  <motion.button
+                  <button
                     key={area.id}
                     type="button"
-                    whileHover={{x: 4}}
-                    whileTap={{scale: 0.99}}
+                    role="option"
+                    aria-selected={isSelected}
                     onClick={() => {
-                      if (isSelected) {
-                        setShowStageFicha((prev) => !prev);
-                      } else {
-                        setSelectedAreaId(area.id);
-                        setShowStageFicha(true);
-                      }
+                      setSelectedAreaId(area.id);
+                      setShowStageFicha(true);
                     }}
-                    className={`relative w-full text-left px-4 py-3 border transition-colors flex items-center justify-between gap-4 overflow-hidden cursor-pointer ${
+                    className={`relative w-full text-left min-h-[56px] px-5 py-3.5 rounded-2xl border transition-all duration-200 flex items-center justify-between gap-4 cursor-pointer ${
                       isSelected
-                        ? 'bg-[#092808] text-white border-[#092808] shadow-md'
-                        : 'bg-[#FAF7EB]/60 text-[#0B2909] border-[#0B2909]/12 hover:border-[#1E5D0C]'
+                        ? 'bg-[#FAF7EB] text-[#174B14] border-[#EAC100] shadow-md'
+                        : 'bg-[#10360E]/65 text-white border-white/15 hover:border-[#EAC100]/65 hover:bg-[#10360E]/85'
                     }`}
                   >
-                    {isSelected && (
-                      <motion.span
-                        layoutId="production-active-rail"
-                        transition={{type: 'spring', stiffness: 420, damping: 32}}
-                        className="absolute left-0 top-0 bottom-0 w-1 bg-[#EAC100]"
-                        aria-hidden="true"
-                      />
-                    )}
                     <div className="flex items-center gap-4">
                       <span
                         className={`font-display text-2xl font-extrabold tabular-nums leading-none ${
-                          isSelected ? 'text-[#EAC100]' : 'text-[#1E5D0C]'
+                          isSelected ? 'text-[#246E12]' : 'text-[#EAC100]'
                         }`}
                       >
                         {area.number}
                       </span>
                       <div>
-                        <h3 className="font-bold text-sm md:text-base">{area.title}</h3>
+                        <h3 className="font-bold text-base leading-snug">{area.title}</h3>
                         <p
-                          className={`text-[11px] uppercase tracking-wider mt-0.5 ${
-                            isSelected ? 'text-[#EAC100]/90' : 'text-[#0B2909]/55'
+                          className={`text-xs uppercase tracking-wider mt-0.5 ${
+                            isSelected ? 'text-[#174B14]/75' : 'text-white/75'
                           }`}
                         >
                           {area.photoSlotLabel}
@@ -624,297 +548,213 @@ export const ProductionAndOriginSection: React.FC = () => {
                       </div>
                     </div>
                     <ChevronRight
-                      className={`w-4 h-4 shrink-0 ${
-                        isSelected ? 'text-[#EAC100]' : 'text-[#0B2909]/35'
+                      className={`w-5 h-5 shrink-0 ${
+                        isSelected ? 'text-[#174B14]' : 'text-white/60'
                       }`}
                       aria-hidden="true"
                     />
-                  </motion.button>
+                  </button>
                 );
               })}
-            </SlideReveal>
+            </div>
 
-            {/* Right 6 cols: Click stage photo/card to toggle details */}
             <SlideReveal
               direction="right"
-              className="lg:col-span-6 flex flex-col justify-between bg-[#FAF7EB] border border-[#0B2909]/12 overflow-hidden shadow-sm"
+              className="lg:col-span-6 flex flex-col justify-between bg-[#FAF7EB] text-[#174B14] rounded-3xl border border-white/15 overflow-hidden shadow-xl"
             >
-              <div
-                role="button"
-                tabIndex={0}
-                aria-expanded={showStageFicha}
-                onClick={() => setShowStageFicha((prev) => !prev)}
-                onKeyDown={(e) => handleKeyActivate(e, () => setShowStageFicha((prev) => !prev))}
-                className="relative flex-1 min-h-[300px] overflow-hidden bg-[#092808] cursor-pointer"
-              >
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#10360E]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeArea.id}
-                    initial={{opacity: 0, x: 28, scale: 1.03}}
-                    animate={{opacity: 1, x: 0, scale: 1}}
-                    exit={{opacity: 0, x: -28, scale: 0.99}}
-                    transition={{duration: 0.36, ease: SLIDE_EASE}}
-                    className="absolute inset-0 bg-[#061C05]"
+                    initial={prefersReducedMotion ? false : {opacity: 0}}
+                    animate={{opacity: 1}}
+                    exit={prefersReducedMotion ? undefined : {opacity: 0}}
+                    transition={{duration: 0.2, ease: SLIDE_EASE}}
+                    className="absolute inset-0 bg-[#10360E]"
                   >
-                    {activeArea.isPortrait ? (
-                      <>
+                    {activeArea.isBrandPlaceholder ? (
+                      <div className="w-full h-full flex flex-col items-center justify-center p-6 sm:p-10 text-center bg-[#10360E]">
                         <img
-                          src={assetUrl(activeArea.image)}
-                          alt=""
-                          aria-hidden="true"
+                          src={assetUrl('/assets/optimized/prodenpex-logo.webp')}
+                          alt="Emblema Té MAR – PRODENPEX"
+                          width={112}
+                          height={112}
                           loading="lazy"
                           decoding="async"
-                          className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-35 saturate-125 pointer-events-none"
+                          className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-contain border-2 border-[#EAC100]/60 bg-[#174B14] p-2 mb-4"
                           referrerPolicy="no-referrer"
                         />
+                        <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#EAC100]">
+                          <TeaSackIcon className="w-4 h-4" />
+                          <span>Té MAR · PRODENPEX</span>
+                        </div>
+                        <p className="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white mt-2">
+                          {activeArea.number}. {activeArea.title}
+                        </p>
+                        <p className="text-sm text-white/85 mt-1 max-w-md">
+                          Lotes trazables en sacos a granel listos para distribución nacional y exportación.
+                        </p>
+                      </div>
+                    ) : (
+                      <>
                         <img
-                          src={assetUrl(activeArea.image)}
+                          src={assetUrl(activeArea.image || '')}
                           alt={activeArea.photoSlotLabel}
-                          width={387}
-                          height={516}
+                          width={1200}
+                          height={750}
                           loading="lazy"
                           decoding="async"
-                          className={`relative z-10 h-full w-auto max-w-full mx-auto object-contain py-3 ${
-                            activeArea.objectPositionClass || 'object-top'
+                          className={`w-full h-full object-cover ${
+                            activeArea.objectPositionClass || 'object-center'
                           }`}
                           referrerPolicy="no-referrer"
                         />
+                        <div
+                          className="absolute inset-0 bg-gradient-to-t from-[#10360E]/92 via-[#10360E]/25 to-transparent pointer-events-none"
+                          aria-hidden="true"
+                        />
+                        <div className="absolute bottom-5 left-6 right-6 z-10 text-white">
+                          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#EAC100]">
+                            <Camera className="w-4 h-4" aria-hidden="true" />
+                            <span>{activeArea.photoSlotLabel}</span>
+                          </div>
+                          <h4 className="font-display text-2xl sm:text-3xl font-extrabold uppercase mt-1">
+                            {activeArea.number}. {activeArea.title}
+                          </h4>
+                        </div>
                       </>
-                    ) : (
-                      <img
-                        src={assetUrl(activeArea.image)}
-                        alt={activeArea.photoSlotLabel}
-                        width={1200}
-                        height={896}
-                        loading="lazy"
-                        decoding="async"
-                        className={`w-full h-full object-cover ${
-                          activeArea.objectPositionClass || 'object-center'
-                        }`}
-                        referrerPolicy="no-referrer"
-                      />
                     )}
-                    <div
-                      className="absolute inset-0 z-10 bg-gradient-to-t from-[#061C05]/90 via-[#061C05]/25 to-transparent pointer-events-none"
-                      aria-hidden="true"
-                    />
-                    <motion.div
-                      initial={{opacity: 0, y: 14}}
-                      animate={{opacity: 1, y: 0}}
-                      transition={{duration: 0.3, delay: 0.08, ease: SLIDE_EASE}}
-                      className="absolute bottom-6 left-6 right-6 z-20 text-white"
-                    >
-                      <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#EAC100]">
-                        <Camera className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>{activeArea.photoSlotLabel}</span>
-                      </div>
-                      <h4 className="font-display text-3xl font-extrabold uppercase mt-1">
-                        {activeArea.number}. {activeArea.title}
-                      </h4>
-                    </motion.div>
                   </motion.div>
                 </AnimatePresence>
               </div>
 
-              <div className="bg-white border-t border-[#0B2909]/10">
-                <div className="px-5 py-3 flex items-center justify-between gap-4">
-                  <span className="text-xs font-bold tabular-nums text-[#092808]/75">
-                    {activeArea.number} / 0{PRODUCTION_AREAS.length} · {activeArea.title}
+              <div className="bg-white border-t border-[#174B14]/10 flex-1 flex flex-col justify-between">
+                <div className="px-6 py-4 flex items-center justify-between gap-4 border-b border-[#174B14]/10">
+                  <span className="text-xs sm:text-sm font-bold tabular-nums text-[#174B14]">
+                    Etapa {activeArea.number} / 0{PRODUCTION_AREAS.length} · {activeArea.title}
                   </span>
 
                   <div className="flex items-center gap-2 shrink-0">
-                    <motion.button
-                      whileTap={{scale: 0.94}}
+                    <button
                       type="button"
                       onClick={() => handleStepStage(-1)}
                       aria-label="Etapa anterior de producción"
-                      className="w-8 h-8 border border-[#0B2909]/20 flex items-center justify-center text-[#092808] hover:bg-[#092808] hover:text-[#EAC100] transition-colors cursor-pointer"
+                      className="min-w-[44px] min-h-[44px] rounded-full border border-[#174B14]/20 flex items-center justify-center text-[#174B14] hover:bg-[#174B14] hover:text-[#EAC100] transition-all cursor-pointer"
                     >
-                      <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                    </motion.button>
-                    <motion.button
-                      whileTap={{scale: 0.94}}
+                      <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                    </button>
+                    <button
                       type="button"
                       onClick={() => handleStepStage(1)}
                       aria-label="Siguiente etapa de producción"
-                      className="w-8 h-8 bg-[#092808] text-[#EAC100] flex items-center justify-center hover:bg-[#1E5D0C] hover:text-white transition-colors cursor-pointer"
+                      className="min-w-[44px] min-h-[44px] rounded-full bg-[#174B14] text-[#EAC100] flex items-center justify-center hover:bg-[#246E12] hover:text-white transition-all cursor-pointer"
                     >
-                      <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                    </motion.button>
+                      <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                    </button>
                   </div>
                 </div>
 
-                <AnimatePresence mode="wait">
-                  {showStageFicha && (
-                    <motion.div
-                      key={activeArea.id}
-                      initial={{opacity: 0, height: 0}}
-                      animate={{opacity: 1, height: 'auto'}}
-                      exit={{opacity: 0, height: 0}}
-                      transition={{duration: 0.25, ease: SLIDE_EASE}}
-                      className="overflow-hidden border-t border-[#0B2909]/10 bg-[#FAF7EB]/70"
-                    >
-                      <div className="p-5 sm:px-6 space-y-2">
-                        <p className="text-sm text-[#0B2909]/85 leading-relaxed">
-                          {activeArea.description}
-                        </p>
-                        <div className="flex items-center gap-2 text-[11px] text-[#0B2909]/65 pt-1">
-                          <Factory className="w-3.5 h-3.5 text-[#1E5D0C] shrink-0" aria-hidden="true" />
-                          <span>Planta industrial Huayopata, La Convención, Cusco.</span>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {showStageFicha && (
+                  <div className="p-6 bg-[#FAF7EB] space-y-2.5 flex-1">
+                    <p className="text-base text-[#174B14] leading-relaxed">
+                      {activeArea.description}
+                    </p>
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#246E12] pt-1">
+                      <TeaFactoryIcon className="w-4 h-4 shrink-0" />
+                      <span>Fábrica de Té MAR – PRODENPEX · Sector Yanayaco Chico s/n, Huayopata</span>
+                    </div>
+                  </div>
+                )}
               </div>
             </SlideReveal>
           </div>
         </div>
       </section>
 
-      {/* 4. MERCADO NACIONAL E INTERNACIONAL */}
+      {/* 4. MERCADO NACIONAL E INTERNACIONAL — CREAM (#FAF7EB) */}
       <section
         id="mercados"
+        data-scroll-section="mercados"
         aria-labelledby="mercados-heading"
-        className="bg-[#1E5D0C] text-white py-8 md:py-10 px-6 md:px-10 overflow-hidden"
+        className="bg-[#FAF7EB] text-[#174B14] py-12 md:py-16 px-6 md:px-10 overflow-hidden"
       >
         <div className="max-w-[1440px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <SlideReveal direction="left" className="lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#EAC100]">
+              <p className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#246E12]">
                 Proyección Comercial · Nacional e Internacional
               </p>
               <h2
                 id="mercados-heading"
-                className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase leading-[0.94] tracking-tight mt-3 text-balance"
+                className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase leading-[0.94] tracking-tight text-[#174B14] mt-3 text-balance"
               >
                 CANALES Y
                 <br />
-                MERCADOS EN <span className="text-[#EAC100]">EXPANSIÓN.</span>
+                MERCADOS EN <span className="text-[#246E12]">EXPANSIÓN.</span>
               </h2>
-              <p className="mt-4 text-sm md:text-base text-white/85 leading-relaxed max-w-md">
-                Canales nacionales e internacionales registrados en la historia de PRODENPEX.
+              <p className="mt-4 text-base text-[#174B14]/90 leading-relaxed max-w-md">
+                Abastecimiento mayorista en sacos a granel de té verde y té negro para distribuidores nacionales e importadores internacionales.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-6">
-                <motion.a
-                  whileHover={{x: 2}}
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <a
                   href={withBasePath('/contacto')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigateToSeoRoute('/contacto', 'contacto');
                   }}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#EAC100] border-b border-[#EAC100]/60 pb-1.5 hover:text-white hover:border-white transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-[#174B14] text-[#EAC100] text-xs sm:text-sm font-bold uppercase tracking-wider shadow-sm hover:bg-[#246E12] hover:text-white hover:-translate-y-0.5 transition-all"
                 >
-                  <span>Ir a contacto comercial</span>
+                  <span>Solicitar cotización comercial</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </motion.a>
+                </a>
               </div>
             </SlideReveal>
 
             <SlideStaggerGrid className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* National Channels: Click box directly to reveal channel details */}
               <SlideStaggerItem>
-                <div
-                  role="button"
-                  tabIndex={0}
-                  aria-expanded={showNationalFicha}
-                  onClick={() => setShowNationalFicha((prev) => !prev)}
-                  onKeyDown={(e) => handleKeyActivate(e, () => setShowNationalFicha((prev) => !prev))}
-                  className="bg-[#092808]/60 border border-white/15 hover:border-[#EAC100]/50 p-6 h-full flex flex-col justify-between cursor-pointer transition-colors"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/15">
-                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#EAC100]">
-                        <Store className="w-4 h-4" aria-hidden="true" />
-                        <span>Canales nacionales</span>
-                      </div>
-                    </div>
-
-                    <ul className="mt-4 space-y-3">
-                      {COMPANY_CONFIG.markets.nationalChannelsHistorical.map((ch) => (
-                        <li
-                          key={ch.name}
-                          className="border-b border-white/10 pb-2.5 last:border-b-0 last:pb-0"
-                        >
-                          <p className="font-bold text-sm text-white">{ch.name}</p>
-                          <AnimatePresence>
-                            {showNationalFicha && (
-                              <motion.p
-                                initial={{opacity: 0, height: 0}}
-                                animate={{opacity: 1, height: 'auto'}}
-                                exit={{opacity: 0, height: 0}}
-                                transition={{duration: 0.22, ease: SLIDE_EASE}}
-                                className="overflow-hidden text-xs text-white/75 mt-1 leading-relaxed"
-                              >
-                                {ch.detail}
-                              </motion.p>
-                            )}
-                          </AnimatePresence>
-                        </li>
-                      ))}
-                    </ul>
+                <div className="bg-white rounded-3xl border border-[#174B14]/12 p-6 sm:p-7 h-full shadow-sm">
+                  <div className="flex items-center gap-2 pb-4 border-b border-[#174B14]/10 text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
+                    <Store className="w-4 h-4" aria-hidden="true" />
+                    <span>Canales nacionales</span>
                   </div>
+
+                  <ul className="mt-4 space-y-4">
+                    {COMPANY_CONFIG.markets.nationalChannels.map((ch) => (
+                      <li
+                        key={ch.name}
+                        className="border-b border-[#174B14]/10 pb-3 last:border-b-0 last:pb-0"
+                      >
+                        <p className="font-bold text-base text-[#174B14]">{ch.name}</p>
+                        <p className="text-sm text-[#174B14]/85 mt-1 leading-relaxed">
+                          {ch.detail}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </SlideStaggerItem>
 
-              {/* International Markets: Click box directly to reveal market notes */}
               <SlideStaggerItem>
-                <div
-                  role="button"
-                  tabIndex={0}
-                  aria-expanded={showIntlFicha}
-                  onClick={() => setShowIntlFicha((prev) => !prev)}
-                  onKeyDown={(e) => handleKeyActivate(e, () => setShowIntlFicha((prev) => !prev))}
-                  className="bg-[#092808]/60 border border-white/15 hover:border-[#EAC100]/50 p-6 h-full flex flex-col justify-between cursor-pointer transition-colors"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/15">
-                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#EAC100]">
-                        <Globe2 className="w-4 h-4" aria-hidden="true" />
-                        <span>Mercados internacionales</span>
-                      </div>
-                    </div>
-
-                    <ul className="mt-4 space-y-3">
-                      {COMPANY_CONFIG.markets.internationalMarketsHistorical.map((mkt) => (
-                        <li
-                          key={mkt.name}
-                          className="border-b border-white/10 pb-2.5 last:border-b-0 last:pb-0"
-                        >
-                          <p className="font-bold text-sm text-white">{mkt.name}</p>
-                          <AnimatePresence>
-                            {showIntlFicha && (
-                              <motion.p
-                                initial={{opacity: 0, height: 0}}
-                                animate={{opacity: 1, height: 'auto'}}
-                                exit={{opacity: 0, height: 0}}
-                                transition={{duration: 0.22, ease: SLIDE_EASE}}
-                                className="overflow-hidden text-xs text-white/75 mt-1 leading-relaxed"
-                              >
-                                {mkt.statusNote}
-                              </motion.p>
-                            )}
-                          </AnimatePresence>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <AnimatePresence>
-                      {showIntlFicha && (
-                        <motion.p
-                          initial={{opacity: 0, height: 0}}
-                          animate={{opacity: 1, height: 'auto'}}
-                          exit={{opacity: 0, height: 0}}
-                          transition={{duration: 0.22, ease: SLIDE_EASE}}
-                          className="overflow-hidden mt-4 pt-3 border-t border-white/15 text-[11px] text-[#EAC100]/90 leading-relaxed"
-                        >
-                          Referencias históricas sujetas a confirmación comercial directa para
-                          despachos internacionales vigentes.
-                        </motion.p>
-                      )}
-                    </AnimatePresence>
+                <div className="bg-white rounded-3xl border border-[#174B14]/12 p-6 sm:p-7 h-full shadow-sm">
+                  <div className="flex items-center gap-2 pb-4 border-b border-[#174B14]/10 text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
+                    <Globe2 className="w-4 h-4" aria-hidden="true" />
+                    <span>Mercados internacionales</span>
                   </div>
+
+                  <ul className="mt-4 space-y-4">
+                    {COMPANY_CONFIG.markets.internationalMarkets.map((mkt) => (
+                      <li
+                        key={mkt.name}
+                        className="border-b border-[#174B14]/10 pb-3 last:border-b-0 last:pb-0"
+                      >
+                        <p className="font-bold text-base text-[#174B14]">{mkt.name}</p>
+                        <p className="text-sm text-[#174B14]/85 mt-1 leading-relaxed">
+                          {mkt.statusNote}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </SlideStaggerItem>
             </SlideStaggerGrid>

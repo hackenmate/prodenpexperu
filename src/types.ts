@@ -1,7 +1,5 @@
 export type TeaLineId = 'te-verde' | 'te-negro';
 
-export type AvailabilityStatus = 'por_confirmar' | 'vigente';
-
 export interface HistoricalProduct {
   id: string;
   lineId: TeaLineId;
@@ -11,7 +9,6 @@ export interface HistoricalProduct {
   characteristics: string[];
   presentations: string[];
   commercialInfo: string;
-  availabilityStatus: AvailabilityStatus;
   availabilityLabel: string;
 }
 
@@ -20,9 +17,7 @@ export interface ProductLineMeta {
   slug: string;
   numberLabel: string;
   name: string;
-  subtitle: string;
   description: string;
-  coverImage: string;
 }
 
 export interface ProductionArea {
@@ -31,15 +26,12 @@ export interface ProductionArea {
   title: string;
   description: string;
   photoSlotLabel: string;
-  image: string;
-  isPortrait?: boolean;
+  image?: string;
   objectPositionClass?: string;
+  isBrandPlaceholder?: boolean;
 }
 
-export type BlogCategory =
-  | 'Té Verde'
-  | 'Té Negro'
-  | 'Origen y Tradición';
+export type BlogCategory = 'Té Verde' | 'Té Negro' | 'Origen y Tradición';
 
 export interface BlogArticle {
   slug: string;
@@ -52,4 +44,16 @@ export interface BlogArticle {
   readMinutes: number;
   image: string;
   seoKeywords: string[];
+}
+
+export interface ContactInquiry {
+  id?: string;
+  name: string;
+  company: string;
+  email: string;
+  phone: string;
+  productInterest: 'Línea de té verde (a granel)' | 'Línea de té negro (a granel)' | 'Ambas líneas (a granel)';
+  estimatedQuantity: string;
+  message: string;
+  createdAt?: string;
 }

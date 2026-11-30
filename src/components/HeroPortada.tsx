@@ -1,7 +1,5 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {
-  ArrowDown,
-  ArrowUpRight,
   Pause,
   Play,
   RotateCcw,
@@ -9,22 +7,38 @@ import {
   VolumeX,
 } from 'lucide-react';
 import {motion, useReducedMotion} from 'motion/react';
-import {assetUrl, navigateToSeoRoute, withBasePath} from '../seo';
+import {assetUrl} from '../seo';
 import {SLIDE_EASE} from './MotionPrimitives';
 
 export const HeroPortada: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false
+  );
   const [isVideoReady, setIsVideoReady] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(!prefersReducedMotion);
   const [hasEnded, setHasEnded] = useState(false);
 
   useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const updateViewport = () => setIsMobileViewport(mq.matches);
+    updateViewport();
+    mq.addEventListener('change', updateViewport);
+    return () => mq.removeEventListener('change', updateViewport);
+  }, []);
+
+  const videoSrc = isMobileViewport
+    ? assetUrl('/assets/optimized/prodenpex-portada-mobile.mp4')
+    : assetUrl('/assets/aistudio/prodenpexvidoentrada2.0_60960358.mp4');
+
+  useEffect(() => {
     const videoEl = videoRef.current;
     if (!videoEl) return;
 
+    setHasEnded(false);
     if (prefersReducedMotion) {
       videoEl.pause();
       setIsPlaying(false);
@@ -35,7 +49,7 @@ export const HeroPortada: React.FC = () => {
       .play()
       .then(() => setIsPlaying(true))
       .catch(() => setIsPlaying(false));
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, videoSrc]);
 
   const togglePlayPause = useCallback(() => {
     const videoEl = videoRef.current;
@@ -85,13 +99,13 @@ export const HeroPortada: React.FC = () => {
   return (
     <section
       id="inicio"
+      data-scroll-section="inicio"
       aria-labelledby="hero-heading"
-      className="relative bg-[#0b2a0f] text-white overflow-hidden"
+      className="relative bg-[#174B14] text-white overflow-hidden"
     >
-      {/* Centered 16:9 Video Portada */}
-      <div className="w-full flex justify-center bg-[#0b2a0f]">
-        <div className="relative w-full min-[900px]:w-[min(100%,calc((100vh-5rem)*16/9))] min-[900px]:shrink-0 aspect-video bg-[#0b2a0f] overflow-hidden">
-          {/* Instant frame-0 poster matching the video 1:1 so zero old photo appears */}
+      <div className="relative w-full h-[calc(100svh-4.5rem)] sm:h-[calc(100svh-5rem)] min-h-[500px] max-h-[920px] bg-[#174B14] overflow-hidden">
+        {/* Full-bleed video stage */}
+        <div className="relative w-full h-full overflow-hidden">
           <img
             src={assetUrl('/assets/optimized/hero_portada_poster.webp')}
             alt="Fábrica de Té MAR – PRODENPEX en Huayopata, Cusco"
@@ -107,13 +121,17 @@ export const HeroPortada: React.FC = () => {
 
           <video
             ref={videoRef}
-            src={assetUrl('/assets/aistudio/prodenpexvidoentrada2.0_60960358.mp4')}
+            src={videoSrc}
             poster={assetUrl('/assets/optimized/hero_portada_poster.webp')}
             autoPlay={!prefersReducedMotion}
             muted={isMuted}
             playsInline
-            preload="auto"
-            onPlaying={() => setIsVideoReady(true)}
+            preload="metadata"
+            onPlaying={() => {
+              setIsVideoReady(true);
+              setHasEnded(false);
+              setIsPlaying(true);
+            }}
             onCanPlay={() => setIsVideoReady(true)}
             onEnded={() => {
               setIsPlaying(false);
@@ -124,172 +142,76 @@ export const HeroPortada: React.FC = () => {
             }`}
           />
 
-          {/* Desktop Flat Compact Bar (no shadows, no blur, no gradients) */}
-          <motion.div
-            initial={{opacity: 0, y: 12}}
-            animate={{opacity: 1, y: 0}}
-            transition={{duration: 0.45, ease: SLIDE_EASE}}
-            className="hidden min-[900px]:flex absolute inset-x-4 bottom-4 z-20 px-5 py-3 bg-[#0b2a0f]/85 border border-[#F5C400]/40 items-center justify-between gap-4"
-          >
-            <div className="flex flex-wrap items-center gap-4">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F5C400]">
-                  Huayopata, La Convención · Cusco, Perú
-                </p>
-                <h1
-                  id="hero-heading"
-                  className="font-display text-2xl lg:text-3xl font-extrabold uppercase tracking-tight text-white leading-none mt-1"
-                >
-                  DESDE PERÚ, <span className="text-[#F5C400]">AL MUNDO.</span>
-                </h1>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <motion.a
-                  whileHover={{y: -1}}
-                  href={withBasePath('/nosotros')}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigateToSeoRoute('/nosotros', 'nosotros');
-                  }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#0b2a0f] border border-white/30 text-xs font-semibold text-white hover:border-[#F5C400] hover:text-[#F5C400] transition-colors"
-                >
-                  <span>Ver cosecha y origen</span>
-                  <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
-                </motion.a>
-
-                <motion.a
-                  whileHover={{y: -1}}
-                  whileTap={{scale: 0.98}}
-                  href={withBasePath('/productos')}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigateToSeoRoute('/productos', 'productos');
-                  }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#F5C400] text-[#0b2a0f] text-xs font-bold uppercase tracking-wider hover:bg-[#ffd633] transition-colors"
-                >
-                  <span>Catálogo histórico</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </motion.a>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={toggleMute}
-                aria-label={isMuted ? 'Activar audio del video' : 'Silenciar audio del video'}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0b2a0f] border border-white/25 text-[11px] font-semibold uppercase tracking-wider text-white hover:text-[#F5C400] hover:border-[#F5C400]/60 transition-colors cursor-pointer"
-              >
-                {isMuted ? (
-                  <>
-                    <VolumeX className="w-3.5 h-3.5 text-[#F5C400]" aria-hidden="true" />
-                    <span>Audio</span>
-                  </>
-                ) : (
-                  <>
-                    <Volume2 className="w-3.5 h-3.5 text-[#F5C400]" aria-hidden="true" />
-                    <span>Silenciar</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={hasEnded ? handleReplay : togglePlayPause}
-                aria-label={
-                  hasEnded
-                    ? 'Repetir video de portada'
-                    : isPlaying
-                      ? 'Pausar video de portada'
-                      : 'Reproducir video de portada'
-                }
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0b2a0f] border border-white/25 text-[11px] font-semibold uppercase tracking-wider text-white hover:text-[#F5C400] hover:border-[#F5C400]/60 transition-colors cursor-pointer"
-              >
-                {hasEnded ? (
-                  <>
-                    <RotateCcw className="w-3.5 h-3.5 text-[#F5C400]" aria-hidden="true" />
-                    <span>Repetir</span>
-                  </>
-                ) : isPlaying ? (
-                  <>
-                    <Pause className="w-3.5 h-3.5 text-[#F5C400]" aria-hidden="true" />
-                    <span>Pausar</span>
-                  </>
-                ) : (
-                  <>
-                    <Play className="w-3.5 h-3.5 text-[#F5C400]" aria-hidden="true" />
-                    <span>Reproducir</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Mobile Compact Bar Below Video (<900px) */}
-      <div className="min-[900px]:hidden bg-[#0b2a0f] px-5 py-4 border-t border-white/10 space-y-3">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#F5C400]">
-              Huayopata · Cusco, Perú
-            </p>
-            <p className="font-display text-2xl font-extrabold uppercase tracking-tight text-white mt-0.5">
-              DESDE PERÚ, <span className="text-[#F5C400]">AL MUNDO.</span>
-            </p>
-          </div>
-
-          <div className="flex items-center gap-1.5 shrink-0">
+          {/* Nearly imperceptible controls in bottom-right corner above the transparent strip */}
+          <div className="absolute bottom-24 md:bottom-20 right-3 sm:right-5 z-20 flex items-center gap-1.5">
             <button
               type="button"
               onClick={toggleMute}
-              aria-label={isMuted ? 'Activar audio' : 'Silenciar audio'}
-              className="p-2 bg-white/10 border border-white/20 text-[#F5C400]"
+              aria-label={isMuted ? 'Activar audio del video' : 'Silenciar audio del video'}
+              title={isMuted ? 'Activar audio' : 'Silenciar audio'}
+              className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/15 backdrop-blur-xs border border-white/10 text-white/75 opacity-30 hover:opacity-85 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
             >
-              {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+              {isMuted ? (
+                <VolumeX className="w-3.5 h-3.5" aria-hidden="true" />
+              ) : (
+                <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
             </button>
+
             <button
               type="button"
-              onClick={hasEnded ? handleReplay : togglePlayPause}
-              aria-label={hasEnded ? 'Repetir video' : isPlaying ? 'Pausar video' : 'Reproducir video'}
-              className="p-2 bg-white/10 border border-white/20 text-[#F5C400]"
+              onClick={togglePlayPause}
+              aria-label={
+                isPlaying
+                  ? 'Pausar video de portada'
+                  : 'Reproducir video de portada'
+              }
+              title={isPlaying ? 'Pausar' : 'Reproducir'}
+              className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/15 backdrop-blur-xs border border-white/10 text-white/75 opacity-30 hover:opacity-85 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
             >
-              {hasEnded ? (
-                <RotateCcw className="w-4 h-4" />
-              ) : isPlaying ? (
-                <Pause className="w-4 h-4" />
+              {isPlaying ? (
+                <Pause className="w-3.5 h-3.5" aria-hidden="true" />
               ) : (
-                <Play className="w-4 h-4" />
+                <Play className="w-3.5 h-3.5" aria-hidden="true" />
               )}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleReplay}
+              aria-label="Repetir video de portada"
+              title="Repetir"
+              className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/15 backdrop-blur-xs border border-white/10 text-white/75 opacity-30 hover:opacity-85 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <a
-            href={withBasePath('/nosotros')}
-            onClick={(e) => {
-              e.preventDefault();
-              navigateToSeoRoute('/nosotros', 'nosotros');
-            }}
-            className="inline-flex items-center gap-1.5 px-3 py-2 border border-white/25 text-xs font-semibold text-white"
-          >
-            <span>Ver cosecha y origen</span>
-            <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
-          <a
-            href={withBasePath('/productos')}
-            onClick={(e) => {
-              e.preventDefault();
-              navigateToSeoRoute('/productos', 'productos');
-            }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#F5C400] text-[#0b2a0f] text-xs font-bold uppercase tracking-wider"
-          >
-            <span>Catálogo histórico</span>
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
-        </div>
+        {/* 75% transparent bottom strip (25% dark tint) */}
+        <motion.div
+          initial={prefersReducedMotion ? false : {opacity: 0, y: 8}}
+          animate={{opacity: 1, y: 0}}
+          transition={{duration: 0.35, ease: SLIDE_EASE}}
+          className="absolute inset-x-0 bottom-0 z-20 bg-black/25 backdrop-blur-[3px] border-t border-white/15 px-5 sm:px-8 lg:px-12 py-2.5 sm:py-3"
+        >
+          <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-1.5 md:gap-8 [text-shadow:0_1px_4px_rgba(0,0,0,0.65)]">
+            <h1 id="hero-heading" className="space-y-0.5">
+              <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#EAC100]">
+                Fábrica de Té en Perú · Huayopata, Cusco
+              </span>
+              <span className="block font-display text-2xl sm:text-3xl lg:text-[2.2rem] font-extrabold uppercase tracking-tight text-white leading-none">
+                DESDE PERÚ, <span className="text-[#EAC100]">AL MUNDO.</span>
+              </span>
+            </h1>
+
+            <p className="text-xs sm:text-sm lg:text-base text-white/95 font-normal leading-snug max-w-2xl md:text-right">
+              Té verde y té negro del Perú en sacos a granel directo de Fábrica de{' '}
+              <br className="hidden sm:inline" />
+              <span className="whitespace-nowrap">Té MAR – PRODENPEX.</span>
+            </p>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

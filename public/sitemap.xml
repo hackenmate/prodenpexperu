@@ -1,62 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.prodenpex.pe/</loc>
+    <loc>https://prodenpexperu.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.prodenpex.pe/nosotros</loc>
+    <loc>https://prodenpexperu.com/nosotros</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.prodenpex.pe/productos</loc>
+    <loc>https://prodenpexperu.com/productos</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.prodenpex.pe/productos/te-verde</loc>
+    <loc>https://prodenpexperu.com/productos/te-verde</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.prodenpex.pe/productos/te-negro</loc>
+    <loc>https://prodenpexperu.com/productos/te-negro</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.prodenpex.pe/productos/infusiones</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.prodenpex.pe/produccion-industrial</loc>
+    <loc>https://prodenpexperu.com/produccion-industrial</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.prodenpex.pe/origen-huayopata</loc>
+    <loc>https://prodenpexperu.com/origen-huayopata</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.prodenpex.pe/mercados</loc>
+    <loc>https://prodenpexperu.com/mercados</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.prodenpex.pe/ubicacion-huayopata</loc>
+    <loc>https://prodenpexperu.com/ubicacion-huayopata</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.prodenpex.pe/blog-beneficios-te-peruano</loc>
+    <loc>https://prodenpexperu.com/blog-beneficios-te-peruano</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.prodenpex.pe/contacto</loc>
+    <loc>https://prodenpexperu.com/contacto</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

@@ -2,22 +2,33 @@
 
 @layer base {
   :root {
-    --prodenpex-forest: #092808;
-    --prodenpex-leaf: #1e5d0c;
+    --prodenpex-forest: #174B14;
+    --prodenpex-leaf: #246E12;
     --prodenpex-gold: #eac100;
     --prodenpex-cream: #faf7eb;
-    --prodenpex-ink: #0b2909;
+    --prodenpex-ink: #174B14;
   }
 
   html {
     scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: #faf7eb;
-    color: #0b2909;
+    color: #174B14;
   }
 
   body {
     overflow-x: clip;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid #eac100;
+    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {

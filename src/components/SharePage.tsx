@@ -37,7 +37,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
   const currentOrigin = typeof window !== 'undefined' ? window.location.origin : '';
   const defaultCustomDomain =
     (import.meta.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '') ||
-    'https://www.prodenpex.pe';
+    'https://prodenpexperu.com';
 
   const [urlMode, setUrlMode] = useState<'current' | 'custom'>('current');
   const [customBaseUrl, setCustomBaseUrl] = useState<string>(defaultCustomDomain);
@@ -72,7 +72,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
       margin: 2,
       width: 220,
       color: {
-        dark: '#092808',
+        dark: '#174B14',
         light: '#FFFFFF',
       },
     })
@@ -85,7 +85,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
       margin: 2,
       width: 600,
       color: {
-        dark: '#092808',
+        dark: '#174B14',
         light: '#FFFFFF',
       },
     })
@@ -147,10 +147,10 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
     <section
       id="compartir"
       aria-labelledby="compartir-heading"
-      className="bg-[#FAF7EB] text-[#0B2909] min-h-[calc(100vh-8rem)] overflow-hidden"
+      className="bg-[#FAF7EB] text-[#174B14] min-h-[calc(100vh-8rem)] overflow-hidden"
     >
       {/* Top Hero Header */}
-      <div className="bg-[#092808] text-white py-12 md:py-16 px-6 md:px-10 border-b border-white/10">
+      <div className="bg-[#174B14] text-white py-12 md:py-16 px-6 md:px-10 border-b border-white/10">
         <motion.div
           initial={{opacity: 0, y: 16}}
           animate={{opacity: 1, y: 0}}
@@ -197,33 +197,33 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
         {/* Left 7 cols: Link Builder, Direct Channels & Preview */}
         <SlideReveal direction="left" className="lg:col-span-7 space-y-6">
           {/* 1. Domain / Base URL Selector + Destination Selector */}
-          <div className="bg-white border border-[#0B2909]/12 p-6 md:p-8 space-y-6">
+          <div className="bg-white rounded-3xl border border-[#174B14]/12 p-6 md:p-8 space-y-6 shadow-sm">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#1E5D0C]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
                 1. Origen del enlace a compartir
               </span>
               <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   type="button"
                   onClick={() => setUrlMode('current')}
-                  className={`p-3.5 text-left border transition-colors ${
+                  className={`p-4 rounded-2xl text-left border transition-all ${
                     urlMode === 'current'
-                      ? 'bg-[#092808] text-white border-[#092808]'
-                      : 'bg-[#FAF7EB]/60 text-[#0B2909] border-[#0B2909]/15 hover:border-[#1E5D0C]'
+                      ? 'bg-[#174B14] text-white border-[#174B14] shadow-sm'
+                      : 'bg-[#FAF7EB]/60 text-[#174B14] border-[#174B14]/15 hover:border-[#246E12]'
                   }`}
                 >
                   <p className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
                     <Globe
                       className={`w-3.5 h-3.5 ${
-                        urlMode === 'current' ? 'text-[#EAC100]' : 'text-[#1E5D0C]'
+                        urlMode === 'current' ? 'text-[#EAC100]' : 'text-[#246E12]'
                       }`}
                       aria-hidden="true"
                     />
                     <span>Enlace actual en vivo</span>
                   </p>
                   <p
-                    className={`text-[11px] mt-1 truncate font-mono ${
-                      urlMode === 'current' ? 'text-white/75' : 'text-[#0B2909]/65'
+                    className={`text-xs mt-1 truncate break-all ${
+                      urlMode === 'current' ? 'text-white/75' : 'text-[#174B14]/65'
                     }`}
                   >
                     {`${currentOrigin}${getBasePath()}`}
@@ -233,24 +233,24 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
                 <button
                   type="button"
                   onClick={() => setUrlMode('custom')}
-                  className={`p-3.5 text-left border transition-colors ${
+                  className={`p-4 rounded-2xl text-left border transition-all ${
                     urlMode === 'custom'
-                      ? 'bg-[#092808] text-white border-[#092808]'
-                      : 'bg-[#FAF7EB]/60 text-[#0B2909] border-[#0B2909]/15 hover:border-[#1E5D0C]'
+                      ? 'bg-[#174B14] text-white border-[#174B14] shadow-sm'
+                      : 'bg-[#FAF7EB]/60 text-[#174B14] border-[#174B14]/15 hover:border-[#246E12]'
                   }`}
                 >
                   <p className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
                     <Link2
                       className={`w-3.5 h-3.5 ${
-                        urlMode === 'custom' ? 'text-[#EAC100]' : 'text-[#1E5D0C]'
+                        urlMode === 'custom' ? 'text-[#EAC100]' : 'text-[#246E12]'
                       }`}
                       aria-hidden="true"
                     />
                     <span>Dominio propio personalizado</span>
                   </p>
                   <p
-                    className={`text-[11px] mt-1 truncate font-mono ${
-                      urlMode === 'custom' ? 'text-white/75' : 'text-[#0B2909]/65'
+                    className={`text-xs mt-1 truncate break-all ${
+                      urlMode === 'custom' ? 'text-white/75' : 'text-[#174B14]/65'
                     }`}
                   >
                     {defaultCustomDomain}
@@ -269,7 +269,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
                   >
                     <label
                       htmlFor="custom-domain-input"
-                      className="block text-[11px] font-semibold uppercase text-[#0B2909]/75 mb-1"
+                      className="block text-xs font-semibold uppercase text-[#174B14]/75 mb-1"
                     >
                       Ingresa tu dominio con HTTPS
                     </label>
@@ -278,8 +278,8 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
                       type="url"
                       value={customBaseUrl}
                       onChange={(e) => setCustomBaseUrl(e.target.value)}
-                      placeholder="https://www.prodenpex.pe"
-                      className="w-full bg-[#FAF7EB]/50 border border-[#0B2909]/20 px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:border-[#1E5D0C]"
+                      placeholder="https://prodenpexperu.com"
+                      className="w-full rounded-xl bg-[#FAF7EB]/50 border border-[#174B14]/20 px-4 py-2.5 text-sm break-all focus:outline-none focus:border-[#246E12]"
                     />
                   </motion.div>
                 )}
@@ -290,7 +290,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
             <div>
               <label
                 htmlFor="share-destination-select"
-                className="block text-xs font-bold uppercase tracking-wider text-[#1E5D0C] mb-2"
+                className="block text-xs font-bold uppercase tracking-wider text-[#246E12] mb-2"
               >
                 2. Página o sección de destino
               </label>
@@ -298,7 +298,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
                 id="share-destination-select"
                 value={selectedPath}
                 onChange={(e) => setSelectedPath(e.target.value)}
-                className="w-full bg-[#FAF7EB]/50 border border-[#0B2909]/20 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-[#1E5D0C]"
+                className="w-full rounded-xl bg-[#FAF7EB]/50 border border-[#174B14]/20 px-4 py-2.5 text-sm font-medium focus:outline-none focus:border-[#246E12]"
               >
                 {SHARE_DESTINATIONS.map((dest) => (
                   <option key={dest.path} value={dest.path}>
@@ -308,9 +308,8 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
               </select>
             </div>
 
-            {/* Copyable Link Bar */}
-            <div className="pt-2 border-t border-[#0B2909]/10">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0B2909] mb-2">
+            <div className="pt-2 border-t border-[#174B14]/10">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#174B14] mb-2">
                 3. Enlace listo para compartir
               </p>
               <div className="flex flex-col sm:flex-row gap-2">
@@ -320,12 +319,12 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
                   value={shareUrl}
                   aria-label="Enlace para compartir"
                   onFocus={(e) => e.currentTarget.select()}
-                  className="flex-1 bg-[#FAF7EB] border border-[#0B2909]/20 px-3.5 py-3 text-sm font-mono text-[#092808]"
+                  className="flex-1 rounded-xl bg-[#FAF7EB] border border-[#174B14]/20 px-4 py-3 text-sm break-all text-[#174B14]"
                 />
                 <button
                   type="button"
                   onClick={() => copyText(shareUrl)}
-                  className="px-5 py-3 bg-[#092808] text-[#EAC100] text-xs font-bold uppercase tracking-wider hover:bg-[#1E5D0C] hover:text-white transition-colors inline-flex items-center justify-center gap-2 shrink-0"
+                  className="px-6 py-3 rounded-full bg-[#174B14] text-[#EAC100] text-xs font-bold uppercase tracking-wider hover:bg-[#246E12] hover:text-white transition-all inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer"
                 >
                   {copiedUrl === shareUrl ? (
                     <>
@@ -342,20 +341,19 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
               </div>
             </div>
 
-            {/* Share Buttons */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-2.5 px-3 bg-[#1E5D0C] text-white text-xs font-semibold hover:bg-[#092808] transition-colors inline-flex items-center justify-center gap-1.5"
+                className="py-2.5 px-4 rounded-full bg-[#246E12] text-white text-xs font-semibold hover:bg-[#174B14] transition-all inline-flex items-center justify-center gap-1.5"
               >
                 <span>WhatsApp</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
               <a
                 href={emailHref}
-                className="py-2.5 px-3 bg-[#FAF7EB] border border-[#0B2909]/20 text-[#092808] text-xs font-semibold hover:border-[#092808] transition-colors inline-flex items-center justify-center gap-1.5"
+                className="py-2.5 px-4 rounded-full bg-[#FAF7EB] border border-[#174B14]/20 text-[#174B14] text-xs font-semibold hover:border-[#174B14] transition-all inline-flex items-center justify-center gap-1.5"
               >
                 <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Correo</span>
@@ -364,7 +362,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
                 href={linkedinHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-2.5 px-3 bg-[#FAF7EB] border border-[#0B2909]/20 text-[#092808] text-xs font-semibold hover:border-[#092808] transition-colors inline-flex items-center justify-center gap-1.5"
+                className="py-2.5 px-4 rounded-full bg-[#FAF7EB] border border-[#174B14]/20 text-[#174B14] text-xs font-semibold hover:border-[#174B14] transition-all inline-flex items-center justify-center gap-1.5"
               >
                 <span>LinkedIn</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -372,46 +370,45 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
               <button
                 type="button"
                 onClick={handleNativeShare}
-                className="py-2.5 px-3 bg-[#EAC100] text-[#092808] text-xs font-bold hover:bg-[#f6cf1a] transition-colors inline-flex items-center justify-center gap-1.5"
+                className="py-2.5 px-4 rounded-full bg-[#EAC100] text-[#174B14] text-xs font-bold hover:bg-[#f6cf1a] transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Compartir</span>
               </button>
             </div>
-            <div className="flex items-center justify-between text-[11px] text-[#0B2909]/65">
+            <div className="flex items-center justify-between text-xs text-[#174B14]/65">
               <span>También compatible con Facebook:</span>
               <a
                 href={facebookHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold underline hover:text-[#1E5D0C]"
+                className="font-semibold underline hover:text-[#246E12]"
               >
                 Compartir en Facebook
               </a>
             </div>
           </div>
 
-          {/* OpenGraph Social Preview Card */}
-          <div className="bg-white border border-[#0B2909]/12 p-6">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#1E5D0C] mb-3">
+          <div className="bg-white rounded-3xl border border-[#174B14]/12 p-6 shadow-sm">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#246E12] mb-3">
               Vista previa al compartir en WhatsApp / Redes Sociales
             </p>
-            <div className="border border-[#0B2909]/15 bg-[#FAF7EB]/60 overflow-hidden grid grid-cols-1 sm:grid-cols-12">
-              <div className="sm:col-span-4 bg-[#092808] flex items-center justify-center p-4">
+            <div className="rounded-2xl border border-[#174B14]/15 bg-[#FAF7EB]/60 overflow-hidden grid grid-cols-1 sm:grid-cols-12">
+              <div className="sm:col-span-4 bg-[#174B14] flex items-center justify-center p-4">
                 <img
                   src={assetUrl('/assets/optimized/prodenpex-logo.webp')}
                   alt="Vista previa PRODENPEX"
                   width={512}
                   height={512}
-                  className="w-28 h-28 object-cover border border-[#EAC100]/40"
+                  className="w-28 h-28 rounded-2xl object-cover border border-[#EAC100]/40"
                 />
               </div>
               <div className="sm:col-span-8 p-4 flex flex-col justify-center">
-                <p className="text-[11px] font-mono text-[#0B2909]/60 truncate">{shareUrl}</p>
-                <p className="font-display text-xl font-bold uppercase text-[#092808] mt-1">
+                <p className="text-xs break-all text-[#174B14]/60 truncate">{shareUrl}</p>
+                <p className="font-display text-xl font-bold uppercase text-[#174B14] mt-1">
                   {activeDest.label} | {COMPANY_CONFIG.tradeName}
                 </p>
-                <p className="text-xs text-[#0B2909]/75 mt-1 line-clamp-2">
+                <p className="text-xs text-[#174B14]/75 mt-1 line-clamp-2">
                   {activeDest.description}
                 </p>
               </div>
@@ -419,34 +416,33 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
           </div>
         </SlideReveal>
 
-        {/* Right 5 cols: Printable / Downloadable QR Code */}
-        <SlideReveal direction="right" delay={0.1} className="lg:col-span-5 bg-white border border-[#0B2909]/12 p-6 md:p-8 space-y-6">
-          <div className="flex items-center justify-between gap-3 border-b border-[#0B2909]/10 pb-4">
+        <SlideReveal direction="right" delay={0.1} className="lg:col-span-5 bg-white rounded-3xl border border-[#174B14]/12 p-6 md:p-8 space-y-6 shadow-sm">
+          <div className="flex items-center justify-between gap-3 border-b border-[#174B14]/10 pb-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#1E5D0C]">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
                 Código QR escaneable
               </p>
-              <h2 className="font-display text-2xl font-extrabold uppercase text-[#092808] mt-0.5">
+              <h2 className="font-display text-2xl font-extrabold uppercase text-[#174B14] mt-0.5">
                 ACCESO DIRECTO EN MÓVIL
               </h2>
             </div>
-            <QrCode className="w-6 h-6 text-[#092808]" aria-hidden="true" />
+            <QrCode className="w-6 h-6 text-[#174B14]" aria-hidden="true" />
           </div>
 
-          <div className="bg-[#FAF7EB] border border-[#0B2909]/12 p-6 flex flex-col items-center justify-center text-center">
+          <div className="rounded-2xl bg-[#FAF7EB] border border-[#174B14]/12 p-6 flex flex-col items-center justify-center text-center">
             {qrSvg ? (
               <div
-                className="bg-white p-3 border border-[#092808]/15 shadow-xs"
+                className="bg-white rounded-2xl p-3 border border-[#174B14]/15 shadow-xs"
                 dangerouslySetInnerHTML={{__html: qrSvg}}
                 aria-label={`Código QR para ${shareUrl}`}
               />
             ) : (
-              <div className="w-[220px] h-[220px] bg-white border border-[#0B2909]/10 flex items-center justify-center text-xs text-[#0B2909]/60">
+              <div className="w-[220px] h-[220px] rounded-2xl bg-white border border-[#174B14]/10 flex items-center justify-center text-xs text-[#174B14]/60">
                 Generando QR...
               </div>
             )}
-            <p className="mt-4 text-xs font-semibold text-[#092808]">{COMPANY_CONFIG.tradeName}</p>
-            <p className="text-[11px] font-mono text-[#0B2909]/65 mt-1 break-all max-w-xs">
+            <p className="mt-4 text-xs font-semibold text-[#174B14]">{COMPANY_CONFIG.tradeName}</p>
+            <p className="text-xs break-all text-[#174B14]/65 mt-1 max-w-xs">
               {shareUrl}
             </p>
           </div>
@@ -456,7 +452,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
               <a
                 href={qrPngDataUrl}
                 download={`prodenpex-qr${activeDest.path === '/' ? '' : activeDest.path.replace(/\//g, '-')}.png`}
-                className="py-2.5 px-4 bg-[#092808] text-[#EAC100] text-xs font-bold uppercase tracking-wider hover:bg-[#1E5D0C] hover:text-white transition-colors inline-flex items-center justify-center gap-2"
+                className="py-2.5 px-5 rounded-full bg-[#174B14] text-[#EAC100] text-xs font-bold uppercase tracking-wider hover:bg-[#246E12] hover:text-white transition-all inline-flex items-center justify-center gap-2"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />
                 <span>Descargar PNG</span>
@@ -466,7 +462,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
               type="button"
               onClick={handleDownloadSvg}
               disabled={!qrSvg}
-              className="py-2.5 px-4 border border-[#092808] text-[#092808] text-xs font-bold uppercase tracking-wider hover:bg-[#092808] hover:text-white transition-colors inline-flex items-center justify-center gap-2"
+              className="py-2.5 px-5 rounded-full border border-[#174B14] text-[#174B14] text-xs font-bold uppercase tracking-wider hover:bg-[#174B14] hover:text-white transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
               <span>Descargar SVG</span>
@@ -475,10 +471,9 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
         </SlideReveal>
       </div>
 
-      {/* Quick Directory of All Shareable SEO Links */}
       <SlideReveal direction="up" className="max-w-[1440px] mx-auto px-6 md:px-10 pb-16">
-        <div className="bg-white border border-[#0B2909]/12 p-6 md:p-8">
-          <h2 className="font-display text-2xl md:text-3xl font-extrabold uppercase text-[#092808] mb-5">
+        <div className="bg-white rounded-3xl border border-[#174B14]/12 p-6 md:p-8 shadow-sm">
+          <h2 className="font-display text-2xl md:text-3xl font-extrabold uppercase text-[#174B14] mb-5">
             DIRECTORIO DE ENLACES DIRECTOS
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -488,17 +483,17 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
               return (
                 <div
                   key={dest.path}
-                  className="p-3.5 bg-[#FAF7EB]/60 border border-[#0B2909]/10 flex items-center justify-between gap-3"
+                  className="p-4 rounded-2xl bg-[#FAF7EB]/60 border border-[#174B14]/10 flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#092808] truncate">{dest.label}</p>
-                    <p className="text-[11px] font-mono text-[#0B2909]/65 truncate">{full}</p>
+                    <p className="text-xs font-bold text-[#174B14] truncate">{dest.label}</p>
+                    <p className="text-xs break-all text-[#174B14]/65 truncate">{full}</p>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => copyText(full)}
-                      className="px-2.5 py-1.5 text-[11px] font-semibold border border-[#092808]/25 text-[#092808] hover:bg-[#092808] hover:text-[#EAC100] transition-colors inline-flex items-center gap-1"
+                      className="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#174B14]/25 text-[#174B14] hover:bg-[#174B14] hover:text-[#EAC100] transition-all inline-flex items-center gap-1 cursor-pointer"
                     >
                       {isCopied ? (
                         <>
@@ -518,7 +513,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
                         e.preventDefault();
                         onSelectRoute(dest.path, dest.sectionId);
                       }}
-                      className="p-1.5 text-[#1E5D0C] hover:text-[#092808]"
+                      className="p-1.5 text-[#246E12] hover:text-[#174B14]"
                       aria-label={`Ir a ${dest.label}`}
                     >
                       <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
