@@ -47,6 +47,25 @@ export default function App() {
   const [articles, setArticles] = useState<BlogArticle[]>(SEED_BLOG_ARTICLES);
   const [selectedArticleSlug, setSelectedArticleSlug] = useState<string | null>(null);
   const [quotaExceeded, setQuotaExceeded] = useState(false);
+  const [shouldLoadMap, setShouldLoadMap] = useState<boolean>(() =>
+    typeof window !== 'undefined' && window.location.pathname.includes('ubicacion-huayopata')
+  );
+
+  // Defer Google Maps JS bundle hydration until user scrolls or visits map route
+  useEffect(() => {
+    if (shouldLoadMap) return;
+    if (activePath === '/ubicacion-huayopata') {
+      setShouldLoadMap(true);
+      return;
+    }
+    const onScroll = () => {
+      if (window.scrollY > 180) {
+        setShouldLoadMap(true);
+      }
+    };
+    window.addEventListener('scroll', onScroll, {passive: true});
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [shouldLoadMap, activePath]);
 
   // Google Maps Demo-Key quota defense listener
   useEffect(() => {
@@ -312,22 +331,35 @@ export default function App() {
               <ProductionAndOriginSection />
 
               {/* 4. MAPA EN GOOGLE MAPS (#174B14) */}
-              <Suspense
-                fallback={
-                  <section
-                    id="mapa-huayopata"
-                    data-scroll-section="mapa-huayopata"
-                    aria-label="Cargando mapa de Huayopata, Cusco"
-                    className="bg-[#174B14] text-white py-12 px-6 md:px-10 min-h-[380px] flex items-center justify-center"
-                  >
-                    <p className="text-base text-white/90">
-                      Cargando mapa interactivo de Huayopata, Cusco...
-                    </p>
-                  </section>
-                }
-              >
-                <PeruTeaMapsSection />
-              </Suspense>
+              {shouldLoadMap ? (
+                <Suspense
+                  fallback={
+                    <section
+                      id="mapa-huayopata"
+                      data-scroll-section="mapa-huayopata"
+                      aria-label="Cargando mapa de Huayopata, Cusco"
+                      className="bg-[#174B14] text-white py-12 px-6 md:px-10 min-h-[380px] flex items-center justify-center"
+                    >
+                      <p className="text-base text-white/90">
+                        Cargando mapa interactivo de Huayopata, Cusco...
+                      </p>
+                    </section>
+                  }
+                >
+                  <PeruTeaMapsSection />
+                </Suspense>
+              ) : (
+                <section
+                  id="mapa-huayopata"
+                  data-scroll-section="mapa-huayopata"
+                  aria-label="Ubicación en Huayopata, Cusco"
+                  className="bg-[#174B14] text-white py-12 px-6 md:px-10 min-h-[380px] flex items-center justify-center"
+                >
+                  <p className="text-base text-white/90">
+                    Cargando mapa interactivo de Huayopata, Cusco...
+                  </p>
+                </section>
+              )}
 
               {/* 5. BLOG (#FAF7EB) */}
               <BlogSection

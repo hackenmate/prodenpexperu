@@ -1,4 +1,4 @@
-import React, {useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {
   ArrowUpRight,
   Camera,
@@ -10,7 +10,7 @@ import {
   Play,
   Store,
 } from 'lucide-react';
-import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
+import {AnimatePresence, motion, useInView, useReducedMotion} from 'motion/react';
 import {COMPANY_CONFIG, PRODUCTION_AREAS} from '../data/companyConfig';
 import {assetUrl, navigateToSeoRoute, withBasePath} from '../seo';
 import {
@@ -25,18 +25,38 @@ import {AndeanTeaTerraceIcon, TeaFactoryIcon, TeaSackIcon} from './TeaIcons';
 export const ProductionAndOriginSection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
   const harvestVideoRef = useRef<HTMLVideoElement | null>(null);
+  const harvestContainerRef = useRef<HTMLDivElement | null>(null);
+  const isHarvestInView = useInView(harvestContainerRef, {amount: 0.2});
   const [isHarvestReady, setIsHarvestReady] = useState(false);
-  const [isHarvestPlaying, setIsHarvestPlaying] = useState(!prefersReducedMotion);
+  const [isHarvestPlaying, setIsHarvestPlaying] = useState(false);
+  const [harvestUserPaused, setHarvestUserPaused] = useState(false);
+
+  useEffect(() => {
+    const videoEl = harvestVideoRef.current;
+    if (!videoEl || prefersReducedMotion) return;
+
+    if (isHarvestInView && !harvestUserPaused) {
+      videoEl
+        .play()
+        .then(() => setIsHarvestPlaying(true))
+        .catch(() => {});
+    } else if (!isHarvestInView && !videoEl.paused) {
+      videoEl.pause();
+      setIsHarvestPlaying(false);
+    }
+  }, [isHarvestInView, harvestUserPaused, prefersReducedMotion]);
 
   const toggleHarvestVideo = () => {
     const videoEl = harvestVideoRef.current;
     if (!videoEl) return;
     if (videoEl.paused) {
+      setHarvestUserPaused(false);
       videoEl
         .play()
         .then(() => setIsHarvestPlaying(true))
         .catch(() => {});
     } else {
+      setHarvestUserPaused(true);
       videoEl.pause();
       setIsHarvestPlaying(false);
     }
@@ -78,8 +98,8 @@ export const ProductionAndOriginSection: React.FC = () => {
       >
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 items-stretch gap-0 lg:gap-8 lg:px-10 lg:py-10">
           {/* Left 50%: Soft Rounded Huayopata Tea Harvesting Video */}
-          <SlideReveal
-            direction="left"
+          <div
+            ref={harvestContainerRef}
             className="relative min-h-[320px] lg:min-h-[460px] lg:rounded-3xl overflow-hidden bg-[#10360E] shadow-lg"
           >
             <img
@@ -96,11 +116,10 @@ export const ProductionAndOriginSection: React.FC = () => {
               ref={harvestVideoRef}
               src={assetUrl('/assets/aistudio/gemini_generated_video_4ce4c131_54f4af13.mp4')}
               poster={assetUrl('/assets/aistudio/image_66493ee5.png')}
-              autoPlay={!prefersReducedMotion}
               loop
               muted
               playsInline
-              preload="metadata"
+              preload="none"
               onCanPlay={() => setIsHarvestReady(true)}
               onLoadedData={() => setIsHarvestReady(true)}
               className={`absolute inset-0 w-full h-full object-cover brightness-[1.03] contrast-[1.08] saturate-[1.1] transition-opacity duration-500 ${
@@ -124,7 +143,7 @@ export const ProductionAndOriginSection: React.FC = () => {
                 type="button"
                 onClick={toggleHarvestVideo}
                 aria-label={isHarvestPlaying ? 'Pausar video de cosecha' : 'Reproducir video de cosecha'}
-                className="shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-4 py-2 rounded-full bg-[#10360E]/80 backdrop-blur-xs border border-white/30 text-xs font-semibold uppercase tracking-wider text-white hover:text-[#EAC100] hover:border-[#EAC100] transition-all cursor-pointer"
+                className="shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-4 py-2 rounded-full bg-[#10360E]/85 border border-white/30 text-xs font-semibold uppercase tracking-wider text-white hover:text-[#EAC100] hover:border-[#EAC100] transition-all cursor-pointer"
               >
                 {isHarvestPlaying ? (
                   <>
@@ -139,7 +158,7 @@ export const ProductionAndOriginSection: React.FC = () => {
                 )}
               </button>
             </div>
-          </SlideReveal>
+          </div>
 
           {/* Right 50%: Brand Identity & Trajectory */}
           <SlideReveal
