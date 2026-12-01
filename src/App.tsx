@@ -1,6 +1,7 @@
 import {lazy, Suspense, useEffect, useRef, useState} from 'react';
 import {ArrowUpRight} from 'lucide-react';
 import {motion, MotionConfig} from 'motion/react';
+import {Analytics} from '@vercel/analytics/react';
 import {Navbar} from './components/Navbar';
 import {HeroPortada} from './components/HeroPortada';
 import {CatalogSection} from './components/CatalogSection';
@@ -410,6 +411,7 @@ export default function App() {
           </div>
         </footer>
       </div>
+      <Analytics />
     </MotionConfig>
   );
 }
