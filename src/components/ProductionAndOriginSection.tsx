@@ -1,13 +1,18 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {
   ArrowUpRight,
+  Building2,
   ChevronLeft,
   ChevronRight,
+  Globe,
   Globe2,
+  Leaf,
   MapPin,
   Pause,
   Play,
+  ShoppingCart,
   Store,
+  Truck,
 } from 'lucide-react';
 import {AnimatePresence, motion, useInView, useReducedMotion} from 'motion/react';
 import {COMPANY_CONFIG, PRODUCTION_AREAS} from '../data/companyConfig';
@@ -20,6 +25,31 @@ import {
   SlideStaggerItem,
 } from './MotionPrimitives';
 import {AndeanTeaTerraceIcon, TeaFactoryIcon, TeaSackIcon} from './TeaIcons';
+
+const ContinentSilhouetteIcon: React.FC<{name: string; className?: string}> = ({
+  name,
+  className = 'w-6 h-6',
+}) => {
+  if (name === 'Europa') {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+        <path d="M9.6 4.2c1.1-.7 2.8-.9 3.9-.3.9.5 1.3 1.4.8 2.2-.3.5-.9.7-1.2 1.2-.2.5.4 1.1 1.1 1.1.9 0 1.7-.7 2.7-.6 1.2.1 2.2.8 2.9 1.7.4.5.3 1.3-.3 1.7-.9.6-2.1.4-2.9 1.1-.6.5-.5 1.4-1.2 1.8-.9.5-2.1.1-2.8.8-.5.5-.3 1.4-.9 1.8-.8.6-2 .2-2.8.7-.6.4-.8 1.2-1.5 1.5-.8.3-1.8 0-2.4-.7-.5-.6-.4-1.5.1-2.1.5-.6 1.4-.9 1.7-1.6.3-.8-.4-1.7-.2-2.5.2-.7 1-1.1 1.3-1.8.4-.9-.1-2 .4-2.9.3-.6.8-1.1 1.3-1.6zM6.1 8.5c-.7.1-1.2.7-1.1 1.4.1.6.7 1.1 1.3 1 .6-.1 1-.7.9-1.3-.1-.6-.5-1.1-1.1-1.1z" />
+      </svg>
+    );
+  }
+  if (name === 'Estados Unidos') {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+        <path d="M3.2 8.2c.4-.9 1.6-1.2 2.6-1.1 3.1.2 6.2.1 9.3-.1 1.6-.1 3.3-.6 4.7-.1.7.2 1.3.9 1.1 1.6-.2.7-.9 1.1-1.3 1.8-.4.8-.1 1.8-.6 2.5-.5.8-1.5 1.1-2 1.9-.4.7-.2 1.6-.6 2.2-.5.6-1.4.4-1.9-.2-.6-.7-.8-1.8-1.7-2.1-.9-.3-1.8.5-2.8.6-1.1.1-2-.7-2.7-1.5-.6-.7-1.3-1.3-2.2-1.4-1-.1-2 .2-2.7-.5-.6-.6-.6-1.6-.4-2.4.3-.9.9-1.5 1.8-1.2z" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M9.7 3.2c1.2-.2 2.5.4 3.4 1.3.8.8 1.5 1.8 2.6 2.2 1.1.4 2.5.7 2.9 1.8.5 1.2-.4 2.5-1.1 3.5-.8 1.1-1.7 2-2.3 3.2-.6 1.2-.8 2.6-1.5 3.8-.5.8-1.3 1.7-2.2 1.6-.9-.1-1.4-1.2-1.6-2.1-.3-1.3-.3-2.7-.8-4-.5-1.2-1.4-2.1-1.9-3.3-.5-1.2-.6-2.6-.1-3.8.4-1.1.9-2.1 1.7-3 .3-.4.5-1 .9-1.2z" />
+    </svg>
+  );
+};
 
 export const ProductionAndOriginSection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
@@ -829,68 +859,126 @@ export const ProductionAndOriginSection: React.FC = () => {
         id="mercados"
         data-scroll-section="mercados"
         aria-labelledby="mercados-heading"
-        className="bg-[#FAF7EB] text-[#174B14] py-12 md:py-16 px-6 md:px-10 overflow-hidden"
+        className="bg-[#FAF7EB] text-[#174B14] py-14 md:py-20 px-6 md:px-10 overflow-hidden"
       >
         <div className="max-w-[1440px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <SlideReveal direction="left" className="lg:col-span-5">
-              <p className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#246E12]">
-                Proyección Comercial · Nacional e Internacional
-              </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <SlideReveal direction="left" className="lg:col-span-4 space-y-5">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#246E12]">
+                  <Leaf className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Proyección Comercial</span>
+                </span>
+                <span className="h-px flex-1 max-w-[68px] bg-[#246E12]/35" aria-hidden="true" />
+              </div>
+
               <h2
                 id="mercados-heading"
-                className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase leading-[0.94] tracking-tight text-[#174B14] mt-3 text-balance"
+                className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase leading-[0.93] tracking-tight text-[#174B14] text-balance"
               >
                 CANALES Y
                 <br />
-                MERCADOS EN <span className="text-[#246E12]">EXPANSIÓN.</span>
+                MERCADOS EN
+                <br />
+                <span className="text-[#246E12]">EXPANSIÓN.</span>
               </h2>
-              <p className="mt-4 text-base text-[#174B14]/90 leading-relaxed max-w-md">
+
+              <p className="text-base text-[#174B14]/85 leading-relaxed max-w-sm">
                 Abastecimiento mayorista en sacos a granel de té verde y té negro para distribuidores nacionales e importadores internacionales.
               </p>
+
+              <div className="w-12 h-1 rounded-full bg-[#174B14]" aria-hidden="true" />
             </SlideReveal>
 
-            <SlideStaggerGrid className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <SlideStaggerGrid className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
               <SlideStaggerItem>
-                <div className="bg-white rounded-3xl border border-[#174B14]/12 p-6 sm:p-7 h-full shadow-sm">
-                  <div className="flex items-center gap-2 pb-4 border-b border-[#174B14]/10 text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
-                    <Store className="w-4 h-4" aria-hidden="true" />
-                    <span>Canales nacionales</span>
+                <div className="bg-white rounded-3xl border border-[#174B14]/10 p-6 sm:p-8 shadow-[0_16px_40px_-14px_rgba(23,75,20,0.12)]">
+                  <div className="flex items-center gap-4 pb-5 border-b border-[#174B14]/10">
+                    <div
+                      className="w-12 h-12 rounded-2xl bg-[#246E12] text-white flex items-center justify-center shrink-0 shadow-sm"
+                      aria-hidden="true"
+                    >
+                      <Globe className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-2xl sm:text-[26px] font-extrabold uppercase tracking-tight text-[#246E12] leading-none">
+                        Canales Nacionales
+                      </h3>
+                      <p className="text-sm text-[#174B14]/75 font-medium mt-1">
+                        Distribución en todo el Perú
+                      </p>
+                    </div>
                   </div>
 
-                  <ul className="mt-4 space-y-4">
-                    {COMPANY_CONFIG.markets.nationalChannels.map((ch) => (
-                      <li
-                        key={ch.name}
-                        className="border-b border-[#174B14]/10 pb-3 last:border-b-0 last:pb-0"
-                      >
-                        <p className="font-bold text-base text-[#174B14]">{ch.name}</p>
-                        <p className="text-sm text-[#174B14]/85 mt-1 leading-relaxed">
-                          {ch.detail}
-                        </p>
-                      </li>
-                    ))}
+                  <ul className="mt-5 space-y-5">
+                    {COMPANY_CONFIG.markets.nationalChannels.map((ch) => {
+                      const ChannelIcon =
+                        ch.name === 'Autoservicios'
+                          ? Truck
+                          : ch.name === 'Tiendas naturistas'
+                            ? ShoppingCart
+                            : ch.name === 'Hoteles y gastronomía'
+                              ? Building2
+                              : Store;
+                      return (
+                        <li key={ch.name} className="flex items-start gap-4">
+                          <div
+                            className="w-11 h-11 rounded-full bg-[#246E12]/10 text-[#246E12] flex items-center justify-center shrink-0 mt-0.5"
+                            aria-hidden="true"
+                          >
+                            <ChannelIcon className="w-5 h-5" />
+                          </div>
+                          <div>
+                            <p className="font-bold text-base text-[#174B14] leading-snug">
+                              {ch.name}
+                            </p>
+                            <p className="text-sm text-[#174B14]/80 mt-0.5 leading-relaxed">
+                              {ch.detail}
+                            </p>
+                          </div>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </SlideStaggerItem>
 
               <SlideStaggerItem>
-                <div className="bg-white rounded-3xl border border-[#174B14]/12 p-6 sm:p-7 h-full shadow-sm">
-                  <div className="flex items-center gap-2 pb-4 border-b border-[#174B14]/10 text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
-                    <Globe2 className="w-4 h-4" aria-hidden="true" />
-                    <span>Mercados internacionales</span>
+                <div className="bg-white rounded-3xl border border-[#174B14]/10 p-6 sm:p-8 shadow-[0_16px_40px_-14px_rgba(23,75,20,0.12)]">
+                  <div className="flex items-center gap-4 pb-5 border-b border-[#174B14]/10">
+                    <div
+                      className="w-12 h-12 rounded-2xl bg-[#174B14] text-white flex items-center justify-center shrink-0 shadow-sm"
+                      aria-hidden="true"
+                    >
+                      <Globe2 className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-2xl sm:text-[26px] font-extrabold uppercase tracking-tight text-[#174B14] leading-none">
+                        Mercados Internacionales
+                      </h3>
+                      <p className="text-sm text-[#174B14]/75 font-medium mt-1">
+                        Calidad que cruza fronteras
+                      </p>
+                    </div>
                   </div>
 
-                  <ul className="mt-4 space-y-4">
+                  <ul className="mt-5 space-y-5">
                     {COMPANY_CONFIG.markets.internationalMarkets.map((mkt) => (
-                      <li
-                        key={mkt.name}
-                        className="border-b border-[#174B14]/10 pb-3 last:border-b-0 last:pb-0"
-                      >
-                        <p className="font-bold text-base text-[#174B14]">{mkt.name}</p>
-                        <p className="text-sm text-[#174B14]/85 mt-1 leading-relaxed">
-                          {mkt.statusNote}
-                        </p>
+                      <li key={mkt.name} className="flex items-start gap-4">
+                        <div
+                          className="w-11 h-11 rounded-full bg-[#174B14]/10 text-[#174B14] flex items-center justify-center shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        >
+                          <ContinentSilhouetteIcon name={mkt.name} className="w-6 h-6" />
+                        </div>
+                        <div>
+                          <p className="font-bold text-base text-[#174B14] leading-snug">
+                            {mkt.name}
+                          </p>
+                          <p className="text-sm text-[#174B14]/80 mt-0.5 leading-relaxed">
+                            {mkt.statusNote}
+                          </p>
+                        </div>
                       </li>
                     ))}
                   </ul>
