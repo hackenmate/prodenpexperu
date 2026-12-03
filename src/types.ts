@@ -20,6 +20,16 @@ export interface ProductLineMeta {
   description: string;
 }
 
+export interface ProductionTeaMode {
+  id: TeaLineId;
+  label: string;
+  summary: string;
+  powderImage: string;
+  powderAlt: string;
+  cupImage: string;
+  cupAlt: string;
+}
+
 export interface ProductionArea {
   number: string;
   id: string;
@@ -27,8 +37,13 @@ export interface ProductionArea {
   description: string;
   photoSlotLabel: string;
   image?: string;
+  video?: string;
+  videoPoster?: string;
+  isPortraitVideo?: boolean;
+  isPortraitImage?: boolean;
   objectPositionClass?: string;
   isBrandPlaceholder?: boolean;
+  teaModes?: ProductionTeaMode[];
 }
 
 export type BlogCategory = 'Té Verde' | 'Té Negro' | 'Origen y Tradición';

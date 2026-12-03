@@ -24,7 +24,7 @@ export const HISTORICAL_PRODUCTS: HistoricalProduct[] = [
     id: 'te-verde-a-granel',
     lineId: 'te-verde',
     name: 'Té verde a granel en sacos',
-    image: '/assets/optimized/peru_green_tea_huayopata.webp',
+    image: '/assets/aistudio/image_fd5004c4.png',
     description:
       'Té verde peruano puro de Huayopata comercializado exclusivamente a granel en sacos, sin mezclas, subproductos ni fraccionamiento en infusiones.',
     characteristics: [

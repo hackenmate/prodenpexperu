@@ -317,22 +317,6 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                     <p key={idx}>{paragraph}</p>
                   ))}
                 </div>
-
-                <div className="pt-6 border-t border-[#174B14]/12 flex flex-wrap items-center justify-between gap-4">
-                  <span className="text-sm font-medium text-[#174B14]/85">
-                    ¿Requieres cotización en sacos a granel?
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      handleCloseArticle();
-                      navigateToSeoRoute('/contacto', 'contacto');
-                    }}
-                    className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#174B14] text-[#EAC100] text-sm font-bold uppercase tracking-wider hover:bg-[#246E12] hover:text-white transition-all cursor-pointer"
-                  >
-                    Ir a contacto comercial
-                  </button>
-                </div>
               </div>
             </motion.div>
           </motion.div>

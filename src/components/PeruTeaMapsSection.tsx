@@ -9,10 +9,10 @@ import {
   useMap,
   useMapsLibrary,
 } from '@vis.gl/react-google-maps';
-import {ArrowUpRight, ExternalLink, MapPin, Navigation, Search} from 'lucide-react';
+import {ExternalLink, MapPin, Navigation, Search} from 'lucide-react';
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {COMPANY_CONFIG} from '../data/companyConfig';
-import {isStaticHosting, navigateToSeoRoute} from '../seo';
+import {isStaticHosting} from '../seo';
 import {SLIDE_EASE, SlideReveal} from './MotionPrimitives';
 
 interface LatLngLiteral {
@@ -523,15 +523,6 @@ export const PeruTeaMapsSection: React.FC = () => {
                   <span>Abrir en Google Maps</span>
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
                 </a>
-
-                <button
-                  type="button"
-                  onClick={() => navigateToSeoRoute('/contacto', 'contacto')}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full border border-[#174B14]/25 bg-white text-[#174B14] text-xs sm:text-sm font-semibold hover:bg-[#174B14]/5 transition-all cursor-pointer"
-                >
-                  <span>Coordinar visita / pedido</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </button>
               </div>
             </SlideReveal>
 

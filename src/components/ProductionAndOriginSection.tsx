@@ -1,7 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {
   ArrowUpRight,
-  Camera,
   ChevronLeft,
   ChevronRight,
   Globe2,
@@ -62,7 +61,20 @@ export const ProductionAndOriginSection: React.FC = () => {
     }
   };
 
+  const stageVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  const toggleStageVideo = () => {
+    const videoEl = stageVideoRef.current;
+    if (!videoEl) return;
+    if (videoEl.paused) {
+      videoEl.play().catch(() => {});
+    } else {
+      videoEl.pause();
+    }
+  };
+
   const [selectedAreaId, setSelectedAreaId] = useState<string>(PRODUCTION_AREAS[0].id);
+  const [selectedTeaMode, setSelectedTeaMode] = useState<'te-verde' | 'te-negro'>('te-verde');
   const [showNosotrosFicha, setShowNosotrosFicha] = useState(false);
   const [showStageFicha, setShowStageFicha] = useState(true);
 
@@ -372,7 +384,7 @@ export const ProductionAndOriginSection: React.FC = () => {
           <SlideStaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-6">
             <SlideStaggerItem>
               <figure className="bg-[#174B14] rounded-2xl border border-[#174B14]/15 overflow-hidden flex flex-col h-full shadow-sm">
-                <div className="aspect-[4/5] w-full overflow-hidden bg-[#10360E]">
+                <div className="aspect-[9/14] w-full overflow-hidden bg-[#10360E]">
                   <img
                     src={assetUrl('/assets/aistudio/image_9e4ccd04.png')}
                     alt="Plantación real de té Camellia sinensis bajo sombra arbórea en Huayopata, Cusco"
@@ -397,7 +409,7 @@ export const ProductionAndOriginSection: React.FC = () => {
 
             <SlideStaggerItem>
               <figure className="bg-[#174B14] rounded-2xl border border-[#174B14]/15 overflow-hidden flex flex-col h-full shadow-sm">
-                <div className="aspect-[4/5] w-full overflow-hidden bg-[#10360E]">
+                <div className="aspect-[9/14] w-full overflow-hidden bg-[#10360E]">
                   <img
                     src={assetUrl('/assets/aistudio/image_ea75e9c7.png')}
                     alt="Recolectora de Huayopata seleccionando brotes tiernos de té bajo copa de árboles"
@@ -422,15 +434,15 @@ export const ProductionAndOriginSection: React.FC = () => {
 
             <SlideStaggerItem>
               <figure className="bg-[#174B14] rounded-2xl border border-[#174B14]/15 overflow-hidden flex flex-col h-full shadow-sm">
-                <div className="aspect-[4/5] w-full overflow-hidden bg-[#10360E]">
+                <div className="aspect-[9/14] w-full overflow-hidden bg-[#10360E]">
                   <img
-                    src={assetUrl('/assets/aistudio/image_66493ee5.png')}
-                    alt="Productores cosechando hojas frescas de té verde con lliclla tradicional en Huayopata"
-                    width={1181}
-                    height={1181}
+                    src={assetUrl('/assets/optimized/cosecha-camioneta-huayopata.webp')}
+                    alt="Productores trasladando sacos recién cosechados de hojas de té al atardecer en Huayopata, Cusco"
+                    width={800}
+                    height={1421}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover object-[center_28%]"
+                    className="w-full h-full object-cover object-[center_45%]"
                     referrerPolicy="no-referrer"
                   />
                 </div>
@@ -439,7 +451,7 @@ export const ProductionAndOriginSection: React.FC = () => {
                     Cosecha en campo
                   </p>
                   <p className="text-sm font-medium text-white/95 mt-0.5 leading-snug">
-                    Trabajo agrícola en Huayopata
+                    Traslado diario de sacos en Huayopata
                   </p>
                 </figcaption>
               </figure>
@@ -447,24 +459,24 @@ export const ProductionAndOriginSection: React.FC = () => {
 
             <SlideStaggerItem>
               <figure className="bg-[#174B14] rounded-2xl border border-[#174B14]/15 overflow-hidden flex flex-col h-full shadow-sm">
-                <div className="aspect-[4/5] w-full overflow-hidden bg-[#10360E]">
+                <div className="aspect-[9/14] w-full overflow-hidden bg-[#10360E]">
                   <img
-                    src={assetUrl('/assets/aistudio/image_f5665fb2.png')}
-                    alt="Productor peruano sosteniendo hojas frescas de té de Huayopata, Cusco"
-                    width={399}
-                    height={501}
+                    src={assetUrl('/assets/optimized/hojas-verdes-recepcion.webp')}
+                    alt="Hojas frescas de té verde recién recibidas en la planta industrial de Huayopata, Cusco"
+                    width={768}
+                    height={1363}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-contain bg-[#174B14]"
+                    className="w-full h-full object-cover object-center"
                     referrerPolicy="no-referrer"
                   />
                 </div>
                 <figcaption className="px-4 py-3.5 text-white">
                   <p className="text-xs font-bold uppercase tracking-wider text-[#EAC100]">
-                    Identidad peruana
+                    Recepción en planta
                   </p>
                   <p className="text-sm font-medium text-white/95 mt-0.5 leading-snug">
-                    {COMPANY_CONFIG.history.experienceYears} años de tradición tealera
+                    Hojas frescas listas para proceso
                   </p>
                 </figcaption>
               </figure>
@@ -522,9 +534,9 @@ export const ProductionAndOriginSection: React.FC = () => {
             </p>
           </SlideReveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div
-              className="lg:col-span-6 space-y-2.5"
+              className="lg:col-span-4 space-y-2.5"
               role="listbox"
               aria-label="Etapas de producción industrial"
               onKeyDown={handleStageKeyDown}
@@ -541,24 +553,24 @@ export const ProductionAndOriginSection: React.FC = () => {
                       setSelectedAreaId(area.id);
                       setShowStageFicha(true);
                     }}
-                    className={`relative w-full text-left min-h-[56px] px-5 py-3.5 rounded-2xl border transition-all duration-200 flex items-center justify-between gap-4 cursor-pointer ${
+                    className={`relative w-full text-left min-h-[56px] px-4 py-3.5 rounded-2xl border transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer ${
                       isSelected
                         ? 'bg-[#FAF7EB] text-[#174B14] border-[#EAC100] shadow-md'
                         : 'bg-[#10360E]/65 text-white border-white/15 hover:border-[#EAC100]/65 hover:bg-[#10360E]/85'
                     }`}
                   >
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-3.5 min-w-0">
                       <span
-                        className={`font-display text-2xl font-extrabold tabular-nums leading-none ${
+                        className={`font-display text-2xl font-extrabold tabular-nums leading-none shrink-0 ${
                           isSelected ? 'text-[#246E12]' : 'text-[#EAC100]'
                         }`}
                       >
                         {area.number}
                       </span>
-                      <div>
+                      <div className="min-w-0">
                         <h3 className="font-bold text-base leading-snug">{area.title}</h3>
                         <p
-                          className={`text-xs uppercase tracking-wider mt-0.5 ${
+                          className={`text-xs uppercase tracking-wider mt-0.5 truncate ${
                             isSelected ? 'text-[#174B14]/75' : 'text-white/75'
                           }`}
                         >
@@ -579,112 +591,234 @@ export const ProductionAndOriginSection: React.FC = () => {
 
             <SlideReveal
               direction="right"
-              className="lg:col-span-6 flex flex-col justify-between bg-[#FAF7EB] text-[#174B14] rounded-3xl border border-white/15 overflow-hidden shadow-xl"
+              className="lg:col-span-8 bg-[#FAF7EB] text-[#174B14] rounded-3xl border border-white/15 overflow-hidden shadow-xl"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#10360E]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeArea.id}
-                    initial={prefersReducedMotion ? false : {opacity: 0}}
-                    animate={{opacity: 1}}
-                    exit={prefersReducedMotion ? undefined : {opacity: 0}}
-                    transition={{duration: 0.2, ease: SLIDE_EASE}}
-                    className="absolute inset-0 bg-[#10360E]"
-                  >
-                    {activeArea.isBrandPlaceholder ? (
-                      <div className="w-full h-full flex flex-col items-center justify-center p-6 sm:p-10 text-center bg-[#10360E]">
-                        <img
-                          src={assetUrl('/assets/optimized/prodenpex-logo.webp')}
-                          alt="Emblema Té MAR – PRODENPEX"
-                          width={112}
-                          height={112}
-                          loading="lazy"
-                          decoding="async"
-                          className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-contain border-2 border-[#EAC100]/60 bg-[#174B14] p-2 mb-4"
-                          referrerPolicy="no-referrer"
-                        />
-                        <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#EAC100]">
-                          <TeaSackIcon className="w-4 h-4" />
-                          <span>Té MAR · PRODENPEX</span>
-                        </div>
-                        <p className="font-display text-2xl sm:text-3xl font-extrabold uppercase text-white mt-2">
-                          {activeArea.number}. {activeArea.title}
-                        </p>
-                        <p className="text-sm text-white/85 mt-1 max-w-md">
-                          Lotes trazables en sacos a granel listos para distribución nacional y exportación.
-                        </p>
-                      </div>
-                    ) : (
-                      <>
-                        <img
-                          src={assetUrl(activeArea.image || '')}
-                          alt={activeArea.photoSlotLabel}
-                          width={1200}
-                          height={750}
-                          loading="lazy"
-                          decoding="async"
-                          className={`w-full h-full object-cover ${
-                            activeArea.objectPositionClass || 'object-center'
-                          }`}
-                          referrerPolicy="no-referrer"
-                        />
-                        <div
-                          className="absolute inset-0 bg-gradient-to-t from-[#10360E]/92 via-[#10360E]/25 to-transparent pointer-events-none"
-                          aria-hidden="true"
-                        />
-                        <div className="absolute bottom-5 left-6 right-6 z-10 text-white">
-                          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#EAC100]">
-                            <Camera className="w-4 h-4" aria-hidden="true" />
-                            <span>{activeArea.photoSlotLabel}</span>
+              <AnimatePresence mode="wait">
+                {(() => {
+                  const isSplitVertical = Boolean(
+                    activeArea.isPortraitVideo ||
+                      activeArea.isPortraitImage ||
+                      activeArea.id === 'origen-cultivo'
+                  );
+
+                  return (
+                    <motion.div
+                      key={activeArea.id}
+                      initial={prefersReducedMotion ? false : {opacity: 0}}
+                      animate={{opacity: 1}}
+                      exit={prefersReducedMotion ? undefined : {opacity: 0}}
+                      transition={{duration: 0.2, ease: SLIDE_EASE}}
+                      className={
+                        isSplitVertical
+                          ? 'grid grid-cols-1 md:grid-cols-12 items-stretch min-h-[560px] lg:min-h-[650px]'
+                          : 'flex flex-col justify-between'
+                      }
+                    >
+                      {/* Media Stage */}
+                      <div
+                        className={
+                          isSplitVertical
+                            ? 'relative md:col-span-6 aspect-[9/15] md:aspect-auto md:min-h-[600px] lg:min-h-[650px] w-full overflow-hidden bg-[#10360E]'
+                            : 'relative aspect-[16/9] w-full overflow-hidden bg-[#10360E]'
+                        }
+                      >
+                        {activeArea.video ? (
+                          <div
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`Reproducir o pausar video de ${activeArea.title}`}
+                            onClick={toggleStageVideo}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                toggleStageVideo();
+                              }
+                            }}
+                            className="absolute inset-0 w-full h-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] bg-[#10360E]"
+                          >
+                            <video
+                              ref={stageVideoRef}
+                              src={assetUrl(activeArea.video)}
+                              poster={
+                                activeArea.videoPoster
+                                  ? assetUrl(activeArea.videoPoster)
+                                  : undefined
+                              }
+                              autoPlay={!prefersReducedMotion}
+                              loop
+                              muted
+                              playsInline
+                              preload="metadata"
+                              className="w-full h-full object-cover object-center [transform:translateZ(0)]"
+                            />
                           </div>
-                          <h4 className="font-display text-2xl sm:text-3xl font-extrabold uppercase mt-1">
-                            {activeArea.number}. {activeArea.title}
-                          </h4>
+                        ) : (
+                          <div className="absolute inset-0 w-full h-full bg-[#10360E]">
+                            <img
+                              src={assetUrl(activeArea.image || '')}
+                              alt={activeArea.photoSlotLabel}
+                              width={activeArea.isPortraitImage ? 800 : 1200}
+                              height={activeArea.isPortraitImage ? 1421 : 750}
+                              loading="lazy"
+                              decoding="async"
+                              className={`w-full h-full object-cover ${
+                                activeArea.objectPositionClass || 'object-center'
+                              }`}
+                              referrerPolicy="no-referrer"
+                            />
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Text & Controls Column (Beside portrait media, below landscape media) */}
+                      <div
+                        className={
+                          isSplitVertical
+                            ? 'md:col-span-6 bg-white border-t md:border-t-0 md:border-l border-[#174B14]/10 flex flex-col justify-between'
+                            : 'bg-white border-t border-[#174B14]/10 flex-1 flex flex-col justify-between'
+                        }
+                      >
+                        <div className="px-6 py-4 flex items-center justify-between gap-4 border-b border-[#174B14]/10">
+                          <span className="text-xs sm:text-sm font-bold tabular-nums text-[#174B14]">
+                            Etapa {activeArea.number} / 0{PRODUCTION_AREAS.length}
+                          </span>
+
+                          <div className="flex items-center gap-2 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => handleStepStage(-1)}
+                              aria-label="Etapa anterior de producción"
+                              className="min-w-[44px] min-h-[44px] rounded-full border border-[#174B14]/20 flex items-center justify-center text-[#174B14] hover:bg-[#174B14] hover:text-[#EAC100] transition-all cursor-pointer"
+                            >
+                              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleStepStage(1)}
+                              aria-label="Siguiente etapa de producción"
+                              className="min-w-[44px] min-h-[44px] rounded-full bg-[#174B14] text-[#EAC100] flex items-center justify-center hover:bg-[#246E12] hover:text-white transition-all cursor-pointer"
+                            >
+                              <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                            </button>
+                          </div>
                         </div>
-                      </>
-                    )}
-                  </motion.div>
-                </AnimatePresence>
-              </div>
 
-              <div className="bg-white border-t border-[#174B14]/10 flex-1 flex flex-col justify-between">
-                <div className="px-6 py-4 flex items-center justify-between gap-4 border-b border-[#174B14]/10">
-                  <span className="text-xs sm:text-sm font-bold tabular-nums text-[#174B14]">
-                    Etapa {activeArea.number} / 0{PRODUCTION_AREAS.length} · {activeArea.title}
-                  </span>
+                        {showStageFicha && (
+                          <div className="p-6 sm:p-7 bg-[#FAF7EB] space-y-5 flex-1 flex flex-col justify-between">
+                            <div className="space-y-4">
+                              <div>
+                                <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+                                  {activeArea.photoSlotLabel}
+                                </p>
+                                <h4 className="font-display text-2xl sm:text-3xl font-extrabold uppercase text-[#174B14] mt-1 leading-tight">
+                                  {activeArea.number}. {activeArea.title}
+                                </h4>
+                              </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => handleStepStage(-1)}
-                      aria-label="Etapa anterior de producción"
-                      className="min-w-[44px] min-h-[44px] rounded-full border border-[#174B14]/20 flex items-center justify-center text-[#174B14] hover:bg-[#174B14] hover:text-[#EAC100] transition-all cursor-pointer"
-                    >
-                      <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleStepStage(1)}
-                      aria-label="Siguiente etapa de producción"
-                      className="min-w-[44px] min-h-[44px] rounded-full bg-[#174B14] text-[#EAC100] flex items-center justify-center hover:bg-[#246E12] hover:text-white transition-all cursor-pointer"
-                    >
-                      <ChevronRight className="w-5 h-5" aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
+                              {activeArea.teaModes && activeArea.teaModes.length > 0 ? (
+                                (() => {
+                                  const teaModes = activeArea.teaModes ?? [];
+                                  const currentMode =
+                                    teaModes.find((m) => m.id === selectedTeaMode) || teaModes[0];
+                                  return (
+                                    <div className="space-y-4 pt-1">
+                                      <div className="flex flex-wrap items-center justify-between gap-3">
+                                        <span className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+                                          Modos de elaboración
+                                        </span>
+                                        <div
+                                          className="inline-flex gap-1 p-1 rounded-full bg-white border border-[#174B14]/15"
+                                          role="tablist"
+                                          aria-label="Modos de elaboración de té"
+                                        >
+                                          {teaModes.map((mode) => {
+                                            const active = mode.id === currentMode.id;
+                                            return (
+                                              <button
+                                                key={mode.id}
+                                                type="button"
+                                                role="tab"
+                                                aria-selected={active}
+                                                onClick={() => setSelectedTeaMode(mode.id)}
+                                                className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                                                  active
+                                                    ? 'bg-[#174B14] text-[#EAC100]'
+                                                    : 'text-[#174B14] hover:bg-[#174B14]/10'
+                                                }`}
+                                              >
+                                                {mode.label}
+                                              </button>
+                                            );
+                                          })}
+                                        </div>
+                                      </div>
 
-                {showStageFicha && (
-                  <div className="p-6 bg-[#FAF7EB] space-y-2.5 flex-1">
-                    <p className="text-base text-[#174B14] leading-relaxed">
-                      {activeArea.description}
-                    </p>
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#246E12] pt-1">
-                      <TeaFactoryIcon className="w-4 h-4 shrink-0" />
-                      <span>Fábrica de Té MAR – PRODENPEX · Sector Yanayaco Chico s/n, Huayopata</span>
-                    </div>
-                  </div>
-                )}
-              </div>
+                                      <p className="text-sm sm:text-base text-[#174B14] leading-relaxed">
+                                        {currentMode.summary}
+                                      </p>
+
+                                      <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                                        <figure className="rounded-2xl border border-[#174B14]/12 bg-white p-3.5 flex flex-col items-center text-center shadow-xs">
+                                          <div className="w-full aspect-square max-w-[130px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
+                                            <img
+                                              src={assetUrl(currentMode.powderImage)}
+                                              alt={currentMode.powderAlt}
+                                              width={540}
+                                              height={580}
+                                              loading="lazy"
+                                              decoding="async"
+                                              className="w-full h-full object-contain mix-blend-multiply"
+                                            />
+                                          </div>
+                                          <figcaption className="mt-2.5 text-[11px] font-bold uppercase tracking-wider text-[#246E12]">
+                                            Polvo de {currentMode.label}
+                                          </figcaption>
+                                        </figure>
+
+                                        <figure className="rounded-2xl border border-[#174B14]/12 bg-white p-3.5 flex flex-col items-center text-center shadow-xs">
+                                          <div className="w-full aspect-square max-w-[130px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
+                                            <img
+                                              src={assetUrl(currentMode.cupImage)}
+                                              alt={currentMode.cupAlt}
+                                              width={720}
+                                              height={664}
+                                              loading="lazy"
+                                              decoding="async"
+                                              className="w-full h-full object-contain mix-blend-multiply"
+                                            />
+                                          </div>
+                                          <figcaption className="mt-2.5 text-[11px] font-bold uppercase tracking-wider text-[#246E12]">
+                                            Taza de {currentMode.label}
+                                          </figcaption>
+                                        </figure>
+                                      </div>
+                                    </div>
+                                  );
+                                })()
+                              ) : (
+                                <p className="text-base sm:text-[17px] text-[#174B14]/90 leading-relaxed">
+                                  {activeArea.description}
+                                </p>
+                              )}
+                            </div>
+
+                            <div className="flex items-center gap-2 text-xs font-semibold text-[#246E12] pt-3 border-t border-[#174B14]/10">
+                              {activeArea.isBrandPlaceholder ? (
+                                <TeaSackIcon className="w-4 h-4 shrink-0" />
+                              ) : (
+                                <TeaFactoryIcon className="w-4 h-4 shrink-0" />
+                              )}
+                              <span>
+                                Fábrica de Té MAR – PRODENPEX · Sector Yanayaco Chico s/n, Huayopata
+                              </span>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </motion.div>
+                  );
+                })()}
+              </AnimatePresence>
             </SlideReveal>
           </div>
         </div>
@@ -714,20 +848,6 @@ export const ProductionAndOriginSection: React.FC = () => {
               <p className="mt-4 text-base text-[#174B14]/90 leading-relaxed max-w-md">
                 Abastecimiento mayorista en sacos a granel de té verde y té negro para distribuidores nacionales e importadores internacionales.
               </p>
-
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <a
-                  href={withBasePath('/contacto')}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigateToSeoRoute('/contacto', 'contacto');
-                  }}
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-[#174B14] text-[#EAC100] text-xs sm:text-sm font-bold uppercase tracking-wider shadow-sm hover:bg-[#246E12] hover:text-white hover:-translate-y-0.5 transition-all"
-                >
-                  <span>Solicitar cotización comercial</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </a>
-              </div>
             </SlideReveal>
 
             <SlideStaggerGrid className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">

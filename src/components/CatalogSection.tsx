@@ -1,11 +1,11 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
-import {ArrowUpRight, Maximize2, X} from 'lucide-react';
+import {Maximize2, X} from 'lucide-react';
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {HISTORICAL_PRODUCTS, PRODUCT_LINES} from '../data/catalog';
 import {assetUrl, navigateToSeoRoute} from '../seo';
 import {HistoricalProduct, TeaLineId} from '../types';
 import {SLIDE_EASE, SlideReveal} from './MotionPrimitives';
-import {TeaSackIcon, TeaSprigIcon} from './TeaIcons';
+import {TeaSprigIcon} from './TeaIcons';
 
 interface CatalogSectionProps {
   activeLine: TeaLineId;
@@ -168,55 +168,104 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
         >
           <div
             id={`linea-${currentLineMeta.slug}`}
-            className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#174B14]/10"
+            className="pb-8 border-b border-[#174B14]/10 space-y-6"
           >
-            <div>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <p className="text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
                 {currentLineMeta.numberLabel}
               </p>
-              <h3 className="font-display text-3xl md:text-4xl font-extrabold uppercase text-[#174B14] mt-1">
-                {currentLineMeta.name}
-              </h3>
-              <p className="text-base text-[#174B14]/85 mt-1 max-w-2xl">
-                {currentLineMeta.description}
-              </p>
+
+              <div
+                className="flex flex-wrap gap-1.5 p-1.5 rounded-full bg-[#FAF7EB] border border-[#174B14]/12 self-start shrink-0"
+                role="tablist"
+                aria-label="Seleccionar línea de té a granel"
+              >
+                {PRODUCT_LINES.map((line) => {
+                  const isSelected = line.id === activeLine;
+                  return (
+                    <button
+                      key={line.id}
+                      type="button"
+                      role="tab"
+                      id={`tab-${line.id}`}
+                      aria-controls={`panel-${line.id}`}
+                      aria-selected={isSelected}
+                      onClick={() => handleSelectLine(line.id)}
+                      className={`min-h-[44px] px-5 py-2 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                        isSelected
+                          ? 'bg-[#174B14] text-[#EAC100] shadow-sm'
+                          : 'bg-transparent text-[#174B14] hover:bg-[#174B14]/10'
+                      }`}
+                    >
+                      {line.name}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div
-              className="flex flex-wrap gap-1.5 p-1.5 rounded-full bg-[#FAF7EB] border border-[#174B14]/12 self-start shrink-0"
-              role="tablist"
-              aria-label="Seleccionar línea de té a granel"
-            >
-              {PRODUCT_LINES.map((line) => {
-                const isSelected = line.id === activeLine;
-                return (
-                  <button
-                    key={line.id}
-                    type="button"
-                    role="tab"
-                    id={`tab-${line.id}`}
-                    aria-controls={`panel-${line.id}`}
-                    aria-selected={isSelected}
-                    onClick={() => handleSelectLine(line.id)}
-                    className={`min-h-[44px] px-5 py-2 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
-                      isSelected
-                        ? 'bg-[#174B14] text-[#EAC100] shadow-sm'
-                        : 'bg-transparent text-[#174B14] hover:bg-[#174B14]/10'
-                    }`}
-                  >
-                    {line.name}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10 pt-1">
+              <div className="lg:col-span-6">
+                <h3 className="font-display text-3xl md:text-4xl font-extrabold uppercase text-[#174B14]">
+                  {currentLineMeta.name}
+                </h3>
+                <p className="text-base text-[#174B14]/85 mt-3 max-w-xl leading-relaxed">
+                  {currentLineMeta.description}
+                </p>
+              </div>
 
-          <div className="mt-5 flex items-start gap-3 rounded-2xl bg-[#FAF7EB] border border-[#174B14]/10 px-4 py-3.5 text-sm text-[#174B14]">
-            <TeaSackIcon className="w-5 h-5 text-[#246E12] shrink-0 mt-0.5" />
-            <span>
-              <strong>Modalidad de suministro:</strong> Comercialización exclusiva a granel en sacos
-              directo de Fábrica de Té MAR – PRODENPEX, sin mezclas ni presentaciones minoristas.
-            </span>
+              <div className="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-6 max-w-xl lg:max-w-none w-full">
+                <figure className="rounded-2xl border border-[#174B14]/12 bg-white p-5 sm:p-6 flex flex-col items-center text-center shadow-sm">
+                  <div className="w-full aspect-square max-w-[180px] sm:max-w-[215px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
+                    <img
+                      src={assetUrl(
+                        activeLine === 'te-verde'
+                          ? '/assets/optimized/taza-te-verde.webp'
+                          : '/assets/optimized/taza-te-negro.webp'
+                      )}
+                      alt={
+                        activeLine === 'te-verde'
+                          ? 'Taza de infusión de té verde peruano Té MAR'
+                          : 'Taza de infusión de té negro peruano Té MAR'
+                      }
+                      width={720}
+                      height={664}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-contain mix-blend-multiply"
+                    />
+                  </div>
+                  <figcaption className="mt-3.5 text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
+                    {activeLine === 'te-verde' ? 'Taza de té verde' : 'Taza de té negro'}
+                  </figcaption>
+                </figure>
+
+                <figure className="rounded-2xl border border-[#174B14]/12 bg-white p-5 sm:p-6 flex flex-col items-center text-center shadow-sm">
+                  <div className="w-full aspect-square max-w-[180px] sm:max-w-[215px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
+                    <img
+                      src={assetUrl(
+                        activeLine === 'te-verde'
+                          ? '/assets/optimized/polvo-te-verde.webp'
+                          : '/assets/optimized/polvo-te-negro.webp'
+                      )}
+                      alt={
+                        activeLine === 'te-verde'
+                          ? 'Té verde procesado en polvo y hoja fina Té MAR'
+                          : 'Té negro procesado en polvo y hoja fina Té MAR'
+                      }
+                      width={540}
+                      height={580}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-contain mix-blend-multiply"
+                    />
+                  </div>
+                  <figcaption className="mt-3.5 text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
+                    {activeLine === 'te-verde' ? 'Polvo de té verde' : 'Polvo de té negro'}
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
           </div>
 
           <div
@@ -247,15 +296,19 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                     >
                       {!isExpanded ? (
                         <div className="grid grid-cols-1 md:grid-cols-12 items-stretch flex-1">
-                          <div className="md:col-span-5 aspect-[16/10] md:aspect-auto md:min-h-[340px] w-full overflow-hidden bg-[#174B14]">
+                          <div className="md:col-span-5 aspect-square md:aspect-auto md:min-h-[400px] lg:min-h-[430px] w-full overflow-hidden bg-[#174B14]">
                             <img
                               src={assetUrl(product.image)}
                               alt={`${product.name} – Marca Té MAR de PRODENPEX`}
-                              width={1200}
-                              height={896}
+                              width={product.lineId === 'te-verde' ? 1216 : 1200}
+                              height={product.lineId === 'te-verde' ? 1294 : 896}
                               loading="lazy"
                               decoding="async"
-                              className="w-full h-full object-cover object-center"
+                              className={`w-full h-full object-cover ${
+                                product.image.includes('image_fd5004c4')
+                                  ? 'object-[center_18%]'
+                                  : 'object-center'
+                              }`}
                               referrerPolicy="no-referrer"
                             />
                           </div>
@@ -286,15 +339,6 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                             </div>
 
                             <div className="pt-4 border-t border-[#174B14]/10 flex flex-wrap items-center gap-3">
-                              <button
-                                type="button"
-                                onClick={() => navigateToSeoRoute('/contacto', 'contacto')}
-                                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-[#174B14] text-[#EAC100] text-xs sm:text-sm font-bold uppercase tracking-wider shadow-sm hover:bg-[#246E12] hover:text-white hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
-                              >
-                                <span>Solicitar cotización</span>
-                                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                              </button>
-
                               <button
                                 type="button"
                                 onClick={() => setSelectedProduct(product)}
@@ -378,14 +422,18 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-12">
-                <div className="md:col-span-5 aspect-[4/3] md:aspect-auto bg-[#174B14]">
+                <div className="md:col-span-5 aspect-square md:aspect-auto bg-[#174B14]">
                   <img
                     src={assetUrl(selectedProduct.image)}
                     alt={selectedProduct.name}
-                    width={1200}
-                    height={896}
+                    width={selectedProduct.lineId === 'te-verde' ? 1216 : 1200}
+                    height={selectedProduct.lineId === 'te-verde' ? 1294 : 896}
                     decoding="async"
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full object-cover ${
+                      selectedProduct.image.includes('image_fd5004c4')
+                        ? 'object-[center_18%]'
+                        : 'object-center'
+                    }`}
                     referrerPolicy="no-referrer"
                   />
                 </div>
@@ -398,20 +446,6 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                     {selectedProduct.name}
                   </h3>
                   <ProductSpecsBody product={selectedProduct} tone="light" />
-
-                  <div className="pt-4 border-t border-[#174B14]/12">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedProduct(null);
-                        navigateToSeoRoute('/contacto', 'contacto');
-                      }}
-                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-[#174B14] text-[#EAC100] text-xs sm:text-sm font-bold uppercase tracking-wider shadow-sm hover:bg-[#246E12] hover:text-white transition-all duration-200 cursor-pointer"
-                    >
-                      <span>Solicitar cotización de {selectedProduct.name}</span>
-                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                    </button>
-                  </div>
                 </div>
               </div>
             </motion.div>
