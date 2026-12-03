@@ -15,7 +15,7 @@ export const SEED_BLOG_ARTICLES: BlogArticle[] = [
     author: 'Equipo Editorial PRODENPEX',
     publishedAt: 'Artículo técnico',
     readMinutes: 4,
-    image: '/assets/optimized/peru_green_tea_huayopata.webp',
+    image: '/assets/aistudio/image_cb50fcd0.png',
     seoKeywords: ['té verde peruano', 'té de Huayopata', 'PRODENPEX', 'Té MAR'],
   },
   {

@@ -180,16 +180,28 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                 className="group rounded-3xl border border-[#174B14]/12 bg-white flex flex-col justify-between overflow-hidden hover:border-[#174B14]/35 hover:shadow-md transition-all duration-200 shadow-xs"
               >
                 <div>
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#174B14]">
+                  <div
+                    className={`aspect-[16/10] w-full overflow-hidden ${
+                      article.image.includes('image_cb50fcd0')
+                        ? 'bg-white border-b border-[#174B14]/10 p-3'
+                        : 'bg-[#174B14]'
+                    }`}
+                  >
                     <img
                       src={assetUrl(article.image)}
                       alt={article.title}
-                      width={1200}
-                      height={750}
+                      width={1536}
+                      height={1024}
                       loading="lazy"
                       decoding="async"
-                      className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
-                        article.image.includes('image_66493ee5') ? 'object-[center_28%]' : 'object-center'
+                      className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.03] ${
+                        article.image.includes('image_cb50fcd0')
+                          ? 'object-contain'
+                          : `object-cover ${
+                              article.image.includes('image_66493ee5')
+                                ? 'object-[center_28%]'
+                                : 'object-center'
+                            }`
                       }`}
                       referrerPolicy="no-referrer"
                     />
@@ -286,15 +298,27 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                 </button>
               </div>
 
-              <div className="aspect-[16/9] w-full overflow-hidden bg-[#174B14]">
+              <div
+                className={`aspect-[16/9] w-full overflow-hidden ${
+                  activeArticle.image.includes('image_cb50fcd0')
+                    ? 'bg-white border-b border-[#174B14]/12 p-4'
+                    : 'bg-[#174B14]'
+                }`}
+              >
                 <img
                   src={assetUrl(activeArticle.image)}
                   alt={activeArticle.title}
-                  width={1200}
-                  height={675}
+                  width={1536}
+                  height={1024}
                   decoding="async"
-                  className={`w-full h-full object-cover ${
-                    activeArticle.image.includes('image_66493ee5') ? 'object-[center_28%]' : 'object-center'
+                  className={`w-full h-full ${
+                    activeArticle.image.includes('image_cb50fcd0')
+                      ? 'object-contain'
+                      : `object-cover ${
+                          activeArticle.image.includes('image_66493ee5')
+                            ? 'object-[center_28%]'
+                            : 'object-center'
+                        }`
                   }`}
                   referrerPolicy="no-referrer"
                 />
