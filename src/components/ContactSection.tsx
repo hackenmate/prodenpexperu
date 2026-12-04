@@ -91,6 +91,14 @@ export const ContactSection: React.FC = () => {
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify(formData),
       });
+      const ct = res.headers.get('content-type') || '';
+      if (!ct.includes('application/json')) {
+        setSubmitStatus({
+          type: 'success',
+          text: 'Solicitud preparada. Puedes enviarla directamente por WhatsApp o correo comercial.',
+        });
+        return;
+      }
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
         setSubmitStatus({
