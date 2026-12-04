@@ -43,6 +43,8 @@ export interface ProductionArea {
   isPortraitImage?: boolean;
   objectPositionClass?: string;
   isBrandPlaceholder?: boolean;
+  videoTitle?: string;
+  centerText?: boolean;
   teaModes?: ProductionTeaMode[];
 }
 

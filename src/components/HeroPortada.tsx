@@ -14,48 +14,16 @@ export const HeroPortada: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false
-  );
   const [isVideoReady, setIsVideoReady] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(!prefersReducedMotion);
   const [hasEnded, setHasEnded] = useState(false);
 
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)');
-    const updateViewport = () => setIsMobileViewport(mq.matches);
-    updateViewport();
-    mq.addEventListener('change', updateViewport);
-    return () => mq.removeEventListener('change', updateViewport);
-  }, []);
-
-  const videoSrc = isMobileViewport
-    ? assetUrl('/assets/optimized/prodenpex-portada-mobile.mp4')
-    : assetUrl('/assets/optimized/prodenpex-portada-desktop.mp4');
-
-  const prevSrcRef = useRef<string>(videoSrc);
-  const hasMountedRef = useRef(false);
+  const videoSrc = assetUrl('/assets/aistudio/videointro3.0_c21b6d06.mp4');
 
   useEffect(() => {
     const videoEl = videoRef.current;
     if (!videoEl) return;
-
-    if (!hasMountedRef.current) {
-      hasMountedRef.current = true;
-      if (prefersReducedMotion) {
-        videoEl.pause();
-        setIsPlaying(false);
-      }
-      return;
-    }
-
-    if (prevSrcRef.current !== videoSrc) {
-      prevSrcRef.current = videoSrc;
-      setIsVideoReady(false);
-      setHasEnded(false);
-      videoEl.load();
-    }
 
     if (prefersReducedMotion) {
       videoEl.pause();
@@ -69,7 +37,7 @@ export const HeroPortada: React.FC = () => {
         .then(() => setIsPlaying(true))
         .catch(() => setIsPlaying(false));
     }
-  }, [prefersReducedMotion, videoSrc]);
+  }, [prefersReducedMotion]);
 
   const togglePlayPause = useCallback(() => {
     const videoEl = videoRef.current;
@@ -123,9 +91,9 @@ export const HeroPortada: React.FC = () => {
       aria-labelledby="hero-heading"
       className="relative bg-[#174B14] text-white overflow-hidden"
     >
-      <div className="relative w-full h-[calc(100svh-4.5rem)] sm:h-[calc(100svh-5rem)] min-h-[500px] max-h-[920px] bg-[#174B14] overflow-hidden">
-        {/* Full-bleed video stage promoted to its own compositor layer without backdrop-blur overhead */}
-        <div className="relative w-full h-full overflow-hidden">
+      <div className="relative w-full md:h-[calc(100svh-5rem)] md:min-h-[520px] md:max-h-[920px] bg-[#174B14] overflow-hidden flex flex-col md:block">
+        {/* Full 16:9 uncropped video on mobile; full-bleed viewport stage on md+ */}
+        <div className="relative aspect-video w-full md:aspect-auto md:h-full overflow-hidden bg-[#10360E]">
           {!isVideoReady && (
             <img
               src={assetUrl('/assets/optimized/hero_portada_poster.webp')}
@@ -160,19 +128,19 @@ export const HeroPortada: React.FC = () => {
             className="w-full h-full object-cover object-center [transform:translateZ(0)]"
           />
 
-          {/* Nearly imperceptible controls in bottom-right corner above the transparent strip (no backdrop-blur over video) */}
-          <div className="absolute bottom-24 md:bottom-20 right-3 sm:right-5 z-20 flex items-center gap-1.5">
+          {/* Compact video controls kept safely above the desktop bar and inside the 16:9 mobile frame */}
+          <div className="absolute bottom-3 right-3 md:bottom-20 md:right-5 z-20 flex items-center gap-1.5">
             <button
               type="button"
               onClick={toggleMute}
               aria-label={isMuted ? 'Activar audio del video' : 'Silenciar audio del video'}
               title={isMuted ? 'Activar audio' : 'Silenciar audio'}
-              className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/20 border border-white/10 text-white/75 opacity-30 hover:opacity-85 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
+              className="inline-flex items-center justify-center w-9 h-9 md:w-8 md:h-8 rounded-full bg-black/35 md:bg-black/20 border border-white/15 text-white/85 md:text-white/75 opacity-75 md:opacity-30 hover:opacity-95 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
             >
               {isMuted ? (
-                <VolumeX className="w-3.5 h-3.5" aria-hidden="true" />
+                <VolumeX className="w-4 h-4 md:w-3.5 md:h-3.5" aria-hidden="true" />
               ) : (
-                <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
+                <Volume2 className="w-4 h-4 md:w-3.5 md:h-3.5" aria-hidden="true" />
               )}
             </button>
 
@@ -185,12 +153,12 @@ export const HeroPortada: React.FC = () => {
                   : 'Reproducir video de portada'
               }
               title={isPlaying ? 'Pausar' : 'Reproducir'}
-              className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/20 border border-white/10 text-white/75 opacity-30 hover:opacity-85 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
+              className="inline-flex items-center justify-center w-9 h-9 md:w-8 md:h-8 rounded-full bg-black/35 md:bg-black/20 border border-white/15 text-white/85 md:text-white/75 opacity-75 md:opacity-30 hover:opacity-95 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
             >
               {isPlaying ? (
-                <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                <Pause className="w-4 h-4 md:w-3.5 md:h-3.5" aria-hidden="true" />
               ) : (
-                <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                <Play className="w-4 h-4 md:w-3.5 md:h-3.5" aria-hidden="true" />
               )}
             </button>
 
@@ -199,23 +167,23 @@ export const HeroPortada: React.FC = () => {
               onClick={handleReplay}
               aria-label="Repetir video de portada"
               title="Repetir"
-              className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/20 border border-white/10 text-white/75 opacity-30 hover:opacity-85 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
+              className="inline-flex items-center justify-center w-9 h-9 md:w-8 md:h-8 rounded-full bg-black/35 md:bg-black/20 border border-white/15 text-white/85 md:text-white/75 opacity-75 md:opacity-30 hover:opacity-95 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              <RotateCcw className="w-4 h-4 md:w-3.5 md:h-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        {/* 75% transparent bottom strip without backdrop-filter blur to keep video 100% smooth */}
+        {/* Clean stacked strip on mobile (<md); translucent overlay strip on md+ */}
         <motion.div
           initial={prefersReducedMotion ? false : {opacity: 0, y: 8}}
           animate={{opacity: 1, y: 0}}
           transition={{duration: 0.35, ease: SLIDE_EASE}}
-          className="absolute inset-x-0 bottom-0 z-20 bg-black/25 border-t border-white/15 px-5 sm:px-8 lg:px-12 py-2.5 sm:py-3"
+          className="relative md:absolute md:inset-x-0 md:bottom-0 z-20 bg-[#10360E] md:bg-black/25 border-t border-white/15 px-4 sm:px-6 md:px-8 lg:px-12 py-4 sm:py-5 md:py-3"
         >
-          <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-1.5 md:gap-8 [text-shadow:0_1px_4px_rgba(0,0,0,0.65)]">
-            <h1 id="hero-heading" className="space-y-0.5">
-              <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#EAC100]">
+          <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-8 md:[text-shadow:0_1px_4px_rgba(0,0,0,0.65)]">
+            <h1 id="hero-heading" className="space-y-1 md:space-y-0.5">
+              <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#EAC100]">
                 Fábrica de Té en Perú · Huayopata, Cusco
               </span>
               <span className="block font-display text-2xl sm:text-3xl lg:text-[2.2rem] font-extrabold uppercase tracking-tight text-white leading-none">
@@ -223,7 +191,7 @@ export const HeroPortada: React.FC = () => {
               </span>
             </h1>
 
-            <p className="text-xs sm:text-sm lg:text-base text-white/95 font-normal leading-snug max-w-2xl md:text-right">
+            <p className="text-sm lg:text-base text-white/95 font-normal leading-snug max-w-2xl md:text-right">
               Té verde y té negro del Perú en sacos a granel directo de Fábrica de{' '}
               <br className="hidden sm:inline" />
               <span className="whitespace-nowrap">Té MAR – PRODENPEX.</span>

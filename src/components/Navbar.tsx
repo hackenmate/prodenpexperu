@@ -33,11 +33,11 @@ export const Navbar: React.FC<NavbarProps> = ({activeSectionId}) => {
 
   return (
     <header className="sticky top-0 z-40 bg-[#123E10]/95 backdrop-blur-md border-b border-white/15 text-white shadow-sm">
-      <div className="max-w-[1440px] mx-auto h-[72px] sm:h-20 px-6 md:px-10 flex items-center justify-between gap-6">
+      <div className="max-w-[1440px] mx-auto h-16 sm:h-20 px-4 sm:px-6 md:px-10 flex items-center justify-between gap-3 sm:gap-6">
         <a
           href={withBasePath('/')}
           onClick={(e) => handleNavClick(e, '/', 'inicio')}
-          className="flex items-center gap-3.5 whitespace-nowrap shrink-0 min-h-[44px] rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] group"
+          className="flex items-center gap-2.5 sm:gap-3.5 whitespace-nowrap shrink-0 min-h-[44px] rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] group"
           aria-label="PRODENPEX – Fábrica de Té MAR, Ir al inicio"
         >
           <img
@@ -46,11 +46,14 @@ export const Navbar: React.FC<NavbarProps> = ({activeSectionId}) => {
             width={56}
             height={56}
             decoding="async"
-            className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-contain bg-[#10360E]/60 border border-[#EAC100]/45 shrink-0 transition-transform duration-200 group-hover:scale-105"
+            className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl object-contain bg-[#10360E]/60 border border-[#EAC100]/45 shrink-0 transition-transform duration-200 group-hover:scale-105"
             referrerPolicy="no-referrer"
           />
-          <span className="font-display text-2xl sm:text-[28px] font-extrabold tracking-wide uppercase text-white">
-            PRODENPEX
+          <span className="font-display text-xl sm:text-2xl md:text-[28px] font-extrabold tracking-wide uppercase text-white whitespace-nowrap">
+            PRODENPEX{' '}
+            <span className="normal-case font-sans text-xs sm:text-base font-semibold tracking-normal text-[#EAC100]">
+              s.a.c.
+            </span>
           </span>
         </a>
 

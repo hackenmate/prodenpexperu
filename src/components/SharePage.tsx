@@ -150,7 +150,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
       className="bg-[#FAF7EB] text-[#174B14] min-h-[calc(100vh-8rem)] overflow-hidden"
     >
       {/* Top Hero Header */}
-      <div className="bg-[#174B14] text-white py-12 md:py-16 px-6 md:px-10 border-b border-white/10">
+      <div className="bg-[#174B14] text-white py-10 sm:py-12 md:py-16 px-4 sm:px-6 md:px-10 border-b border-white/10">
         <motion.div
           initial={{opacity: 0, y: 16}}
           animate={{opacity: 1, y: 0}}
@@ -193,11 +193,11 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
       </div>
 
       {/* Main Share Workspace */}
-      <div className="max-w-[1440px] mx-auto px-6 md:px-10 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 py-10 sm:py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
         {/* Left 7 cols: Link Builder, Direct Channels & Preview */}
         <SlideReveal direction="left" className="lg:col-span-7 space-y-6">
           {/* 1. Domain / Base URL Selector + Destination Selector */}
-          <div className="bg-white rounded-3xl border border-[#174B14]/12 p-6 md:p-8 space-y-6 shadow-sm">
+          <div className="bg-white rounded-3xl border border-[#174B14]/12 p-5 sm:p-6 md:p-8 space-y-6 shadow-sm">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
                 1. Origen del enlace a compartir

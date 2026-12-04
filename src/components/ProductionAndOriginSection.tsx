@@ -142,7 +142,7 @@ export const ProductionAndOriginSection: React.FC = () => {
           {/* Left 50%: Soft Rounded Huayopata Tea Harvesting Video */}
           <div
             ref={harvestContainerRef}
-            className="relative min-h-[320px] lg:min-h-[460px] lg:rounded-3xl overflow-hidden bg-[#10360E] shadow-lg"
+            className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[480px] lg:rounded-3xl overflow-hidden bg-[#10360E] shadow-lg"
           >
             <img
               src={assetUrl('/assets/aistudio/image_66493ee5.png')}
@@ -169,15 +169,15 @@ export const ProductionAndOriginSection: React.FC = () => {
               }`}
             />
             <div
-              className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#10360E]/90 via-[#10360E]/35 to-transparent pointer-events-none"
+              className="absolute inset-x-0 bottom-0 h-32 sm:h-36 bg-gradient-to-t from-[#10360E]/95 via-[#10360E]/45 to-transparent pointer-events-none"
               aria-hidden="true"
             />
-            <div className="absolute bottom-6 left-7 right-7 flex items-end justify-between gap-4">
+            <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-7 sm:right-7 flex flex-wrap items-end justify-between gap-3 sm:gap-4">
               <div>
-                <p className="font-display text-2xl font-bold uppercase tracking-wide text-white">
+                <p className="font-display text-xl sm:text-2xl font-bold uppercase tracking-wide text-white">
                   EL TÉ ES NUESTRO OFICIO.
                 </p>
-                <p className="text-sm text-white/90 mt-1">
+                <p className="text-xs sm:text-sm text-white/90 mt-0.5 sm:mt-1">
                   {COMPANY_CONFIG.location.shortAddress}
                 </p>
               </div>
@@ -185,7 +185,7 @@ export const ProductionAndOriginSection: React.FC = () => {
                 type="button"
                 onClick={toggleHarvestVideo}
                 aria-label={isHarvestPlaying ? 'Pausar video de cosecha' : 'Reproducir video de cosecha'}
-                className="shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-4 py-2 rounded-full bg-[#10360E]/85 border border-white/30 text-xs font-semibold uppercase tracking-wider text-white hover:text-[#EAC100] hover:border-[#EAC100] transition-all cursor-pointer"
+                className="shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-3.5 sm:px-4 py-2 rounded-full bg-[#10360E]/85 border border-white/30 text-xs font-semibold uppercase tracking-wider text-white hover:text-[#EAC100] hover:border-[#EAC100] transition-all cursor-pointer"
               >
                 {isHarvestPlaying ? (
                   <>
@@ -205,7 +205,7 @@ export const ProductionAndOriginSection: React.FC = () => {
           {/* Right 50%: Brand Identity & Trajectory */}
           <SlideReveal
             direction="right"
-            className="p-7 sm:p-10 lg:py-8 lg:px-4 flex flex-col justify-center"
+            className="p-5 sm:p-8 lg:py-8 lg:px-4 flex flex-col justify-center"
           >
             <div>
               <p className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#EAC100]">
@@ -221,7 +221,7 @@ export const ProductionAndOriginSection: React.FC = () => {
               </h2>
 
               <p className="mt-4 text-base text-white/90 max-w-lg leading-relaxed">
-                <strong>PRODENPEX</strong> produce la línea mayorista <strong>Té MAR</strong> en nuestra{' '}
+                <strong>{COMPANY_CONFIG.legalName}</strong> produce la línea mayorista <strong>Té MAR</strong> en nuestra{' '}
                 <strong>Fábrica de Té MAR</strong>, combinando plantaciones propias tipo jardín y procesamiento directo en La Convención, Cusco.
               </p>
 
@@ -320,7 +320,7 @@ export const ProductionAndOriginSection: React.FC = () => {
         id="origen-huayopata"
         data-scroll-section="origen-huayopata"
         aria-labelledby="origen-heading"
-        className="bg-[#FAF7EB] text-[#174B14] py-12 md:py-16 px-6 md:px-10 overflow-hidden"
+        className="bg-[#FAF7EB] text-[#174B14] py-10 sm:py-12 md:py-16 px-4 sm:px-6 md:px-10 overflow-hidden"
       >
         <div className="max-w-[1440px] mx-auto">
           <SlideReveal
@@ -411,10 +411,10 @@ export const ProductionAndOriginSection: React.FC = () => {
           </div>
 
           {/* 4-Card Huayopata Field Gallery */}
-          <SlideStaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-6">
+          <SlideStaggerGrid className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pb-6">
             <SlideStaggerItem>
               <figure className="bg-[#174B14] rounded-2xl border border-[#174B14]/15 overflow-hidden flex flex-col h-full shadow-sm">
-                <div className="aspect-[9/14] w-full overflow-hidden bg-[#10360E]">
+                <div className="aspect-[3/4] sm:aspect-[9/14] w-full overflow-hidden bg-[#10360E]">
                   <img
                     src={assetUrl('/assets/aistudio/image_9e4ccd04.png')}
                     alt="Plantación real de té Camellia sinensis bajo sombra arbórea en Huayopata, Cusco"
@@ -426,11 +426,11 @@ export const ProductionAndOriginSection: React.FC = () => {
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <figcaption className="px-4 py-3.5 text-white">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#EAC100]">
+                <figcaption className="px-3 py-2.5 sm:px-4 sm:py-3.5 text-white">
+                  <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#EAC100]">
                     Cultivo en ceja de selva
                   </p>
-                  <p className="text-sm font-medium text-white/95 mt-0.5 leading-snug">
+                  <p className="text-xs sm:text-sm font-medium text-white/95 mt-0.5 leading-snug">
                     Plantación bajo sombra natural
                   </p>
                 </figcaption>
@@ -439,7 +439,7 @@ export const ProductionAndOriginSection: React.FC = () => {
 
             <SlideStaggerItem>
               <figure className="bg-[#174B14] rounded-2xl border border-[#174B14]/15 overflow-hidden flex flex-col h-full shadow-sm">
-                <div className="aspect-[9/14] w-full overflow-hidden bg-[#10360E]">
+                <div className="aspect-[3/4] sm:aspect-[9/14] w-full overflow-hidden bg-[#10360E]">
                   <img
                     src={assetUrl('/assets/aistudio/image_ea75e9c7.png')}
                     alt="Recolectora de Huayopata seleccionando brotes tiernos de té bajo copa de árboles"
@@ -451,11 +451,11 @@ export const ProductionAndOriginSection: React.FC = () => {
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <figcaption className="px-4 py-3.5 text-white">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#EAC100]">
+                <figcaption className="px-3 py-2.5 sm:px-4 sm:py-3.5 text-white">
+                  <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#EAC100]">
                     Recolección selectiva
                   </p>
-                  <p className="text-sm font-medium text-white/95 mt-0.5 leading-snug">
+                  <p className="text-xs sm:text-sm font-medium text-white/95 mt-0.5 leading-snug">
                     Selección manual de brotes
                   </p>
                 </figcaption>
@@ -464,23 +464,23 @@ export const ProductionAndOriginSection: React.FC = () => {
 
             <SlideStaggerItem>
               <figure className="bg-[#174B14] rounded-2xl border border-[#174B14]/15 overflow-hidden flex flex-col h-full shadow-sm">
-                <div className="aspect-[9/14] w-full overflow-hidden bg-[#10360E]">
+                <div className="aspect-[3/4] sm:aspect-[9/14] w-full overflow-hidden bg-[#10360E]">
                   <img
-                    src={assetUrl('/assets/optimized/cosecha-camioneta-huayopata.webp')}
-                    alt="Productores trasladando sacos recién cosechados de hojas de té al atardecer en Huayopata, Cusco"
-                    width={800}
-                    height={1421}
+                    src={assetUrl('/assets/aistudio/image_bb3fa913.png')}
+                    alt="Productores trasladando sacos recién cosechados de hojas de té en camión Té MAR PRODENPEX al atardecer en Huayopata, Cusco"
+                    width={768}
+                    height={1365}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover object-[center_45%]"
+                    className="w-full h-full object-cover object-[center_55%]"
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <figcaption className="px-4 py-3.5 text-white">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#EAC100]">
+                <figcaption className="px-3 py-2.5 sm:px-4 sm:py-3.5 text-white">
+                  <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#EAC100]">
                     Cosecha en campo
                   </p>
-                  <p className="text-sm font-medium text-white/95 mt-0.5 leading-snug">
+                  <p className="text-xs sm:text-sm font-medium text-white/95 mt-0.5 leading-snug">
                     Traslado diario de sacos en Huayopata
                   </p>
                 </figcaption>
@@ -489,23 +489,23 @@ export const ProductionAndOriginSection: React.FC = () => {
 
             <SlideStaggerItem>
               <figure className="bg-[#174B14] rounded-2xl border border-[#174B14]/15 overflow-hidden flex flex-col h-full shadow-sm">
-                <div className="aspect-[9/14] w-full overflow-hidden bg-[#10360E]">
+                <div className="aspect-[3/4] sm:aspect-[9/14] w-full overflow-hidden bg-[#10360E]">
                   <img
-                    src={assetUrl('/assets/optimized/hojas-verdes-recepcion.webp')}
+                    src={assetUrl('/assets/aistudio/image_15e55fa6.png')}
                     alt="Hojas frescas de té verde recién recibidas en la planta industrial de Huayopata, Cusco"
                     width={768}
-                    height={1363}
+                    height={1365}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover object-center"
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <figcaption className="px-4 py-3.5 text-white">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#EAC100]">
+                <figcaption className="px-3 py-2.5 sm:px-4 sm:py-3.5 text-white">
+                  <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#EAC100]">
                     Recepción en planta
                   </p>
-                  <p className="text-sm font-medium text-white/95 mt-0.5 leading-snug">
+                  <p className="text-xs sm:text-sm font-medium text-white/95 mt-0.5 leading-snug">
                     Hojas frescas listas para proceso
                   </p>
                 </figcaption>
@@ -535,12 +535,12 @@ export const ProductionAndOriginSection: React.FC = () => {
         id="produccion"
         data-scroll-section="produccion"
         aria-labelledby="produccion-heading"
-        className="bg-[#174B14] text-white py-12 md:py-16 px-6 md:px-10 overflow-hidden"
+        className="bg-[#174B14] text-white py-10 sm:py-12 md:py-16 px-4 sm:px-6 md:px-10 overflow-hidden"
       >
         <div className="max-w-[1440px] mx-auto">
           <SlideReveal
             direction="left"
-            className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8"
+            className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 sm:mb-8"
           >
             <div>
               <p className="text-xs sm:text-[13px] font-bold uppercase tracking-widest text-[#EAC100]">
@@ -564,9 +564,9 @@ export const ProductionAndOriginSection: React.FC = () => {
             </p>
           </SlideReveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
             <div
-              className="lg:col-span-4 space-y-2.5"
+              className="lg:col-span-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2 lg:gap-2.5"
               role="listbox"
               aria-label="Etapas de producción industrial"
               onKeyDown={handleStageKeyDown}
@@ -583,24 +583,26 @@ export const ProductionAndOriginSection: React.FC = () => {
                       setSelectedAreaId(area.id);
                       setShowStageFicha(true);
                     }}
-                    className={`relative w-full text-left min-h-[56px] px-4 py-3.5 rounded-2xl border transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer ${
+                    className={`relative w-full text-left min-h-[52px] lg:min-h-[56px] px-3 py-2.5 lg:px-4 lg:py-3.5 rounded-2xl border transition-all duration-200 flex items-center justify-between gap-2 lg:gap-3 cursor-pointer ${
                       isSelected
                         ? 'bg-[#FAF7EB] text-[#174B14] border-[#EAC100] shadow-md'
                         : 'bg-[#10360E]/65 text-white border-white/15 hover:border-[#EAC100]/65 hover:bg-[#10360E]/85'
                     }`}
                   >
-                    <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="flex items-center gap-2.5 lg:gap-3.5 min-w-0">
                       <span
-                        className={`font-display text-2xl font-extrabold tabular-nums leading-none shrink-0 ${
+                        className={`font-display text-xl lg:text-2xl font-extrabold tabular-nums leading-none shrink-0 ${
                           isSelected ? 'text-[#246E12]' : 'text-[#EAC100]'
                         }`}
                       >
                         {area.number}
                       </span>
                       <div className="min-w-0">
-                        <h3 className="font-bold text-base leading-snug">{area.title}</h3>
+                        <h3 className="font-bold text-xs sm:text-sm lg:text-base leading-tight lg:leading-snug line-clamp-2">
+                          {area.title}
+                        </h3>
                         <p
-                          className={`text-xs uppercase tracking-wider mt-0.5 truncate ${
+                          className={`hidden lg:block text-xs uppercase tracking-wider mt-0.5 truncate ${
                             isSelected ? 'text-[#174B14]/75' : 'text-white/75'
                           }`}
                         >
@@ -609,7 +611,7 @@ export const ProductionAndOriginSection: React.FC = () => {
                       </div>
                     </div>
                     <ChevronRight
-                      className={`w-5 h-5 shrink-0 ${
+                      className={`hidden sm:block w-4 h-4 lg:w-5 lg:h-5 shrink-0 ${
                         isSelected ? 'text-[#174B14]' : 'text-white/60'
                       }`}
                       aria-hidden="true"
@@ -640,7 +642,7 @@ export const ProductionAndOriginSection: React.FC = () => {
                       transition={{duration: 0.2, ease: SLIDE_EASE}}
                       className={
                         isSplitVertical
-                          ? 'grid grid-cols-1 md:grid-cols-12 items-stretch min-h-[560px] lg:min-h-[650px]'
+                          ? 'grid grid-cols-1 md:grid-cols-12 items-stretch md:min-h-[560px] lg:min-h-[650px]'
                           : 'flex flex-col justify-between'
                       }
                     >
@@ -648,7 +650,7 @@ export const ProductionAndOriginSection: React.FC = () => {
                       <div
                         className={
                           isSplitVertical
-                            ? 'relative md:col-span-6 aspect-[9/15] md:aspect-auto md:min-h-[600px] lg:min-h-[650px] w-full overflow-hidden bg-[#10360E]'
+                            ? 'relative md:col-span-6 aspect-[4/5] sm:aspect-[3/4] md:aspect-auto md:min-h-[600px] lg:min-h-[650px] w-full overflow-hidden bg-[#10360E]'
                             : 'relative aspect-[16/9] w-full overflow-hidden bg-[#10360E]'
                         }
                       >
@@ -681,6 +683,13 @@ export const ProductionAndOriginSection: React.FC = () => {
                               preload="metadata"
                               className="w-full h-full object-cover object-center [transform:translateZ(0)]"
                             />
+                            {activeArea.videoTitle && (
+                              <div className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-[#10360E]/88 via-[#10360E]/45 to-transparent px-4 pt-4 pb-10 text-center">
+                                <p className="font-display text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.75)]">
+                                  {activeArea.videoTitle}
+                                </p>
+                              </div>
+                            )}
                           </div>
                         ) : (
                           <div className="absolute inset-0 w-full h-full bg-[#10360E]">
@@ -708,7 +717,7 @@ export const ProductionAndOriginSection: React.FC = () => {
                             : 'bg-white border-t border-[#174B14]/10 flex-1 flex flex-col justify-between'
                         }
                       >
-                        <div className="px-6 py-4 flex items-center justify-between gap-4 border-b border-[#174B14]/10">
+                        <div className="px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-4 border-b border-[#174B14]/10">
                           <span className="text-xs sm:text-sm font-bold tabular-nums text-[#174B14]">
                             Etapa {activeArea.number} / 0{PRODUCTION_AREAS.length}
                           </span>
@@ -734,8 +743,12 @@ export const ProductionAndOriginSection: React.FC = () => {
                         </div>
 
                         {showStageFicha && (
-                          <div className="p-6 sm:p-7 bg-[#FAF7EB] space-y-5 flex-1 flex flex-col justify-between">
-                            <div className="space-y-4">
+                          <div className="p-4 sm:p-6 md:p-7 bg-[#FAF7EB] space-y-5 flex-1 flex flex-col justify-between">
+                            <div
+                              className={`space-y-4 ${
+                                activeArea.centerText ? 'my-auto text-center py-4' : ''
+                              }`}
+                            >
                               <div>
                                 <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
                                   {activeArea.photoSlotLabel}
@@ -788,8 +801,8 @@ export const ProductionAndOriginSection: React.FC = () => {
                                       </p>
 
                                       <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                                        <figure className="rounded-2xl border border-[#174B14]/12 bg-white p-3.5 flex flex-col items-center text-center shadow-xs">
-                                          <div className="w-full aspect-square max-w-[130px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
+                                        <figure className="rounded-2xl border border-[#174B14]/12 bg-white p-3 sm:p-3.5 flex flex-col items-center text-center shadow-xs">
+                                          <div className="w-full aspect-square max-w-[100px] sm:max-w-[130px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
                                             <img
                                               src={assetUrl(currentMode.powderImage)}
                                               alt={currentMode.powderAlt}
@@ -805,8 +818,8 @@ export const ProductionAndOriginSection: React.FC = () => {
                                           </figcaption>
                                         </figure>
 
-                                        <figure className="rounded-2xl border border-[#174B14]/12 bg-white p-3.5 flex flex-col items-center text-center shadow-xs">
-                                          <div className="w-full aspect-square max-w-[130px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
+                                        <figure className="rounded-2xl border border-[#174B14]/12 bg-white p-3 sm:p-3.5 flex flex-col items-center text-center shadow-xs">
+                                          <div className="w-full aspect-square max-w-[100px] sm:max-w-[130px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
                                             <img
                                               src={assetUrl(currentMode.cupImage)}
                                               alt={currentMode.cupAlt}
@@ -826,7 +839,11 @@ export const ProductionAndOriginSection: React.FC = () => {
                                   );
                                 })()
                               ) : (
-                                <p className="text-base sm:text-[17px] text-[#174B14]/90 leading-relaxed">
+                                <p
+                                  className={`text-base sm:text-[17px] text-[#174B14]/90 leading-relaxed ${
+                                    activeArea.centerText ? 'text-center max-w-md mx-auto' : ''
+                                  }`}
+                                >
                                   {activeArea.description}
                                 </p>
                               )}
@@ -859,7 +876,7 @@ export const ProductionAndOriginSection: React.FC = () => {
         id="mercados"
         data-scroll-section="mercados"
         aria-labelledby="mercados-heading"
-        className="bg-[#FAF7EB] text-[#174B14] py-14 md:py-20 px-6 md:px-10 overflow-hidden"
+        className="bg-[#FAF7EB] text-[#174B14] py-12 sm:py-14 md:py-20 px-4 sm:px-6 md:px-10 overflow-hidden"
       >
         <div className="max-w-[1440px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">

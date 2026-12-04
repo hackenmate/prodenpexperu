@@ -2,6 +2,7 @@ import type {ProductionArea} from '../types';
 
 export const COMPANY_CONFIG = {
   tradeName: 'PRODENPEX',
+  legalName: 'PRODENPEX s.a.c.',
   brandMarkName: 'Té MAR',
   factoryName: 'Fábrica de Té MAR – PRODENPEX',
   activity: 'Procesamiento, fabricación y despacho mayorista a granel en sacos de té verde y té negro peruano.',
@@ -59,16 +60,8 @@ export const COMPANY_CONFIG = {
     ],
     emails: [
       {
-        address: 'ventas@prodenpexperu.com',
-        area: 'Ventas y cotizaciones',
-      },
-      {
-        address: 'gerencia@prodenpexperu.com',
-        area: 'Gerencia',
-      },
-      {
-        address: 'info@prodenpexperu.com',
-        area: 'Información general',
+        address: 'prodenpexperu@gmail.com',
+        area: 'Atención comercial directa',
       },
     ],
     directNotice:
@@ -126,22 +119,25 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
     id: 'materia-prima',
     title: 'Materia prima',
     description:
-      'Traslado e ingreso a planta de sacos con hojas y brotes frescos de Camellia sinensis recién cosechados en Huayopata para alimentar nuestras líneas de té verde y té negro en Fábrica de Té MAR.',
+      'Traslado e ingreso a la planta industrial en sacos con hojas y brotes frescos de la especie "Camellia sinensis Kuntze" para el control de calidad y pesado, luego almacenamiento.',
     photoSlotLabel: 'Traslado de cosecha hacia planta',
-    image: '/assets/optimized/cosecha-camioneta-huayopata.webp',
+    image: '/assets/aistudio/image_bb3fa913.png',
     isPortraitImage: true,
-    objectPositionClass: 'object-[center_45%]',
+    objectPositionClass: 'object-[center_52%]',
+    centerText: true,
   },
   {
     number: '03',
     id: 'procesamiento',
-    title: 'Procesamiento en planta',
+    title: 'Proceso de fabricación',
     description:
-      'Recepción y acondicionamiento de hojas frescas en Fábrica de Té MAR – PRODENPEX, Sector Yanayaco Chico s/n, iniciando el procesamiento industrial según cada variedad.',
-    photoSlotLabel: 'Recepción y proceso en planta Huayopata',
+      'Para la elaboración del té verde el proceso es inmediato: luego de la revisión de las hojas frescas, estas ingresan al vaporizado. En la elaboración del té negro las hojas frescas deben ser marchitadas y llevadas al enrollado.',
+    photoSlotLabel: 'Vaporizado de té verde · Marchitado y enrollado de té negro',
     video: '/assets/optimized/materia-prima-te-verde.mp4',
-    videoPoster: '/assets/optimized/hojas-verdes-recepcion.webp',
+    videoPoster: '/assets/aistudio/image_15e55fa6.png',
     isPortraitVideo: true,
+    videoTitle: 'Enrolladora Doble Acción',
+    centerText: true,
   },
   {
     number: '04',
@@ -179,11 +175,11 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
   {
     number: '05',
     id: 'envasado',
-    title: 'Ensacado a granel',
+    title: 'Envasado a granel',
     description:
       'Clasificación, pesaje y cierre hermético de té verde y té negro exclusivamente en sacos a granel para compradores mayoristas e industria.',
     photoSlotLabel: 'Bodega de ensacado a granel',
-    image: '/assets/optimized/peru_tea_warehouse_sacks.webp',
+    image: '/assets/aistudio/image_db89056b.png',
     objectPositionClass: 'object-center',
   },
   {

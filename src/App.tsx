@@ -386,11 +386,11 @@ export default function App() {
         </main>
 
         {/* FOOTER */}
-        <footer className="bg-[radial-gradient(ellipse_at_top_right,rgba(36,110,18,0.28),transparent_55%),linear-gradient(180deg,#10360E_0%,#0B280A_100%)] text-white border-t-2 border-[#EAC100] px-6 md:px-10 py-10">
+        <footer className="bg-[radial-gradient(ellipse_at_top_right,rgba(36,110,18,0.28),transparent_55%),linear-gradient(180deg,#10360E_0%,#0B280A_100%)] text-white border-t-2 border-[#EAC100] px-4 sm:px-6 md:px-10 py-8 sm:py-10">
           <div className="max-w-[1440px] mx-auto">
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 pb-8 border-b border-[#246E12]/55">
               {/* Brand Block */}
-              <div className="flex items-center gap-4 shrink-0">
+              <div className="flex items-center gap-3.5 sm:gap-4 shrink-0">
                 <img
                   src={assetUrl('/assets/optimized/prodenpex-logo.webp')}
                   alt="Logo PRODENPEX Té MAR"
@@ -398,12 +398,17 @@ export default function App() {
                   height={64}
                   loading="lazy"
                   decoding="async"
-                  className="w-16 h-16 rounded-2xl object-contain bg-[#174B14] border border-[#EAC100]/50 shadow-md shrink-0"
+                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-contain bg-[#174B14] border border-[#EAC100]/50 shadow-md shrink-0"
                   referrerPolicy="no-referrer"
                 />
                 <div className="space-y-1">
                   <p className="font-display text-2xl sm:text-[28px] font-extrabold uppercase tracking-wide leading-none">
-                    <span className="text-white">{COMPANY_CONFIG.tradeName}</span>{' '}
+                    <span className="text-white">
+                      {COMPANY_CONFIG.tradeName}{' '}
+                      <span className="normal-case font-sans text-sm sm:text-base font-semibold tracking-normal text-white/90">
+                        s.a.c.
+                      </span>
+                    </span>{' '}
                     <span className="text-[#EAC100]">- {COMPANY_CONFIG.brandMarkName}</span>
                   </p>
                   <p className="text-xs sm:text-sm text-white/80 leading-snug max-w-[260px]">
@@ -417,7 +422,7 @@ export default function App() {
                 aria-label="Enlaces del pie de página"
                 className="w-full lg:w-auto lg:flex-1 lg:border-x lg:border-white/20 lg:px-8"
               >
-                <div className="flex flex-wrap justify-start lg:justify-center gap-x-6 sm:gap-x-8 gap-y-5 max-w-[680px] mx-auto">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap lg:justify-center gap-x-4 sm:gap-x-8 gap-y-4 sm:gap-y-5 max-w-[680px] mx-auto">
                   {footerRoutes.map((route) => {
                     const FooterIcon =
                       route.path === '/productos'
@@ -445,7 +450,7 @@ export default function App() {
                           e.preventDefault();
                           navigateToSeoRoute(route.path, route.sectionId);
                         }}
-                        className="group flex flex-col items-start lg:items-center text-left lg:text-center gap-1.5 min-w-[108px] text-xs sm:text-[13px] font-medium text-white/85 hover:text-[#EAC100] transition-colors py-1"
+                        className="group flex flex-col items-start lg:items-center text-left lg:text-center gap-1.5 lg:min-w-[108px] text-xs sm:text-[13px] font-medium text-white/85 hover:text-[#EAC100] transition-colors py-1"
                       >
                         <FooterIcon
                           className="w-5 h-5 text-white/85 group-hover:text-[#EAC100] transition-colors shrink-0"
@@ -465,7 +470,7 @@ export default function App() {
                   e.preventDefault();
                   navigateToSeoRoute('/', 'inicio');
                 }}
-                className="inline-flex items-center gap-2.5 min-h-[44px] px-6 py-2.5 rounded-full border-2 border-[#EAC100]/85 bg-white/5 hover:bg-[#EAC100] text-sm font-bold text-white hover:text-[#174B14] transition-all whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2.5 min-h-[44px] w-full sm:w-auto px-6 py-2.5 rounded-full border-2 border-[#EAC100]/85 bg-white/5 hover:bg-[#EAC100] text-sm font-bold text-white hover:text-[#174B14] transition-all whitespace-nowrap shrink-0"
               >
                 <span>Volver al inicio</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -474,7 +479,7 @@ export default function App() {
 
             <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-white/80">
               <span>
-                © {new Date().getFullYear()} {COMPANY_CONFIG.tradeName} ({COMPANY_CONFIG.factoryName}), Fabricante de té verde y té negro a granel en Huayopata, Cusco.
+                © {new Date().getFullYear()} {COMPANY_CONFIG.legalName} ({COMPANY_CONFIG.factoryName}), Fabricante de té verde y té negro a granel en Huayopata, Cusco.
               </span>
               <div className="flex items-center gap-4 shrink-0">
                 <span className="hidden sm:block h-5 w-px bg-white/20" aria-hidden="true" />

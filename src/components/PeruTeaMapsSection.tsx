@@ -274,7 +274,7 @@ const InteractiveHuayopataMap: React.FC = () => {
             >
               Buscar ciudad o punto de distribución
             </label>
-            <div className="flex gap-2">
+            <div className="flex flex-col sm:flex-row gap-2">
               <input
                 id="gmp-destination-search"
                 type="text"
@@ -286,7 +286,7 @@ const InteractiveHuayopataMap: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSearching || !placesLib}
-                className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#174B14] text-[#EAC100] font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#246E12] hover:text-white disabled:opacity-60 transition-all whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#174B14] text-[#EAC100] font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#246E12] hover:text-white disabled:opacity-60 transition-all whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Search className="w-4 h-4" aria-hidden="true" />
                 <span>{isSearching ? 'Buscando...' : 'Ubicar'}</span>
@@ -352,7 +352,7 @@ const InteractiveHuayopataMap: React.FC = () => {
 
       <SlideReveal
         direction="right"
-        className="lg:col-span-7 relative min-h-[400px] h-[420px] lg:h-auto rounded-3xl overflow-hidden border border-white/15 bg-[#e8eadb] shadow-xl"
+        className="lg:col-span-7 relative min-h-[300px] h-[320px] sm:h-[380px] lg:h-auto rounded-3xl overflow-hidden border border-white/15 bg-[#e8eadb] shadow-xl"
       >
         <GoogleMap
           mapId="DEMO_MAP_ID"
@@ -447,7 +447,7 @@ export const PeruTeaMapsSection: React.FC = () => {
       id="mapa-huayopata"
       data-scroll-section="mapa-huayopata"
       aria-labelledby="mapa-heading"
-      className="bg-[#174B14] text-white py-12 md:py-16 px-6 md:px-10 overflow-hidden"
+      className="bg-[#174B14] text-white py-10 sm:py-12 md:py-16 px-4 sm:px-6 md:px-10 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto">
         <SlideReveal
@@ -528,7 +528,7 @@ export const PeruTeaMapsSection: React.FC = () => {
 
             <SlideReveal
               direction="right"
-              className="lg:col-span-7 min-h-[380px] h-[420px] lg:h-auto rounded-3xl border border-white/15 bg-[#10360E] overflow-hidden shadow-xl"
+              className="lg:col-span-7 min-h-[300px] h-[320px] sm:h-[380px] lg:h-auto rounded-3xl border border-white/15 bg-[#10360E] overflow-hidden shadow-xl"
             >
               <iframe
                 title="Mapa de ubicación Fábrica de Té MAR – PRODENPEX en Huayopata, Cusco"

@@ -117,12 +117,12 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
       id="blog"
       data-scroll-section="blog"
       aria-labelledby="blog-heading"
-      className="bg-[#FAF7EB] text-[#174B14] py-12 md:py-16 px-6 md:px-10 overflow-hidden"
+      className="bg-[#FAF7EB] text-[#174B14] py-10 sm:py-12 md:py-16 px-4 sm:px-6 md:px-10 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto">
         <SlideReveal
           direction="left"
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 sm:mb-8"
         >
           <div>
             <p className="text-xs sm:text-[13px] font-bold uppercase tracking-widest text-[#246E12]">
@@ -139,7 +139,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
           </div>
 
           <div
-            className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-white border border-[#174B14]/12 self-start lg:self-auto shadow-xs"
+            className="grid grid-cols-2 sm:inline-flex items-center gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-white border border-[#174B14]/12 w-full sm:w-auto shadow-xs"
             role="tablist"
             aria-label="Filtrar artículos por categoría"
           >
@@ -152,7 +152,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveCategory(cat)}
-                  className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`min-h-[44px] px-3 sm:px-4 py-2 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                     isSelected
                       ? 'bg-[#174B14] text-[#EAC100] shadow-sm'
                       : 'bg-transparent text-[#174B14] hover:bg-[#174B14]/8'
@@ -270,7 +270,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
             exit={{opacity: 0}}
             transition={{duration: 0.18}}
             onClick={handleCloseArticle}
-            className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 md:p-6 overflow-y-auto"
+            className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto"
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-article-title"

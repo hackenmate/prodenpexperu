@@ -135,12 +135,12 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
       id="productos"
       data-scroll-section="productos"
       aria-labelledby="catalogo-heading"
-      className="bg-[#FAF7EB] text-[#174B14] py-12 md:py-16 px-6 md:px-10 overflow-hidden"
+      className="bg-[#FAF7EB] text-[#174B14] py-10 sm:py-12 md:py-16 px-4 sm:px-6 md:px-10 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto">
         <SlideReveal
           direction="left"
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 sm:mb-8"
         >
           <div>
             <p className="text-xs sm:text-[13px] font-bold uppercase tracking-widest text-[#246E12]">
@@ -164,19 +164,19 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
         {/* Softened Rounded Showcase Container */}
         <SlideReveal
           direction="up"
-          className="bg-white rounded-3xl border border-[#174B14]/12 p-5 sm:p-8 shadow-sm"
+          className="bg-white rounded-3xl border border-[#174B14]/12 p-4 sm:p-8 shadow-sm"
         >
           <div
             id={`linea-${currentLineMeta.slug}`}
-            className="pb-8 border-b border-[#174B14]/10 space-y-6"
+            className="pb-6 sm:pb-8 border-b border-[#174B14]/10 space-y-5 sm:space-y-6"
           >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
               <p className="text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
                 {currentLineMeta.numberLabel}
               </p>
 
               <div
-                className="flex flex-wrap gap-1.5 p-1.5 rounded-full bg-[#FAF7EB] border border-[#174B14]/12 self-start shrink-0"
+                className="grid grid-cols-2 sm:inline-flex gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-[#FAF7EB] border border-[#174B14]/12 w-full sm:w-auto shrink-0"
                 role="tablist"
                 aria-label="Seleccionar línea de té a granel"
               >
@@ -191,7 +191,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                       aria-controls={`panel-${line.id}`}
                       aria-selected={isSelected}
                       onClick={() => handleSelectLine(line.id)}
-                      className={`min-h-[44px] px-5 py-2 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`min-h-[44px] px-3 sm:px-5 py-2 rounded-xl sm:rounded-full text-[11px] sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                         isSelected
                           ? 'bg-[#174B14] text-[#EAC100] shadow-sm'
                           : 'bg-transparent text-[#174B14] hover:bg-[#174B14]/10'
@@ -204,7 +204,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10 pt-1">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 sm:gap-8 lg:gap-10 pt-1">
               <div className="lg:col-span-6">
                 <h3 className="font-display text-3xl md:text-4xl font-extrabold uppercase text-[#174B14]">
                   {currentLineMeta.name}
@@ -214,9 +214,9 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                 </p>
               </div>
 
-              <div className="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-6 max-w-xl lg:max-w-none w-full">
-                <figure className="rounded-2xl border border-[#174B14]/12 bg-white p-5 sm:p-6 flex flex-col items-center text-center shadow-sm">
-                  <div className="w-full aspect-square max-w-[180px] sm:max-w-[215px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
+              <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-6 max-w-xl lg:max-w-none w-full">
+                <figure className="rounded-2xl border border-[#174B14]/12 bg-white p-3 sm:p-6 flex flex-col items-center text-center shadow-sm">
+                  <div className="w-full aspect-square max-w-[125px] sm:max-w-[215px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
                     <img
                       src={assetUrl(
                         activeLine === 'te-verde'
@@ -235,13 +235,13 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                       className="w-full h-full object-contain mix-blend-multiply"
                     />
                   </div>
-                  <figcaption className="mt-3.5 text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
+                  <figcaption className="mt-2.5 sm:mt-3.5 text-[11px] sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
                     {activeLine === 'te-verde' ? 'Taza de té verde' : 'Taza de té negro'}
                   </figcaption>
                 </figure>
 
-                <figure className="rounded-2xl border border-[#174B14]/12 bg-white p-5 sm:p-6 flex flex-col items-center text-center shadow-sm">
-                  <div className="w-full aspect-square max-w-[180px] sm:max-w-[215px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
+                <figure className="rounded-2xl border border-[#174B14]/12 bg-white p-3 sm:p-6 flex flex-col items-center text-center shadow-sm">
+                  <div className="w-full aspect-square max-w-[125px] sm:max-w-[215px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
                     <img
                       src={assetUrl(
                         activeLine === 'te-verde'
@@ -260,7 +260,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                       className="w-full h-full object-contain mix-blend-multiply"
                     />
                   </div>
-                  <figcaption className="mt-3.5 text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
+                  <figcaption className="mt-2.5 sm:mt-3.5 text-[11px] sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
                     {activeLine === 'te-verde' ? 'Polvo de té verde' : 'Polvo de té negro'}
                   </figcaption>
                 </figure>
@@ -296,24 +296,20 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                     >
                       {!isExpanded ? (
                         <div className="grid grid-cols-1 md:grid-cols-12 items-stretch flex-1">
-                          <div className="md:col-span-5 aspect-square md:aspect-auto md:min-h-[400px] lg:min-h-[430px] w-full overflow-hidden bg-[#174B14]">
+                          <div className="md:col-span-5 aspect-[4/3] md:aspect-auto md:min-h-[380px] lg:min-h-[420px] w-full overflow-hidden bg-[#174B14]">
                             <img
                               src={assetUrl(product.image)}
                               alt={`${product.name} – Marca Té MAR de PRODENPEX`}
-                              width={product.lineId === 'te-verde' ? 1216 : 1200}
-                              height={product.lineId === 'te-verde' ? 1294 : 896}
+                              width={product.lineId === 'te-verde' ? 1448 : 1200}
+                              height={product.lineId === 'te-verde' ? 1086 : 896}
                               loading="lazy"
                               decoding="async"
-                              className={`w-full h-full object-cover ${
-                                product.image.includes('image_fd5004c4')
-                                  ? 'object-[center_18%]'
-                                  : 'object-center'
-                              }`}
+                              className="w-full h-full object-cover object-center"
                               referrerPolicy="no-referrer"
                             />
                           </div>
 
-                          <div className="md:col-span-7 p-6 md:p-8 flex flex-col justify-between space-y-5">
+                          <div className="md:col-span-7 p-4 sm:p-6 md:p-8 flex flex-col justify-between space-y-5">
                             <div className="space-y-3">
                               <p className="text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
                                 {product.availabilityLabel}
@@ -393,7 +389,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             exit={{opacity: 0}}
             transition={{duration: 0.18}}
             onClick={() => setSelectedProduct(null)}
-            className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 md:p-6 overflow-y-auto"
+            className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto"
             role="dialog"
             aria-modal="true"
             aria-labelledby="product-modal-title"
@@ -405,9 +401,9 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
               exit={prefersReducedMotion ? undefined : {opacity: 0, scale: 0.97, y: 8}}
               transition={{duration: 0.2, ease: SLIDE_EASE}}
               onClick={(e) => e.stopPropagation()}
-              className="bg-[#FAF7EB] text-[#174B14] max-w-3xl w-full rounded-3xl overflow-hidden border border-[#174B14]/20 shadow-2xl"
+              className="bg-[#FAF7EB] text-[#174B14] max-w-3xl w-full max-h-[90svh] rounded-3xl overflow-y-auto border border-[#174B14]/20 shadow-2xl"
             >
-              <div className="bg-[#174B14] text-white px-6 py-4 flex items-center justify-between gap-4">
+              <div className="sticky top-0 z-10 bg-[#174B14] text-white px-5 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-4">
                 <span className="text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#EAC100]">
                   {selectedProduct.availabilityLabel}
                 </span>
@@ -422,23 +418,19 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-12">
-                <div className="md:col-span-5 aspect-square md:aspect-auto bg-[#174B14]">
+                <div className="md:col-span-5 aspect-[4/3] md:aspect-auto bg-[#174B14]">
                   <img
                     src={assetUrl(selectedProduct.image)}
                     alt={selectedProduct.name}
-                    width={selectedProduct.lineId === 'te-verde' ? 1216 : 1200}
-                    height={selectedProduct.lineId === 'te-verde' ? 1294 : 896}
+                    width={selectedProduct.lineId === 'te-verde' ? 1448 : 1200}
+                    height={selectedProduct.lineId === 'te-verde' ? 1086 : 896}
                     decoding="async"
-                    className={`w-full h-full object-cover ${
-                      selectedProduct.image.includes('image_fd5004c4')
-                        ? 'object-[center_18%]'
-                        : 'object-center'
-                    }`}
+                    className="w-full h-full object-cover object-center"
                     referrerPolicy="no-referrer"
                   />
                 </div>
 
-                <div className="md:col-span-7 p-6 md:p-8 space-y-5">
+                <div className="md:col-span-7 p-5 sm:p-6 md:p-8 space-y-5">
                   <h3
                     id="product-modal-title"
                     className="font-display text-3xl font-extrabold uppercase text-[#174B14]"
