@@ -21,6 +21,7 @@ import {SLIDE_EASE, SlideReveal} from './MotionPrimitives';
 
 interface SharePageProps {
   onSelectRoute: (path: string, sectionId: string) => void;
+  onOpenLogoZoom: () => void;
 }
 
 const SHARE_DESTINATIONS = SEO_ROUTES.filter((r) => r.indexable !== false).map((r) => ({
@@ -33,7 +34,7 @@ const SHARE_DESTINATIONS = SEO_ROUTES.filter((r) => r.indexable !== false).map((
   description: r.description,
 }));
 
-export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
+export const SharePage: React.FC<SharePageProps> = ({onSelectRoute, onOpenLogoZoom}) => {
   const currentOrigin = typeof window !== 'undefined' ? window.location.origin : '';
   const defaultCustomDomain =
     (import.meta.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '') ||
@@ -193,7 +194,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
       </div>
 
       {/* Main Share Workspace */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 py-10 sm:py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 py-10 sm:py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
         {/* Left 7 cols: Link Builder, Direct Channels & Preview */}
         <SlideReveal direction="left" className="lg:col-span-7 space-y-6">
           {/* 1. Domain / Base URL Selector + Destination Selector */}
@@ -395,13 +396,21 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
             </p>
             <div className="rounded-2xl border border-[#174B14]/15 bg-[#FAF7EB]/60 overflow-hidden grid grid-cols-1 sm:grid-cols-12">
               <div className="sm:col-span-4 bg-[#174B14] flex items-center justify-center p-4">
-                <img
-                  src={assetUrl('/assets/optimized/prodenpex-logo.webp')}
-                  alt="Vista previa PRODENPEX"
-                  width={512}
-                  height={512}
-                  className="w-28 h-28 rounded-2xl object-cover border border-[#EAC100]/40"
-                />
+                <button
+                  type="button"
+                  onClick={onOpenLogoZoom}
+                  aria-label="Ampliar logo oficial Té MAR PRODENPEX"
+                  className="w-28 h-28 rounded-2xl overflow-hidden border border-[#EAC100]/40 hover:scale-105 transition-transform duration-200 cursor-zoom-in"
+                >
+                  <img
+                    src={assetUrl(COMPANY_CONFIG.logo.src)}
+                    alt={COMPANY_CONFIG.logo.alt}
+                    width={512}
+                    height={512}
+                    className="w-full h-full object-cover"
+                    referrerPolicy="no-referrer"
+                  />
+                </button>
               </div>
               <div className="sm:col-span-8 p-4 flex flex-col justify-center">
                 <p className="text-xs break-all text-[#174B14]/60 truncate">{shareUrl}</p>
@@ -416,7 +425,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
           </div>
         </SlideReveal>
 
-        <SlideReveal direction="right" delay={0.1} className="lg:col-span-5 bg-white rounded-3xl border border-[#174B14]/12 p-6 md:p-8 space-y-6 shadow-sm">
+        <SlideReveal direction="right" delay={0.1} className="lg:col-span-5 bg-white rounded-3xl border border-[#174B14]/12 p-6 md:p-8 flex flex-col justify-between gap-6 shadow-sm">
           <div className="flex items-center justify-between gap-3 border-b border-[#174B14]/10 pb-4">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
@@ -471,7 +480,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute}) => {
         </SlideReveal>
       </div>
 
-      <SlideReveal direction="up" className="max-w-[1440px] mx-auto px-6 md:px-10 pb-16">
+      <SlideReveal direction="up" className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 pb-16">
         <div className="bg-white rounded-3xl border border-[#174B14]/12 p-6 md:p-8 shadow-sm">
           <h2 className="font-display text-2xl md:text-3xl font-extrabold uppercase text-[#174B14] mb-5">
             DIRECTORIO DE ENLACES DIRECTOS

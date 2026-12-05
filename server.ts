@@ -25,44 +25,7 @@ function getPort(): number {
 }
 
 const PORT = getPort();
-const DATA_DIR = path.resolve(__dirname, 'data');
-const BLOG_FILE = path.join(DATA_DIR, 'blog.json');
 const DEFAULT_CANONICAL_ORIGIN = 'https://prodenpexperu.com';
-
-function ensureDataDir() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, {recursive: true});
-  }
-}
-
-function seedBlog(): BlogArticle[] {
-  return SEED_BLOG_ARTICLES.map((art) => ({
-    ...art,
-    content: [...art.content],
-    seoKeywords: [...art.seoKeywords],
-  }));
-}
-
-function readJsonFile<T>(filePath: string, fallbackFactory: () => T): T {
-  ensureDataDir();
-  if (!fs.existsSync(filePath)) {
-    const initial = fallbackFactory();
-    fs.writeFileSync(filePath, JSON.stringify(initial, null, 2), 'utf-8');
-    return initial;
-  }
-  try {
-    const raw = fs.readFileSync(filePath, 'utf-8');
-    return JSON.parse(raw) as T;
-  } catch {
-    const initial = fallbackFactory();
-    fs.writeFileSync(filePath, JSON.stringify(initial, null, 2), 'utf-8');
-    return initial;
-  }
-}
-
-function getBlogArticles(): BlogArticle[] {
-  return readJsonFile<BlogArticle[]>(BLOG_FILE, seedBlog);
-}
 
 function getSiteUrl(req?: express.Request): string {
   const candidates = [process.env.SITE_URL, process.env.VITE_SITE_URL, process.env.APP_URL];
@@ -124,7 +87,10 @@ function replaceMetaContent(
   return html.replace(reverseRegex, `$1${escaped}$3`);
 }
 
-function injectSeoHtml(templateHtml: string, req: express.Request): {html: string; status: number} {
+function injectSeoHtml(
+  templateHtml: string,
+  req: express.Request
+): {html: string; status: number; xRobotsTag?: string} {
   const cleanPath = req.path === '/' ? '/' : req.path.replace(/\/+$/, '');
   const siteUrl = getSiteUrl(req);
   let html = templateHtml.replaceAll(DEFAULT_CANONICAL_ORIGIN, siteUrl);
@@ -133,7 +99,7 @@ function injectSeoHtml(templateHtml: string, req: express.Request): {html: strin
   let blogArticle: BlogArticle | undefined;
   if (!matchedRoute && cleanPath.startsWith('/blog-beneficios-te-peruano/')) {
     const slug = cleanPath.slice('/blog-beneficios-te-peruano/'.length);
-    blogArticle = getBlogArticles().find((art) => art.slug === slug);
+    blogArticle = SEED_BLOG_ARTICLES.find((art) => art.slug === slug);
   }
 
   if (matchedRoute) {
@@ -152,11 +118,15 @@ function injectSeoHtml(templateHtml: string, req: express.Request): {html: strin
     html = replaceMetaContent(html, 'property', 'og:url', canonicalUrl);
     html = replaceMetaContent(html, 'name', 'twitter:title', matchedRoute.title);
     html = replaceMetaContent(html, 'name', 'twitter:description', matchedRoute.description);
-    return {html, status: 200};
+    return {
+      html,
+      status: 200,
+      xRobotsTag: matchedRoute.indexable === false ? 'noindex, follow' : undefined,
+    };
   }
 
   if (blogArticle) {
-    const title = `${blogArticle.title} | Blog PRODENPEX`;
+    const title = `${blogArticle.title} | Estudios PRODENPEX`;
     const description = blogArticle.excerpt.slice(0, 160);
     const canonicalUrl = `${siteUrl}/blog-beneficios-te-peruano/${blogArticle.slug}`;
     const articleImage = blogArticle.image.startsWith('http')
@@ -183,7 +153,7 @@ function injectSeoHtml(templateHtml: string, req: express.Request): {html: strin
   html = html.replace(/<title>[\s\S]*?<\/title>/i, '<title>Página no encontrada (404) | PRODENPEX</title>');
   html = replaceMetaContent(html, 'name', 'robots', 'noindex, nofollow');
   html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>\s*/i, '');
-  return {html, status: 404};
+  return {html, status: 404, xRobotsTag: 'noindex, nofollow'};
 }
 
 async function startServer() {
@@ -202,12 +172,6 @@ async function startServer() {
     res.json({apiKey});
   });
 
-  // Blog endpoint
-  app.get('/api/blog', (_req, res) => {
-    const articles = getBlogArticles();
-    res.json({articles});
-  });
-
   // Dynamic robots.txt using centralized SITE_URL
   app.get('/robots.txt', (req, res) => {
     const siteUrl = getSiteUrl(req);
@@ -222,24 +186,15 @@ async function startServer() {
     res.set('Content-Type', 'text/plain; charset=utf-8').send(body);
   });
 
-  // Dynamic sitemap.xml with absolute URLs for all routes + blog articles
+  // Dynamic sitemap.xml synchronized with indexable SEO_ROUTES
   app.get('/sitemap.xml', (req, res) => {
     const siteUrl = getSiteUrl(req);
-    const articles = getBlogArticles();
-
-    const staticUrls = SEO_ROUTES.filter((route) => route.indexable !== false).map((route) => ({
+    const allUrls = SEO_ROUTES.filter((route) => route.indexable !== false).map((route) => ({
       loc: `${siteUrl}${route.path}`,
       changefreq: route.changefreq,
       priority: route.priority,
     }));
 
-    const articleUrls = articles.map((art) => ({
-      loc: `${siteUrl}/blog-beneficios-te-peruano/${art.slug}`,
-      changefreq: 'monthly',
-      priority: '0.75',
-    }));
-
-    const allUrls = [...staticUrls, ...articleUrls];
     const xml = [
       '<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -291,7 +246,8 @@ async function startServer() {
         const templatePath = path.resolve(__dirname, 'index.html');
         const rawTemplate = fs.readFileSync(templatePath, 'utf-8');
         const transformed = await vite.transformIndexHtml(req.originalUrl, rawTemplate);
-        const {html, status} = injectSeoHtml(transformed, req);
+        const {html, status, xRobotsTag} = injectSeoHtml(transformed, req);
+        if (xRobotsTag) res.set('X-Robots-Tag', xRobotsTag);
         res.status(status).set({'Content-Type': 'text/html; charset=utf-8'}).end(html);
       } catch (err) {
         vite.ssrFixStacktrace(err as Error);
@@ -317,7 +273,8 @@ async function startServer() {
       if (req.path.startsWith('/api/') || path.extname(req.path)) {
         return res.status(404).type('text/plain').send('Not Found');
       }
-      const {html, status} = injectSeoHtml(cachedTemplate, req);
+      const {html, status, xRobotsTag} = injectSeoHtml(cachedTemplate, req);
+      if (xRobotsTag) res.set('X-Robots-Tag', xRobotsTag);
       res.status(status).set({'Content-Type': 'text/html; charset=utf-8'}).end(html);
     });
   }

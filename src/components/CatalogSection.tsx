@@ -14,38 +14,28 @@ interface CatalogSectionProps {
 
 const ProductSpecsBody: React.FC<{
   product: HistoricalProduct;
-  tone: 'dark' | 'light';
-}> = ({product, tone}) => {
-  const isDark = tone === 'dark';
-  const dividerClass = isDark ? 'pt-3 border-t border-white/20' : 'pt-3 border-t border-[#174B14]/12';
-  const headingClass = isDark
-    ? 'text-xs font-bold uppercase tracking-wider text-[#EAC100]'
-    : 'text-xs font-bold uppercase tracking-wider text-[#246E12]';
-  const bodyClass = isDark ? 'text-base text-white/95 leading-relaxed' : 'text-base text-[#174B14] leading-relaxed';
-  const listClass = isDark
-    ? 'mt-1.5 space-y-1.5 text-base text-white/90 list-disc list-inside'
-    : 'mt-1.5 space-y-1.5 text-base text-[#174B14]/90 list-disc list-inside';
-  const noteClass = isDark ? 'text-sm text-white/85 mt-1' : 'text-sm text-[#174B14]/85 mt-1';
-
+}> = ({product}) => {
   return (
     <div className="space-y-4">
-      <p className={bodyClass}>{product.description}</p>
+      <p className="text-base text-[#174B14] leading-relaxed">{product.description}</p>
 
-      <div className={dividerClass}>
-        <p className={headingClass}>Características técnicas</p>
-        <ul className={listClass}>
+      <div className="pt-3 border-t border-[#174B14]/12">
+        <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+          Características técnicas
+        </p>
+        <ul className="mt-1.5 space-y-1.5 text-base text-[#174B14]/90 list-disc list-inside">
           {product.characteristics.map((c, cIdx) => (
             <li key={cIdx}>{c}</li>
           ))}
         </ul>
       </div>
 
-      <div className={dividerClass}>
-        <p className={headingClass}>Presentación comercial</p>
-        <p className={isDark ? 'text-base text-white mt-1' : 'text-base text-[#174B14] mt-1'}>
-          {product.presentations.join(' · ')}
+      <div className="pt-3 border-t border-[#174B14]/12">
+        <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+          Presentación comercial
         </p>
-        <p className={noteClass}>{product.commercialInfo}</p>
+        <p className="text-base text-[#174B14] mt-1">{product.presentations.join(' · ')}</p>
+        <p className="text-sm text-[#174B14]/85 mt-1">{product.commercialInfo}</p>
       </div>
     </div>
   );
@@ -57,7 +47,6 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
 }) => {
   const prefersReducedMotion = useReducedMotion();
   const [selectedProduct, setSelectedProduct] = useState<HistoricalProduct | null>(null);
-  const [expandedProductIds, setExpandedProductIds] = useState<Record<string, boolean>>({});
   const modalRef = useRef<HTMLDivElement | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
 
@@ -126,21 +115,17 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
     }
   };
 
-  const toggleProductFicha = (productId: string) => {
-    setExpandedProductIds((prev) => ({...prev, [productId]: !prev[productId]}));
-  };
-
   return (
     <section
       id="productos"
       data-scroll-section="productos"
       aria-labelledby="catalogo-heading"
-      className="bg-[#FAF7EB] text-[#174B14] py-10 sm:py-12 md:py-16 px-4 sm:px-6 md:px-10 overflow-hidden"
+      className="bg-[#FAF7EB] text-[#174B14] py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-10 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto">
         <SlideReveal
           direction="left"
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 sm:mb-8"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 sm:mb-10"
         >
           <div>
             <p className="text-xs sm:text-[13px] font-bold uppercase tracking-widest text-[#246E12]">
@@ -164,11 +149,11 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
         {/* Softened Rounded Showcase Container */}
         <SlideReveal
           direction="up"
-          className="bg-white rounded-3xl border border-[#174B14]/12 p-4 sm:p-8 shadow-sm"
+          className="bg-white rounded-3xl border border-[#174B14]/12 p-5 sm:p-8 shadow-sm"
         >
           <div
             id={`linea-${currentLineMeta.slug}`}
-            className="pb-6 sm:pb-8 border-b border-[#174B14]/10 space-y-5 sm:space-y-6"
+            className="pb-6 sm:pb-8 border-b border-[#174B14]/10 space-y-6"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
               <p className="text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
@@ -191,7 +176,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                       aria-controls={`panel-${line.id}`}
                       aria-selected={isSelected}
                       onClick={() => handleSelectLine(line.id)}
-                      className={`min-h-[44px] px-3 sm:px-5 py-2 rounded-xl sm:rounded-full text-[11px] sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`min-h-[44px] px-4 sm:px-6 py-2 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                         isSelected
                           ? 'bg-[#174B14] text-[#EAC100] shadow-sm'
                           : 'bg-transparent text-[#174B14] hover:bg-[#174B14]/10'
@@ -204,8 +189,8 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 sm:gap-8 lg:gap-10 pt-1">
-              <div className="lg:col-span-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-6 sm:gap-8 lg:gap-10 pt-1">
+              <div className="lg:col-span-6 flex flex-col justify-center">
                 <h3 className="font-display text-3xl md:text-4xl font-extrabold uppercase text-[#174B14]">
                   {currentLineMeta.name}
                 </h3>
@@ -214,9 +199,9 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                 </p>
               </div>
 
-              <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-6 max-w-xl lg:max-w-none w-full">
-                <figure className="rounded-2xl border border-[#174B14]/12 bg-white p-3 sm:p-6 flex flex-col items-center text-center shadow-sm">
-                  <div className="w-full aspect-square max-w-[125px] sm:max-w-[215px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
+              <div className="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-6 items-stretch w-full">
+                <figure className="h-full rounded-2xl border border-[#174B14]/12 bg-white p-4 sm:p-6 flex flex-col items-center justify-between text-center shadow-sm">
+                  <div className="w-full aspect-square max-w-[135px] sm:max-w-[190px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
                     <img
                       src={assetUrl(
                         activeLine === 'te-verde'
@@ -235,13 +220,13 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                       className="w-full h-full object-contain mix-blend-multiply"
                     />
                   </div>
-                  <figcaption className="mt-2.5 sm:mt-3.5 text-[11px] sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
+                  <figcaption className="mt-3 text-[11px] sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
                     {activeLine === 'te-verde' ? 'Taza de té verde' : 'Taza de té negro'}
                   </figcaption>
                 </figure>
 
-                <figure className="rounded-2xl border border-[#174B14]/12 bg-white p-3 sm:p-6 flex flex-col items-center text-center shadow-sm">
-                  <div className="w-full aspect-square max-w-[125px] sm:max-w-[215px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
+                <figure className="h-full rounded-2xl border border-[#174B14]/12 bg-white p-4 sm:p-6 flex flex-col items-center justify-between text-center shadow-sm">
+                  <div className="w-full aspect-square max-w-[135px] sm:max-w-[190px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
                     <img
                       src={assetUrl(
                         activeLine === 'te-verde'
@@ -260,7 +245,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                       className="w-full h-full object-contain mix-blend-multiply"
                     />
                   </div>
-                  <figcaption className="mt-2.5 sm:mt-3.5 text-[11px] sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
+                  <figcaption className="mt-3 text-[11px] sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
                     {activeLine === 'te-verde' ? 'Polvo de té verde' : 'Polvo de té negro'}
                   </figcaption>
                 </figure>
@@ -272,7 +257,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             role="tabpanel"
             id={`panel-${currentLineMeta.id}`}
             aria-labelledby={`tab-${currentLineMeta.id}`}
-            className="mt-6 min-h-[360px]"
+            className="mt-6 sm:mt-8 min-h-[360px]"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -282,98 +267,67 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                 exit={prefersReducedMotion ? undefined : {opacity: 0}}
                 transition={{duration: 0.16, ease: SLIDE_EASE}}
               >
-                {lineProducts.map((product) => {
-                  const isExpanded = Boolean(expandedProductIds[product.id]);
+                {lineProducts.map((product) => (
+                  <article
+                    key={product.id}
+                    className="rounded-2xl border border-[#174B14]/12 bg-[#FAF7EB]/65 text-[#174B14] overflow-hidden min-h-[340px] flex flex-col justify-between"
+                  >
+                    <div className="grid grid-cols-1 md:grid-cols-12 items-stretch flex-1">
+                      <div className="md:col-span-5 aspect-[4/3] md:aspect-auto md:min-h-[380px] lg:min-h-[420px] w-full overflow-hidden bg-[#174B14]">
+                        <img
+                          src={assetUrl(product.image)}
+                          alt={`${product.name} – Marca Té MAR de PRODENPEX`}
+                          width={product.lineId === 'te-verde' ? 1448 : 1200}
+                          height={product.lineId === 'te-verde' ? 1086 : 896}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover object-center"
+                          referrerPolicy="no-referrer"
+                        />
+                      </div>
 
-                  return (
-                    <article
-                      key={product.id}
-                      className={`rounded-2xl border overflow-hidden transition-colors min-h-[340px] flex flex-col justify-between ${
-                        isExpanded
-                          ? 'border-[#174B14] bg-[#174B14] text-white'
-                          : 'border-[#174B14]/12 bg-[#FAF7EB]/65 text-[#174B14]'
-                      }`}
-                    >
-                      {!isExpanded ? (
-                        <div className="grid grid-cols-1 md:grid-cols-12 items-stretch flex-1">
-                          <div className="md:col-span-5 aspect-[4/3] md:aspect-auto md:min-h-[380px] lg:min-h-[420px] w-full overflow-hidden bg-[#174B14]">
-                            <img
-                              src={assetUrl(product.image)}
-                              alt={`${product.name} – Marca Té MAR de PRODENPEX`}
-                              width={product.lineId === 'te-verde' ? 1448 : 1200}
-                              height={product.lineId === 'te-verde' ? 1086 : 896}
-                              loading="lazy"
-                              decoding="async"
-                              className="w-full h-full object-cover object-center"
-                              referrerPolicy="no-referrer"
-                            />
-                          </div>
+                      <div className="md:col-span-7 p-5 sm:p-6 md:p-8 flex flex-col justify-between gap-6">
+                        <div className="space-y-3">
+                          <p className="text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
+                            {product.availabilityLabel}
+                          </p>
+                          <h4 className="font-display text-3xl md:text-4xl font-extrabold uppercase text-[#174B14] leading-tight">
+                            {product.name}
+                          </h4>
+                          <p className="text-base text-[#174B14]/90 leading-relaxed max-w-xl">
+                            {product.description}
+                          </p>
 
-                          <div className="md:col-span-7 p-4 sm:p-6 md:p-8 flex flex-col justify-between space-y-5">
-                            <div className="space-y-3">
-                              <p className="text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
-                                {product.availabilityLabel}
-                              </p>
-                              <h4 className="font-display text-3xl md:text-4xl font-extrabold uppercase text-[#174B14] leading-tight">
-                                {product.name}
-                              </h4>
-                              <p className="text-base text-[#174B14]/90 leading-relaxed max-w-xl">
-                                {product.description}
-                              </p>
-
-                              <ul className="space-y-2 pt-2">
-                                {product.characteristics.map((feat, i) => (
-                                  <li
-                                    key={i}
-                                    className="flex items-start gap-2.5 text-base text-[#174B14]/90"
-                                  >
-                                    <TeaSprigIcon className="w-5 h-5 text-[#246E12] shrink-0 mt-0.5" />
-                                    <span>{feat}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-
-                            <div className="pt-4 border-t border-[#174B14]/10 flex flex-wrap items-center gap-3">
-                              <button
-                                type="button"
-                                onClick={() => setSelectedProduct(product)}
-                                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-[#174B14]/25 bg-white text-[#174B14] text-xs sm:text-sm font-semibold hover:border-[#174B14] hover:bg-[#174B14]/5 transition-all duration-200 cursor-pointer"
+                          <ul className="space-y-2 pt-2">
+                            {product.characteristics.map((feat, i) => (
+                              <li
+                                key={i}
+                                className="flex items-start gap-2.5 text-base text-[#174B14]/90"
                               >
-                                <Maximize2 className="w-4 h-4" aria-hidden="true" />
-                                <span>Ver ficha completa</span>
-                              </button>
-                            </div>
-                          </div>
+                                <TeaSprigIcon className="w-5 h-5 text-[#246E12] shrink-0 mt-0.5" />
+                                <span>{feat}</span>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
-                      ) : (
-                        <div className="p-6 md:p-8 flex-1 flex flex-col justify-between">
-                          <div className="space-y-4">
-                            <div className="flex items-start justify-between gap-3 pb-3 border-b border-white/20">
-                              <div>
-                                <p className="text-xs font-bold uppercase tracking-wider text-[#EAC100]">
-                                  {product.availabilityLabel}
-                                </p>
-                                <h4 className="font-display text-3xl font-extrabold uppercase text-white mt-1">
-                                  {product.name}
-                                </h4>
-                              </div>
-                              <button
-                                type="button"
-                                onClick={() => toggleProductFicha(product.id)}
-                                aria-label={`Cerrar ficha de ${product.name}`}
-                                className="min-w-[44px] min-h-[44px] rounded-full inline-flex items-center justify-center text-white hover:bg-white/10 hover:text-[#EAC100] cursor-pointer"
-                              >
-                                <X className="w-5 h-5" aria-hidden="true" />
-                              </button>
-                            </div>
-                            <ProductSpecsBody product={product} tone="dark" />
-                          </div>
+
+                        <div className="pt-5 border-t border-[#174B14]/10 flex flex-wrap items-center justify-between gap-4">
+                          <span className="text-xs sm:text-sm font-medium text-[#174B14]/75">
+                            {product.presentations.join(' · ')}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedProduct(product)}
+                            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-[#174B14]/25 bg-white text-[#174B14] text-xs sm:text-sm font-semibold hover:border-[#174B14] hover:bg-[#174B14] hover:text-[#EAC100] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+                          >
+                            <Maximize2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                            <span>Ver ficha completa</span>
+                          </button>
                         </div>
-                      )}
-                    </article>
-                  );
-                })}
+                      </div>
+                    </div>
+                  </article>
+                ))}
               </motion.div>
             </AnimatePresence>
           </div>
@@ -437,7 +391,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                   >
                     {selectedProduct.name}
                   </h3>
-                  <ProductSpecsBody product={selectedProduct} tone="light" />
+                  <ProductSpecsBody product={selectedProduct} />
                 </div>
               </div>
             </motion.div>

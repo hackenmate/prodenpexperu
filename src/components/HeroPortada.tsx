@@ -128,49 +128,53 @@ export const HeroPortada: React.FC = () => {
             className="w-full h-full object-cover object-center [transform:translateZ(0)]"
           />
 
-          {/* Compact video controls kept safely above the desktop bar and inside the 16:9 mobile frame */}
-          <div className="absolute bottom-3 right-3 md:bottom-20 md:right-5 z-20 flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={toggleMute}
-              aria-label={isMuted ? 'Activar audio del video' : 'Silenciar audio del video'}
-              title={isMuted ? 'Activar audio' : 'Silenciar audio'}
-              className="inline-flex items-center justify-center w-9 h-9 md:w-8 md:h-8 rounded-full bg-black/35 md:bg-black/20 border border-white/15 text-white/85 md:text-white/75 opacity-75 md:opacity-30 hover:opacity-95 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
-            >
-              {isMuted ? (
-                <VolumeX className="w-4 h-4 md:w-3.5 md:h-3.5" aria-hidden="true" />
-              ) : (
-                <Volume2 className="w-4 h-4 md:w-3.5 md:h-3.5" aria-hidden="true" />
-              )}
-            </button>
+          {/* Compact video controls aligned with the global right container edge */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-3 md:bottom-[4.5rem] z-20">
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 flex justify-end">
+              <div className="pointer-events-auto flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={toggleMute}
+                  aria-label={isMuted ? 'Activar audio del video' : 'Silenciar audio del video'}
+                  title={isMuted ? 'Activar audio' : 'Silenciar audio'}
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/45 md:bg-black/30 border border-white/20 text-white/90 opacity-85 md:opacity-65 hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
+                >
+                  {isMuted ? (
+                    <VolumeX className="w-4 h-4" aria-hidden="true" />
+                  ) : (
+                    <Volume2 className="w-4 h-4" aria-hidden="true" />
+                  )}
+                </button>
 
-            <button
-              type="button"
-              onClick={togglePlayPause}
-              aria-label={
-                isPlaying
-                  ? 'Pausar video de portada'
-                  : 'Reproducir video de portada'
-              }
-              title={isPlaying ? 'Pausar' : 'Reproducir'}
-              className="inline-flex items-center justify-center w-9 h-9 md:w-8 md:h-8 rounded-full bg-black/35 md:bg-black/20 border border-white/15 text-white/85 md:text-white/75 opacity-75 md:opacity-30 hover:opacity-95 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
-            >
-              {isPlaying ? (
-                <Pause className="w-4 h-4 md:w-3.5 md:h-3.5" aria-hidden="true" />
-              ) : (
-                <Play className="w-4 h-4 md:w-3.5 md:h-3.5" aria-hidden="true" />
-              )}
-            </button>
+                <button
+                  type="button"
+                  onClick={togglePlayPause}
+                  aria-label={
+                    isPlaying
+                      ? 'Pausar video de portada'
+                      : 'Reproducir video de portada'
+                  }
+                  title={isPlaying ? 'Pausar' : 'Reproducir'}
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/45 md:bg-black/30 border border-white/20 text-white/90 opacity-85 md:opacity-65 hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
+                >
+                  {isPlaying ? (
+                    <Pause className="w-4 h-4" aria-hidden="true" />
+                  ) : (
+                    <Play className="w-4 h-4" aria-hidden="true" />
+                  )}
+                </button>
 
-            <button
-              type="button"
-              onClick={handleReplay}
-              aria-label="Repetir video de portada"
-              title="Repetir"
-              className="inline-flex items-center justify-center w-9 h-9 md:w-8 md:h-8 rounded-full bg-black/35 md:bg-black/20 border border-white/15 text-white/85 md:text-white/75 opacity-75 md:opacity-30 hover:opacity-95 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
-            >
-              <RotateCcw className="w-4 h-4 md:w-3.5 md:h-3.5" aria-hidden="true" />
-            </button>
+                <button
+                  type="button"
+                  onClick={handleReplay}
+                  aria-label="Repetir video de portada"
+                  title="Repetir"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/45 md:bg-black/30 border border-white/20 text-white/90 opacity-85 md:opacity-65 hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
+                >
+                  <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -179,9 +183,9 @@ export const HeroPortada: React.FC = () => {
           initial={prefersReducedMotion ? false : {opacity: 0, y: 8}}
           animate={{opacity: 1, y: 0}}
           transition={{duration: 0.35, ease: SLIDE_EASE}}
-          className="relative md:absolute md:inset-x-0 md:bottom-0 z-20 bg-[#10360E] md:bg-black/25 border-t border-white/15 px-4 sm:px-6 md:px-8 lg:px-12 py-4 sm:py-5 md:py-3"
+          className="relative md:absolute md:inset-x-0 md:bottom-0 z-20 bg-[#10360E] md:bg-black/30 border-t border-white/15 px-4 sm:px-6 md:px-10 py-4 sm:py-5 md:py-3.5"
         >
-          <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-8 md:[text-shadow:0_1px_4px_rgba(0,0,0,0.65)]">
+          <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2.5 md:gap-8 md:[text-shadow:0_1px_4px_rgba(0,0,0,0.65)]">
             <h1 id="hero-heading" className="space-y-1 md:space-y-0.5">
               <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#EAC100]">
                 Fábrica de Té en Perú · Huayopata, Cusco

@@ -76,7 +76,7 @@ export const SEO_ROUTES: SeoMetaConfig[] = [
     footerLabel: 'Producción industrial',
     title: 'Producción Industrial de Té en Perú | Fábrica de Té MAR',
     description:
-      'Descubre las 7 etapas productivas de Fábrica de Té MAR – PRODENPEX en Perú: cultivo en jardín, cosecha manual, procesamiento y ensacado a granel.',
+      'Descubre las 6 etapas productivas de Fábrica de Té MAR – PRODENPEX en Perú: cultivo en jardín, cosecha manual, procesamiento y ensacado a granel.',
     changefreq: 'monthly',
     priority: '0.85',
   },
@@ -124,9 +124,9 @@ export const SEO_ROUTES: SeoMetaConfig[] = [
     path: '/certificaciones',
     sectionId: 'certificaciones',
     footerLabel: 'Certificado ISO 9001',
-    title: 'Certificado ISO 9001:2015 e Instituciones | PRODENPEX',
+    title: 'Certificado ISO 9001:2015 | Fábrica de Té MAR – PRODENPEX',
     description:
-      'Certificado ISO 9001:2015 CQ 9143-PE (SMC, IAF, SAS) y respaldo académico de universidades peruanas para PRODENPEX – Fábrica de Té MAR.',
+      'Certificado oficial ISO 9001:2015 emitido por SMC para PRODENPEX – Fábrica de Té MAR en Huayopata, La Convención, Cusco.',
     changefreq: 'monthly',
     priority: '0.8',
   },

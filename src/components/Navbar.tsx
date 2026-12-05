@@ -1,11 +1,13 @@
 import React, {useState} from 'react';
 import {ArrowUpRight, Menu, X} from 'lucide-react';
 import {AnimatePresence, motion} from 'motion/react';
+import {COMPANY_CONFIG} from '../data/companyConfig';
 import {assetUrl, navigateToSeoRoute, withBasePath} from '../seo';
 import {SLIDE_EASE, SlideProgressBar} from './MotionPrimitives';
 
 interface NavbarProps {
   activeSectionId: string;
+  onOpenLogoZoom: () => void;
 }
 
 const NAV_ITEMS = [
@@ -16,7 +18,7 @@ const NAV_ITEMS = [
   {label: 'Estudios', path: '/blog-beneficios-te-peruano', sectionId: 'blog'},
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({activeSectionId}) => {
+export const Navbar: React.FC<NavbarProps> = ({activeSectionId, onOpenLogoZoom}) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNavClick = (
@@ -33,29 +35,38 @@ export const Navbar: React.FC<NavbarProps> = ({activeSectionId}) => {
 
   return (
     <header className="sticky top-0 z-40 bg-[#123E10]/95 backdrop-blur-md border-b border-white/15 text-white shadow-sm">
-      <div className="max-w-[1440px] mx-auto h-16 sm:h-20 px-4 sm:px-6 md:px-10 flex items-center justify-between gap-3 sm:gap-6">
-        <a
-          href={withBasePath('/')}
-          onClick={(e) => handleNavClick(e, '/', 'inicio')}
-          className="flex items-center gap-2.5 sm:gap-3.5 whitespace-nowrap shrink-0 min-h-[44px] rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] group"
-          aria-label="PRODENPEX – Fábrica de Té MAR, Ir al inicio"
-        >
-          <img
-            src={assetUrl('/assets/optimized/prodenpex-logo.webp')}
-            alt="Logo Té MAR PRODENPEX"
-            width={56}
-            height={56}
-            decoding="async"
-            className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl object-contain bg-[#10360E]/60 border border-[#EAC100]/45 shrink-0 transition-transform duration-200 group-hover:scale-105"
-            referrerPolicy="no-referrer"
-          />
-          <span className="font-display text-xl sm:text-2xl md:text-[28px] font-extrabold tracking-wide uppercase text-white whitespace-nowrap">
-            PRODENPEX{' '}
-            <span className="normal-case font-sans text-xs sm:text-base font-semibold tracking-normal text-[#EAC100]">
-              s.a.c.
+      <div className="max-w-[1440px] mx-auto h-16 sm:h-20 px-4 sm:px-6 md:px-10 flex items-center justify-between gap-3 sm:gap-8">
+        <div className="flex items-center gap-2.5 sm:gap-3.5 whitespace-nowrap shrink-0">
+          <button
+            type="button"
+            onClick={onOpenLogoZoom}
+            aria-label="Ampliar logo oficial Té MAR PRODENPEX"
+            className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl overflow-hidden bg-[#10360E]/60 border border-[#EAC100]/45 shrink-0 transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] cursor-zoom-in"
+          >
+            <img
+              src={assetUrl(COMPANY_CONFIG.logo.src)}
+              alt={COMPANY_CONFIG.logo.alt}
+              width={56}
+              height={56}
+              decoding="async"
+              className="w-full h-full object-cover"
+              referrerPolicy="no-referrer"
+            />
+          </button>
+          <a
+            href={withBasePath('/')}
+            onClick={(e) => handleNavClick(e, '/', 'inicio')}
+            className="inline-flex items-center min-h-[44px] rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100]"
+            aria-label="PRODENPEX – Fábrica de Té MAR, Ir al inicio"
+          >
+            <span className="font-display text-xl sm:text-2xl md:text-[28px] font-extrabold tracking-wide uppercase text-white whitespace-nowrap">
+              PRODENPEX{' '}
+              <span className="normal-case font-sans text-xs sm:text-base font-semibold tracking-normal text-[#EAC100]">
+                s.a.c.
+              </span>
             </span>
-          </span>
-        </a>
+          </a>
+        </div>
 
         <nav
           aria-label="Navegación principal"

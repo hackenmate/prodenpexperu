@@ -32,7 +32,7 @@ export const SEED_BLOG_ARTICLES: BlogArticle[] = [
     author: 'Equipo Editorial PRODENPEX',
     publishedAt: 'Artículo técnico',
     readMinutes: 4,
-    image: '/assets/optimized/peru_black_tea_huayopata.webp',
+    image: '/assets/aistudio/image_25299e3e.png',
     seoKeywords: ['té negro peruano', 'fabricante de té peruano', 'PRODENPEX', 'Té MAR'],
   },
   {
@@ -49,7 +49,7 @@ export const SEED_BLOG_ARTICLES: BlogArticle[] = [
     author: 'Equipo Editorial PRODENPEX',
     publishedAt: 'Artículo de origen',
     readMinutes: 5,
-    image: '/assets/aistudio/image_66493ee5.png',
+    image: '/assets/aistudio/image_8c7424f7.png',
     seoKeywords: ['té de Huayopata', 'productores de té en Cusco', 'PRODENPEX'],
   },
 ];

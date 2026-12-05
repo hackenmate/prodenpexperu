@@ -37,7 +37,7 @@ const HUAYOPATA_PRESETS = [
     label: 'Prodenpexperu · Fábrica de Té MAR',
     role: 'Sector Yanayaco Chico s/n, distrito de Huayopata, La Convención, Cusco',
     placeId: COMPANY_CONFIG.location.googleMapsPlaceId,
-    query: 'Prodenpexperu, Sector Yanayaco chico S/N, Huayopata, Cusco, Perú',
+    query: 'Prodenpexperu, Sector Yanayaco Chico s/n, Huayopata, Cusco, Perú',
     fallbackQuery: 'Sector Yanayaco Chico, Huayopata, La Convención, Cusco, Perú',
   },
   {
@@ -59,7 +59,9 @@ const CUSCO_VIEWPORT_CENTER: LatLngLiteral = {
   lng: COMPANY_CONFIG.location.googleMapsCoords.lng,
 };
 
-const EMBED_MAP_URL = `https://maps.google.com/maps?q=${COMPANY_CONFIG.location.googleMapsCoords.lat},${COMPANY_CONFIG.location.googleMapsCoords.lng}&hl=es&z=16&output=embed`;
+const EMBED_MAP_URL = `https://maps.google.com/maps?q=${COMPANY_CONFIG.location.googleMapsCoords.lat},${COMPANY_CONFIG.location.googleMapsCoords.lng}+(${encodeURIComponent(
+  COMPANY_CONFIG.location.placeName
+)})&ll=${COMPANY_CONFIG.location.googleMapsCoords.lat},${COMPANY_CONFIG.location.googleMapsCoords.lng}&hl=es&z=16&output=embed`;
 
 const InteractiveHuayopataMap: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
@@ -207,10 +209,10 @@ const InteractiveHuayopataMap: React.FC = () => {
       : selectedNode?.googleMapsURI || COMPANY_CONFIG.location.googleMapsUrl;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
       <SlideReveal
         direction="left"
-        className="lg:col-span-5 flex flex-col justify-between bg-[#FAF7EB] text-[#174B14] p-6 md:p-7 rounded-3xl border border-[#174B14]/10 shadow-xl"
+        className="lg:col-span-5 flex flex-col justify-between bg-[#FAF7EB] text-[#174B14] p-6 sm:p-8 rounded-3xl border border-[#174B14]/10 shadow-xl"
       >
         <div>
           <p className="text-xs sm:text-[13px] font-bold tracking-widest uppercase text-[#246E12]">
@@ -325,14 +327,14 @@ const InteractiveHuayopataMap: React.FC = () => {
               </div>
             )}
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
               <a
                 href={COMPANY_CONFIG.location.googleMapsDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#EAC100] text-[#174B14] text-xs sm:text-sm font-bold uppercase tracking-wider shadow-sm hover:bg-[#f6cf1a] hover:-translate-y-0.5 transition-all whitespace-nowrap"
+                className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-[#EAC100] text-[#174B14] text-xs sm:text-sm font-bold uppercase tracking-wider shadow-sm hover:bg-[#f6cf1a] hover:-translate-y-0.5 transition-all whitespace-nowrap"
               >
-                <Navigation className="w-4 h-4" aria-hidden="true" />
+                <Navigation className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Cómo llegar</span>
               </a>
 
@@ -340,10 +342,10 @@ const InteractiveHuayopataMap: React.FC = () => {
                 href={directPlantHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-[#174B14] text-white text-xs sm:text-sm font-semibold hover:bg-[#246E12] transition-all whitespace-nowrap"
+                className="w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-full bg-[#174B14] text-white text-xs sm:text-sm font-semibold hover:bg-[#246E12] transition-all whitespace-nowrap"
               >
                 <span>Ver en Google Maps</span>
-                <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
               </a>
             </div>
           </motion.div>
@@ -352,7 +354,7 @@ const InteractiveHuayopataMap: React.FC = () => {
 
       <SlideReveal
         direction="right"
-        className="lg:col-span-7 relative min-h-[300px] h-[320px] sm:h-[380px] lg:h-auto rounded-3xl overflow-hidden border border-white/15 bg-[#e8eadb] shadow-xl"
+        className="lg:col-span-7 relative min-h-[340px] sm:min-h-[420px] lg:min-h-[560px] lg:h-auto rounded-3xl overflow-hidden border border-white/15 bg-[#e8eadb] shadow-xl"
       >
         <GoogleMap
           mapId="DEMO_MAP_ID"
@@ -447,7 +449,7 @@ export const PeruTeaMapsSection: React.FC = () => {
       id="mapa-huayopata"
       data-scroll-section="mapa-huayopata"
       aria-labelledby="mapa-heading"
-      className="bg-[#174B14] text-white py-10 sm:py-12 md:py-16 px-4 sm:px-6 md:px-10 overflow-hidden"
+      className="bg-[#174B14] text-white py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-10 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto">
         <SlideReveal
@@ -481,10 +483,10 @@ export const PeruTeaMapsSection: React.FC = () => {
             <InteractiveHuayopataMap />
           </APIProvider>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
             <SlideReveal
               direction="left"
-              className="lg:col-span-5 bg-[#FAF7EB] text-[#174B14] p-6 md:p-8 rounded-3xl flex flex-col justify-between gap-6 shadow-xl"
+              className="lg:col-span-5 bg-[#FAF7EB] text-[#174B14] p-6 sm:p-8 rounded-3xl flex flex-col justify-between gap-6 shadow-xl"
             >
               <div className="space-y-3">
                 <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-bold uppercase tracking-widest text-[#246E12]">
@@ -503,14 +505,14 @@ export const PeruTeaMapsSection: React.FC = () => {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-[#174B14]/12 flex flex-wrap gap-3">
+              <div className="pt-5 border-t border-[#174B14]/12 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
                 <a
                   href={COMPANY_CONFIG.location.googleMapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#EAC100] text-[#174B14] text-xs sm:text-sm font-bold uppercase tracking-wider shadow-sm hover:bg-[#f6cf1a] hover:-translate-y-0.5 transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-[#EAC100] text-[#174B14] text-xs sm:text-sm font-bold uppercase tracking-wider shadow-sm hover:bg-[#f6cf1a] hover:-translate-y-0.5 transition-all whitespace-nowrap"
                 >
-                  <Navigation className="w-4 h-4" aria-hidden="true" />
+                  <Navigation className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>Cómo llegar</span>
                 </a>
 
@@ -518,17 +520,17 @@ export const PeruTeaMapsSection: React.FC = () => {
                   href={COMPANY_CONFIG.location.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#174B14] text-white text-xs sm:text-sm font-semibold hover:bg-[#246E12] transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-[#174B14] text-white text-xs sm:text-sm font-semibold hover:bg-[#246E12] transition-all whitespace-nowrap"
                 >
-                  <span>Abrir en Google Maps</span>
-                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                  <span>Abrir en Maps</span>
+                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </a>
               </div>
             </SlideReveal>
 
             <SlideReveal
               direction="right"
-              className="lg:col-span-7 min-h-[300px] h-[320px] sm:h-[380px] lg:h-auto rounded-3xl border border-white/15 bg-[#10360E] overflow-hidden shadow-xl"
+              className="lg:col-span-7 min-h-[340px] sm:min-h-[420px] lg:min-h-[540px] lg:h-auto rounded-3xl border border-white/15 bg-[#10360E] overflow-hidden shadow-xl"
             >
               <iframe
                 title="Mapa de ubicación Fábrica de Té MAR – PRODENPEX en Huayopata, Cusco"

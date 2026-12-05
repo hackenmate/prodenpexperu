@@ -13,19 +13,19 @@ import {BlogSection} from './components/BlogSection';
 import {ContactSection} from './components/ContactSection';
 import {CertificationsCarouselSection} from './components/CertificationsCarouselSection';
 import {SharePage} from './components/SharePage';
+import {ImageLightbox} from './components/ImageLightbox';
 import {SLIDE_EASE} from './components/MotionPrimitives';
 import {COMPANY_CONFIG} from './data/companyConfig';
 import {SEED_BLOG_ARTICLES} from './data/blogSeed';
 import {
   assetUrl,
-  isStaticHosting,
   navigateToSeoRoute,
   SEO_ROUTES,
   stripBasePath,
   updateDocumentSeo,
   withBasePath,
 } from './seo';
-import {BlogArticle, TeaLineId} from './types';
+import {TeaLineId} from './types';
 
 const PeruTeaMapsSection = lazy(() =>
   import('./components/PeruTeaMapsSection').then((m) => ({default: m.PeruTeaMapsSection}))
@@ -50,9 +50,9 @@ export default function App() {
   );
   const [activeSectionId, setActiveSectionId] = useState<string>('inicio');
   const [activeTeaLine, setActiveTeaLine] = useState<TeaLineId>('te-verde');
-  const [articles, setArticles] = useState<BlogArticle[]>(SEED_BLOG_ARTICLES);
   const [selectedArticleSlug, setSelectedArticleSlug] = useState<string | null>(null);
   const [quotaExceeded, setQuotaExceeded] = useState(false);
+  const [isLogoZoomed, setIsLogoZoomed] = useState(false);
   const [shouldLoadMap, setShouldLoadMap] = useState<boolean>(() =>
     typeof window !== 'undefined' && window.location.pathname.includes('ubicacion-huayopata')
   );
@@ -78,23 +78,6 @@ export default function App() {
     const onQuota = () => setQuotaExceeded(true);
     window.addEventListener('gmp-quota-exceeded', onQuota);
     return () => window.removeEventListener('gmp-quota-exceeded', onQuota);
-  }, []);
-
-  // Load Blog articles from backend (skip on static hosts like GitHub Pages)
-  useEffect(() => {
-    if (isStaticHosting()) return;
-    fetch('/api/blog')
-      .then((res) => {
-        const ct = res.headers.get('content-type') || '';
-        if (!res.ok || !ct.includes('application/json')) return null;
-        return res.json();
-      })
-      .then((data) => {
-        if (Array.isArray(data?.articles) && data.articles.length > 0) {
-          setArticles(data.articles);
-        }
-      })
-      .catch(() => {});
   }, []);
 
   const [isUnknownRoute, setIsUnknownRoute] = useState(false);
@@ -140,6 +123,11 @@ export default function App() {
         }
       } else {
         setIsUnknownRoute(true);
+        document.title = 'Página no encontrada (404) | PRODENPEX';
+        document
+          .querySelector('meta[name="robots"]')
+          ?.setAttribute('content', 'noindex, nofollow');
+        document.querySelector('link[rel="canonical"]')?.remove();
       }
     };
 
@@ -242,21 +230,26 @@ export default function App() {
     return () => window.cancelAnimationFrame(rafId);
   }, [activePath]);
 
-  // Update SEO metadata once blog articles load if landing directly on an article URL
+  // Update SEO metadata when landing directly on a legacy article slug
   useEffect(() => {
-    if (!selectedArticleSlug || articles.length === 0) return;
-    const found = articles.find((a) => a.slug === selectedArticleSlug);
+    if (!selectedArticleSlug) return;
+    const found = SEED_BLOG_ARTICLES.find((a) => a.slug === selectedArticleSlug);
     if (found) {
       setIsUnknownRoute(false);
       updateDocumentSeo({
-        title: `${found.title} | Blog PRODENPEX`,
+        title: `${found.title} | Estudios PRODENPEX`,
         description: found.excerpt.slice(0, 155),
         path: `/blog-beneficios-te-peruano/${found.slug}`,
       });
     } else {
       setIsUnknownRoute(true);
+      document.title = 'Página no encontrada (404) | PRODENPEX';
+      document
+        .querySelector('meta[name="robots"]')
+        ?.setAttribute('content', 'noindex, nofollow');
+      document.querySelector('link[rel="canonical"]')?.remove();
     }
-  }, [selectedArticleSlug, articles]);
+  }, [selectedArticleSlug]);
 
   const footerRoutes = SEO_ROUTES.filter(
     (r) =>
@@ -286,7 +279,7 @@ export default function App() {
           </div>
         )}
 
-        <Navbar activeSectionId={activeSectionId} />
+        <Navbar activeSectionId={activeSectionId} onOpenLogoZoom={() => setIsLogoZoomed(true)} />
 
         <main className="flex-1">
           {activePath === '/compartir' ? (
@@ -301,6 +294,7 @@ export default function App() {
                   pendingScrollSectionRef.current = sectionId;
                   navigateToSeoRoute(path, sectionId);
                 }}
+                onOpenLogoZoom={() => setIsLogoZoomed(true)}
               />
             </motion.div>
           ) : (
@@ -370,15 +364,15 @@ export default function App() {
 
               {/* 5. ESTUDIOS COMPLEMENTARIOS (#FAF7EB) */}
               <BlogSection
-                articles={articles}
+                articles={SEED_BLOG_ARTICLES}
                 selectedSlug={selectedArticleSlug}
                 onSelectArticle={(art) => setSelectedArticleSlug(art ? art.slug : null)}
               />
 
-              {/* 6. CONTACTO COMERCIAL & ISO 9001:2015 (#174B14) */}
+              {/* 6. CONTACTO COMERCIAL (#174B14) */}
               <ContactSection />
 
-              {/* 7. CERTIFICADO ISO 9001:2015 & INSTITUCIONES — CARRUSEL LENTO (#FAF7EB) */}
+              {/* 7. CERTIFICADO ISO 9001 (#FAF7EB) */}
               <CertificationsCarouselSection />
             </div>
           )}
@@ -391,16 +385,23 @@ export default function App() {
               {/* Left 4 Cols: Brand & Plant */}
               <div className="md:col-span-4 space-y-4">
                 <div className="flex items-center gap-3.5">
-                  <img
-                    src={assetUrl('/assets/optimized/prodenpex-logo.webp')}
-                    alt="Logo PRODENPEX Té MAR"
-                    width={56}
-                    height={56}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-14 h-14 rounded-2xl object-contain bg-[#174B14] border border-[#EAC100]/50 shadow-md shrink-0"
-                    referrerPolicy="no-referrer"
-                  />
+                  <button
+                    type="button"
+                    onClick={() => setIsLogoZoomed(true)}
+                    aria-label="Ampliar logo oficial Té MAR PRODENPEX"
+                    className="w-14 h-14 rounded-2xl overflow-hidden bg-[#174B14] border border-[#EAC100]/50 shadow-md shrink-0 hover:scale-105 transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] cursor-zoom-in"
+                  >
+                    <img
+                      src={assetUrl(COMPANY_CONFIG.logo.src)}
+                      alt={COMPANY_CONFIG.logo.alt}
+                      width={56}
+                      height={56}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                  </button>
                   <div>
                     <p className="font-display text-2xl sm:text-[26px] font-extrabold uppercase tracking-wide leading-none">
                       <span className="text-white">
@@ -452,7 +453,7 @@ export default function App() {
                 <p className="text-xs font-bold uppercase tracking-widest text-[#EAC100]">
                   Acceso directo
                 </p>
-                <div className="flex flex-col sm:flex-row md:flex-col items-stretch sm:items-center md:items-end gap-3 w-full md:w-auto">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-3 w-full md:w-[220px]">
                   {shareRoute && (
                     <a
                       href={withBasePath(shareRoute.path)}
@@ -460,7 +461,7 @@ export default function App() {
                         e.preventDefault();
                         navigateToSeoRoute(shareRoute.path, shareRoute.sectionId);
                       }}
-                      className="inline-flex items-center justify-center md:justify-end gap-2 min-h-[40px] text-xs sm:text-sm font-medium text-white/85 hover:text-[#EAC100] transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-white/25 bg-white/5 hover:border-[#EAC100] hover:text-[#EAC100] text-xs sm:text-sm font-semibold text-white transition-all whitespace-nowrap"
                     >
                       <Share2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>{shareRoute.footerLabel}</span>
@@ -472,10 +473,10 @@ export default function App() {
                       e.preventDefault();
                       navigateToSeoRoute('/', 'inicio');
                     }}
-                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-[#EAC100]/80 bg-white/5 hover:bg-[#EAC100] text-xs sm:text-sm font-bold text-white hover:text-[#174B14] transition-all whitespace-nowrap"
+                    className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-[#EAC100]/80 bg-white/5 hover:bg-[#EAC100] text-xs sm:text-sm font-bold text-white hover:text-[#174B14] transition-all whitespace-nowrap"
                   >
                     <span>Volver al inicio</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -492,6 +493,14 @@ export default function App() {
             </div>
           </div>
         </footer>
+        <ImageLightbox
+          isOpen={isLogoZoomed}
+          src={COMPANY_CONFIG.logo.src}
+          alt={COMPANY_CONFIG.logo.alt}
+          ariaLabel="Logo oficial Té MAR PRODENPEX ampliado"
+          maxWidthClass="max-w-xl"
+          onClose={() => setIsLogoZoomed(false)}
+        />
       </div>
     </MotionConfig>
   );

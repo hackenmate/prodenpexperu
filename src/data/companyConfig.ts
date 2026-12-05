@@ -5,6 +5,10 @@ export const COMPANY_CONFIG = {
   legalName: 'PRODENPEX s.a.c.',
   brandMarkName: 'Té MAR',
   factoryName: 'Fábrica de Té MAR – PRODENPEX',
+  logo: {
+    src: '/assets/aistudio/3994e386-0def-4227-bb41-3a6facf7ede6_40962aac.png',
+    alt: 'Logo oficial Té MAR – PRODENPEX (Green Tea · Black Tea · Red Tea)',
+  },
   activity: 'Procesamiento, fabricación y despacho mayorista a granel en sacos de té verde y té negro peruano.',
   ruc: {
     value: '20400222011',
@@ -94,7 +98,7 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
     description:
       'Las hojas provienen de nuestras plantaciones en Huayopata, La Convención, Cusco, donde nuestros recolectores cosechan selectivamente brotes tiernos bajo sombra arbórea natural.',
     photoSlotLabel: 'Cosecha manual en plantaciones de Huayopata',
-    image: '/assets/aistudio/image_66493ee5.png',
+    image: '/assets/aistudio/image_8c7424f7.png',
     objectPositionClass: 'object-[center_22%]',
   },
   {
@@ -107,7 +111,6 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
     image: '/assets/aistudio/image_bb3fa913.png',
     isPortraitImage: true,
     objectPositionClass: 'object-[center_52%]',
-    centerText: true,
   },
   {
     number: '03',
@@ -120,7 +123,6 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
     videoPoster: '/assets/aistudio/image_15e55fa6.png',
     isPortraitVideo: true,
     videoTitle: 'Enrolladora Doble Acción',
-    centerText: true,
   },
   {
     number: '04',
@@ -162,7 +164,7 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
     description:
       'Clasificación, pesaje y cierre hermético de té verde y té negro exclusivamente en sacos a granel para compradores mayoristas e industria.',
     photoSlotLabel: 'Bodega de ensacado a granel',
-    image: '/assets/aistudio/image_db89056b.png',
+    image: '/assets/aistudio/image_68c80cec.png',
     objectPositionClass: 'object-center',
   },
   {
@@ -172,8 +174,7 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
     description:
       'Lotes trazables de té verde y té negro marca Té MAR preparados en sacos a granel para despacho nacional y exportación directa desde planta.',
     photoSlotLabel: 'Despacho mayorista directo de planta',
-    video: '/assets/optimized/prodenpex-saco-despacho.mp4',
-    videoPoster: '/assets/optimized/prodenpex-saco-despacho-poster.webp',
+    video: '/assets/aistudio/gemini_generated_video_fac4bd16_891d261c.mp4',
     isBrandPlaceholder: true,
   },
 ];

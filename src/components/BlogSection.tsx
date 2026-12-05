@@ -128,9 +128,9 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
       id="blog"
       data-scroll-section="blog"
       aria-labelledby="blog-heading"
-      className="bg-[#FAF7EB] text-[#174B14] py-10 sm:py-12 md:py-16 px-4 sm:px-6 md:px-10 overflow-hidden"
+      className="bg-[#FAF7EB] text-[#174B14] py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-10 overflow-hidden"
     >
-      <div className="max-w-[1440px] mx-auto space-y-6 sm:space-y-8">
+      <div className="max-w-[1440px] mx-auto space-y-8 sm:space-y-10">
         <SlideReveal direction="left" className="max-w-3xl space-y-3">
           <p className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold uppercase tracking-widest text-[#246E12]">
             <FlaskConical className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -149,16 +149,16 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
           </p>
         </SlideReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-          {/* Left 6 Cols: Scientific Poster Image 2 (clickable to zoom) */}
-          <SlideReveal direction="left" className="lg:col-span-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+          {/* Left 6 Cols: Scientific Poster (clickable to zoom) */}
+          <SlideReveal direction="left" className="lg:col-span-6 flex">
             <button
               type="button"
               onClick={() => setZoomedStudy(COMPLEMENTARY_STUDY_DOC)}
               aria-label="Ampliar póster científico sobre potencial antioxidante del té verde de Huayopata"
-              className="group w-full bg-white rounded-3xl border border-[#174B14]/12 p-3 sm:p-5 shadow-md hover:shadow-xl hover:border-[#246E12]/40 transition-all duration-200 text-left cursor-pointer"
+              className="group w-full h-full bg-white rounded-3xl border border-[#174B14]/12 p-5 sm:p-6 shadow-md hover:shadow-xl hover:border-[#246E12]/40 transition-all duration-200 text-left flex flex-col justify-between cursor-zoom-in"
             >
-              <div className="relative overflow-hidden rounded-2xl bg-white">
+              <div className="flex-1 flex items-center justify-center overflow-hidden rounded-2xl bg-white">
                 <img
                   src={assetUrl(COMPLEMENTARY_STUDY_DOC.image)}
                   alt={COMPLEMENTARY_STUDY_DOC.imageAlt}
@@ -169,13 +169,9 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                   referrerPolicy="no-referrer"
                   className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.015]"
                 />
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#174B14]/92 text-[#EAC100] text-xs font-bold uppercase tracking-wider shadow-md absolute bottom-3 right-3">
-                  <ZoomIn className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Ampliar estudio</span>
-                </span>
               </div>
-              <p className="mt-3 text-xs sm:text-sm text-[#174B14]/75 font-medium px-1">
-                Póster científico original — VI Congreso de Ciencias Agrarias (UNMSM · UNALM · UNT). Haz clic para leer en detalle.
+              <p className="mt-5 pt-4 border-t border-[#174B14]/10 text-xs sm:text-sm text-[#174B14]/75 font-medium w-full">
+                Póster científico original — VI Congreso de Ciencias Agrarias (UNMSM · UNALM · UNT). Haz clic en la imagen para ampliar.
               </p>
             </button>
           </SlideReveal>
@@ -183,73 +179,78 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
           {/* Right 6 Cols: Structured Study Findings & Data Table */}
           <SlideReveal
             direction="right"
-            className="lg:col-span-6 bg-white rounded-3xl border border-[#174B14]/12 p-6 sm:p-8 shadow-sm space-y-6"
+            className="lg:col-span-6 bg-white rounded-3xl border border-[#174B14]/12 p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-6"
           >
-            <div className="space-y-2 border-b border-[#174B14]/10 pb-5">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
-                UNMSM · UNALM · UNT · Proyecto N° 014-2016-INIA-PNIA
-              </p>
-              <h3 className="font-display text-2xl sm:text-3xl font-extrabold uppercase leading-tight text-[#174B14] text-balance">
-                Potencial antioxidante y contenido de polifenoles del té verde nacional
-              </h3>
-              <p className="text-sm text-[#174B14]/80 leading-relaxed">
-                Silvia Suárez-Cuna, María E. Villanueva-Espinoza y María E. Rodrigo-Rojas — Instituto de Bioquímica y Nutrición (UNMSM) y Facultad de Zootecnia (UNALM). Muestras de té verde de Huayopata, La Convención, Cusco (colaboración Ing. Cristóbal Mar Sota).
-              </p>
-            </div>
-
-            {/* Table 1 from the Poster */}
-            <div className="space-y-2.5">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
-                Resultados en extractos acuosos al 0.15% (Tabla 1)
-              </p>
-              <div className="overflow-x-auto rounded-2xl border border-[#174B14]/12">
-                <table className="w-full text-left text-sm border-collapse">
-                  <thead className="bg-[#FAF7EB] text-[#174B14] text-xs uppercase tracking-wider">
-                    <tr>
-                      <th scope="col" className="px-4 py-3 font-bold">
-                        Ensayo
-                      </th>
-                      <th scope="col" className="px-4 py-3 font-bold text-right">
-                        T° Caliente (30 min)
-                      </th>
-                      <th scope="col" className="px-4 py-3 font-bold text-right">
-                        T° Frío (24 h)
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#174B14]/10 tabular-nums">
-                    {LAB_RESULTS.map((row) => (
-                      <tr key={row.assay} className="hover:bg-[#FAF7EB]/50 transition-colors">
-                        <td className="px-4 py-3 font-semibold text-[#174B14]">{row.assay}</td>
-                        <td className="px-4 py-3 text-right text-[#174B14]/90">{row.hot}</td>
-                        <td className="px-4 py-3 text-right text-[#174B14]/90">{row.cold}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+            <div className="space-y-6">
+              <div className="space-y-2 border-b border-[#174B14]/10 pb-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+                  UNMSM · UNALM · UNT · Proyecto N° 014-2016-INIA-PNIA
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold uppercase leading-tight text-[#174B14] text-balance">
+                  Potencial antioxidante y contenido de polifenoles del té verde nacional
+                </h3>
+                <p className="text-sm text-[#174B14]/80 leading-relaxed">
+                  Silvia Suárez-Cuna, María E. Villanueva-Espinoza y María E. Rodrigo-Rojas — Instituto de Bioquímica y Nutrición (UNMSM) y Facultad de Zootecnia (UNALM). Muestras de té verde de Huayopata, La Convención, Cusco (colaboración Ing. Cristóbal Mar Sota).
+                </p>
               </div>
-              <p className="text-xs text-[#174B14]/70 leading-relaxed">
-                TAC: Capacidad antioxidante equivalente a Trolox · AE: Ácido gálico · AA: Ácido ascórbico · CG: Catequina.
-              </p>
+
+              {/* Table 1 from the Poster */}
+              <div className="space-y-2.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+                  Resultados en extractos acuosos al 0.15% (Tabla 1)
+                </p>
+                <div className="overflow-x-auto rounded-2xl border border-[#174B14]/12">
+                  <table className="w-full text-left text-sm border-collapse">
+                    <thead className="bg-[#FAF7EB] text-[#174B14] text-xs uppercase tracking-wider">
+                      <tr>
+                        <th scope="col" className="px-4 py-3 font-bold">
+                          Ensayo
+                        </th>
+                        <th scope="col" className="px-4 py-3 font-bold text-right">
+                          T° Caliente (30 min)
+                        </th>
+                        <th scope="col" className="px-4 py-3 font-bold text-right">
+                          T° Frío (24 h)
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#174B14]/10 tabular-nums">
+                      {LAB_RESULTS.map((row) => (
+                        <tr key={row.assay} className="hover:bg-[#FAF7EB]/50 transition-colors">
+                          <td className="px-4 py-3 font-semibold text-[#174B14]">{row.assay}</td>
+                          <td className="px-4 py-3 text-right text-[#174B14]/90">{row.hot}</td>
+                          <td className="px-4 py-3 text-right text-[#174B14]/90">{row.cold}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="text-xs text-[#174B14]/70 leading-relaxed">
+                  TAC: Capacidad antioxidante equivalente a Trolox · AE: Ácido gálico · AA: Ácido ascórbico · CG: Catequina.
+                </p>
+              </div>
+
+              <div className="space-y-2 border-t border-[#174B14]/10 pt-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+                  Conclusión del estudio espectrofotométrico
+                </p>
+                <p className="text-sm sm:text-base text-[#174B14]/90 leading-relaxed">
+                  Los extractos acuosos de té verde de Huayopata obtenidos tanto en infusión caliente como en frío exhiben capacidad antioxidante y contenido equivalente de metabolitos secundarios. El barrido UV-Vis (200–500 nm) coincide con el pico de absorbancia de la catequina (278 nm), confirmando su aporte natural de polifenoles y flavonoides.
+                </p>
+              </div>
             </div>
 
-            <div className="space-y-2 border-t border-[#174B14]/10 pt-5">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
-                Conclusión del estudio espectrofotométrico
-              </p>
-              <p className="text-sm sm:text-base text-[#174B14]/90 leading-relaxed">
-                Los extractos acuosos de té verde de Huayopata obtenidos tanto en infusión caliente como en frío exhiben capacidad antioxidante y contenido equivalente de metabolitos secundarios. El barrido UV-Vis (200–500 nm) coincide con el pico de absorbancia de la catequina (278 nm), confirmando su aporte natural de polifenoles y flavonoides.
-              </p>
-            </div>
-
-            <div className="pt-1">
+            <div className="pt-5 border-t border-[#174B14]/10 flex items-center justify-between gap-4">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#246E12]">
+                Documento científico completo
+              </span>
               <button
                 type="button"
                 onClick={() => setZoomedStudy(COMPLEMENTARY_STUDY_DOC)}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-[#174B14] text-[#EAC100] text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-[#246E12] hover:text-white transition-all duration-200 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-[#174B14] text-[#EAC100] text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-[#246E12] hover:text-white transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <ZoomIn className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Ver estudio completo con zoom</span>
+                <span>Ver estudio con zoom</span>
               </button>
             </div>
           </SlideReveal>
