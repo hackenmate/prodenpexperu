@@ -116,14 +116,19 @@ export const ProductionAndOriginSection: React.FC = () => {
   };
 
   const stageVideoRef = useRef<HTMLVideoElement | null>(null);
+  const [isStageVideoPlaying, setIsStageVideoPlaying] = useState(!prefersReducedMotion);
 
   const toggleStageVideo = () => {
     const videoEl = stageVideoRef.current;
     if (!videoEl) return;
     if (videoEl.paused) {
-      videoEl.play().catch(() => {});
+      videoEl
+        .play()
+        .then(() => setIsStageVideoPlaying(true))
+        .catch(() => setIsStageVideoPlaying(false));
     } else {
       videoEl.pause();
+      setIsStageVideoPlaying(false);
     }
   };
 
@@ -131,6 +136,10 @@ export const ProductionAndOriginSection: React.FC = () => {
   const [selectedTeaMode, setSelectedTeaMode] = useState<'te-verde' | 'te-negro'>('te-verde');
   const [showNosotrosFicha, setShowNosotrosFicha] = useState(false);
   const [zoomedOriginImage, setZoomedOriginImage] = useState<{src: string; alt: string; ariaLabel: string} | null>(null);
+
+  useEffect(() => {
+    setIsStageVideoPlaying(!prefersReducedMotion);
+  }, [selectedAreaId, prefersReducedMotion]);
 
   const activeIndex = Math.max(
     0,
@@ -576,7 +585,7 @@ export const ProductionAndOriginSection: React.FC = () => {
 
             <SlideReveal
               direction="right"
-              className="lg:col-span-8 bg-[#FAF7EB] text-[#174B14] rounded-3xl border border-white/15 overflow-hidden shadow-xl flex flex-col lg:h-[640px]"
+              className="lg:col-span-8 bg-[#FAF7EB] text-[#174B14] rounded-3xl border border-white/15 overflow-hidden shadow-xl flex flex-col lg:min-h-[640px]"
             >
               <AnimatePresence mode="wait">
                 {(() => {
@@ -595,32 +604,20 @@ export const ProductionAndOriginSection: React.FC = () => {
                       transition={{duration: 0.2, ease: SLIDE_EASE}}
                       className={
                         isSplitVertical
-                          ? 'grid grid-cols-1 md:grid-cols-12 items-stretch flex-1 h-full'
-                          : 'flex flex-col justify-between flex-1 h-full'
+                          ? 'grid grid-cols-1 md:grid-cols-12 items-stretch flex-1'
+                          : 'flex flex-col justify-between flex-1'
                       }
                     >
                       {/* Media Stage */}
                       <div
                         className={
                           isSplitVertical
-                            ? 'relative md:col-span-6 aspect-[4/5] sm:aspect-[3/4] md:aspect-auto md:h-full w-full overflow-hidden bg-[#10360E]'
-                            : 'relative aspect-[16/9] md:aspect-auto md:h-[340px] lg:h-[360px] w-full overflow-hidden bg-[#10360E] shrink-0'
+                            ? 'relative md:col-span-6 aspect-[4/5] sm:aspect-[3/4] md:aspect-auto md:min-h-[640px] md:h-full w-full overflow-hidden bg-[#10360E]'
+                            : 'relative aspect-video w-full overflow-hidden bg-[#10360E] shrink-0'
                         }
                       >
                         {activeArea.video ? (
-                          <div
-                            role="button"
-                            tabIndex={0}
-                            aria-label={`Reproducir o pausar video de ${activeArea.title}`}
-                            onClick={toggleStageVideo}
-                            onKeyDown={(e) => {
-                              if (e.key === 'Enter' || e.key === ' ') {
-                                e.preventDefault();
-                                toggleStageVideo();
-                              }
-                            }}
-                            className="absolute inset-0 w-full h-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] bg-[#10360E]"
-                          >
+                          <div className="absolute inset-0 w-full h-full bg-[#10360E]">
                             <video
                               ref={stageVideoRef}
                               src={assetUrl(activeArea.video)}
@@ -633,8 +630,11 @@ export const ProductionAndOriginSection: React.FC = () => {
                               loop
                               muted
                               playsInline
-                              preload="metadata"
-                              className="w-full h-full object-cover object-center [transform:translateZ(0)]"
+                              preload="auto"
+                              onClick={toggleStageVideo}
+                              onPlay={() => setIsStageVideoPlaying(true)}
+                              onPause={() => setIsStageVideoPlaying(false)}
+                              className="w-full h-full object-cover object-center cursor-pointer [transform:translateZ(0)]"
                             />
                             {activeArea.videoTitle && (
                               <div className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-[#10360E]/88 via-[#10360E]/45 to-transparent px-4 pt-4 pb-10 text-center">
@@ -643,6 +643,23 @@ export const ProductionAndOriginSection: React.FC = () => {
                                 </p>
                               </div>
                             )}
+                            <button
+                              type="button"
+                              onClick={toggleStageVideo}
+                              aria-label={
+                                isStageVideoPlaying
+                                  ? `Pausar video de ${activeArea.title}`
+                                  : `Reproducir video de ${activeArea.title}`
+                              }
+                              title={isStageVideoPlaying ? 'Pausar' : 'Reproducir'}
+                              className="absolute bottom-3 right-3 z-20 inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/50 border border-white/25 text-white/95 hover:bg-black/70 hover:text-[#EAC100] transition-all cursor-pointer"
+                            >
+                              {isStageVideoPlaying ? (
+                                <Pause className="w-4 h-4" aria-hidden="true" />
+                              ) : (
+                                <Play className="w-4 h-4" aria-hidden="true" />
+                              )}
+                            </button>
                           </div>
                         ) : (
                           <div className="absolute inset-0 w-full h-full bg-[#10360E]">
@@ -678,11 +695,11 @@ export const ProductionAndOriginSection: React.FC = () => {
                       <div
                         className={
                           isSplitVertical
-                            ? 'md:col-span-6 bg-white border-t md:border-t-0 md:border-l border-[#174B14]/10 flex flex-col justify-between h-full'
-                            : 'bg-white border-t border-[#174B14]/10 flex-1 flex flex-col justify-between'
+                            ? 'md:col-span-6 bg-[#FAF7EB] border-t md:border-t-0 md:border-l border-[#174B14]/10 flex flex-col justify-between h-full'
+                            : 'bg-[#FAF7EB] border-t border-[#174B14]/10 flex-1 flex flex-col justify-between'
                         }
                       >
-                        <div className="px-5 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-4 border-b border-[#174B14]/10 shrink-0">
+                        <div className="px-5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-4 border-b border-[#174B14]/10 bg-[#FAF7EB] shrink-0">
                           <span className="text-xs sm:text-sm font-bold tabular-nums text-[#174B14]">
                             Etapa {activeArea.number} / 0{PRODUCTION_AREAS.length}
                           </span>
@@ -692,7 +709,7 @@ export const ProductionAndOriginSection: React.FC = () => {
                               type="button"
                               onClick={() => handleStepStage(-1)}
                               aria-label="Etapa anterior de producción"
-                              className="min-w-[44px] min-h-[44px] rounded-full border border-[#174B14]/20 flex items-center justify-center text-[#174B14] hover:bg-[#174B14] hover:text-[#EAC100] transition-all cursor-pointer"
+                              className="min-w-[40px] min-h-[40px] rounded-full border border-[#174B14]/20 bg-white flex items-center justify-center text-[#174B14] hover:bg-[#174B14] hover:text-[#EAC100] transition-all cursor-pointer"
                             >
                               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
                             </button>
@@ -700,15 +717,15 @@ export const ProductionAndOriginSection: React.FC = () => {
                               type="button"
                               onClick={() => handleStepStage(1)}
                               aria-label="Siguiente etapa de producción"
-                              className="min-w-[44px] min-h-[44px] rounded-full bg-[#174B14] text-[#EAC100] flex items-center justify-center hover:bg-[#246E12] hover:text-white transition-all cursor-pointer"
+                              className="min-w-[40px] min-h-[40px] rounded-full bg-[#174B14] text-[#EAC100] flex items-center justify-center hover:bg-[#246E12] hover:text-white transition-all cursor-pointer"
                             >
                               <ChevronRight className="w-5 h-5" aria-hidden="true" />
                             </button>
                           </div>
                         </div>
 
-                        <div className="p-5 sm:p-6 md:p-7 bg-[#FAF7EB] space-y-5 flex-1 flex flex-col justify-between">
-                          <div className="space-y-4 text-left">
+                        <div className="p-5 sm:p-6 bg-[#FAF7EB] space-y-4 flex-1 flex flex-col justify-between">
+                          <div className="space-y-3 text-left">
                             <div>
                               <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
                                 {activeArea.photoSlotLabel}
@@ -816,11 +833,11 @@ export const ProductionAndOriginSection: React.FC = () => {
                             )}
                           </div>
 
-                          <div className="flex items-center gap-2 text-xs font-semibold text-[#246E12] pt-3.5 border-t border-[#174B14]/10">
+                          <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#174B14] pt-3.5 border-t border-[#174B14]/12">
                             {activeArea.isBrandPlaceholder ? (
-                              <TeaSackIcon className="w-4 h-4 shrink-0" />
+                              <TeaSackIcon className="w-4 h-4 text-[#246E12] shrink-0" />
                             ) : (
-                              <TeaFactoryIcon className="w-4 h-4 shrink-0" />
+                              <TeaFactoryIcon className="w-4 h-4 text-[#246E12] shrink-0" />
                             )}
                             <span>
                               Fábrica de Té MAR – PRODENPEX · Sector Yanayaco Chico s/n, Huayopata

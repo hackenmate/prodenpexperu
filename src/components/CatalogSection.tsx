@@ -164,6 +164,16 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                 className="grid grid-cols-2 sm:inline-flex gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-[#FAF7EB] border border-[#174B14]/12 w-full sm:w-auto shrink-0"
                 role="tablist"
                 aria-label="Seleccionar línea de té a granel"
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    const idx = PRODUCT_LINES.findIndex((l) => l.id === activeLine);
+                    const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + PRODUCT_LINES.length) % PRODUCT_LINES.length;
+                    const nextLine = PRODUCT_LINES[nextIdx];
+                    handleSelectLine(nextLine.id);
+                    document.getElementById(`tab-${nextLine.id}`)?.focus();
+                  }
+                }}
               >
                 {PRODUCT_LINES.map((line) => {
                   const isSelected = line.id === activeLine;

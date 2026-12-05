@@ -514,7 +514,7 @@ export default function App() {
 
             <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-white/75">
               <span>
-                © {new Date().getFullYear()} {COMPANY_CONFIG.legalName} ({COMPANY_CONFIG.factoryName}) · Huayopata, Cusco, Perú.
+                © {new Date().getFullYear()} {COMPANY_CONFIG.legalName} · Fábrica de {COMPANY_CONFIG.brandMarkName} · Huayopata, Cusco, Perú.
               </span>
               <span className="inline-flex items-center gap-2 font-bold text-[#EAC100] tabular-nums shrink-0">
                 <Leaf className="w-4 h-4 text-[#49A026] shrink-0" aria-hidden="true" />

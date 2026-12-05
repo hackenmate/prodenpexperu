@@ -252,7 +252,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                   </table>
                 </div>
                 <p className="text-xs text-[#174B14]/70 leading-relaxed">
-                  TAC: Capacidad antioxidante equivalente a Trolox · AE: Ácido gálico · AA: Ácido ascórbico · CG: Catequina.
+                  AAE: Equivalente a ácido ascórbico · EAG: Equivalente a ácido gálico · EC: Equivalente a catequina.
                 </p>
               </div>
 

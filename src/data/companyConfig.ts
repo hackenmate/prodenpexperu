@@ -47,15 +47,15 @@ export const COMPANY_CONFIG = {
   contact: {
     phones: [
       {
-        number: '+51 984 272 761',
-      },
-      {
         number: '+51 989 911 414',
         whatsappHref:
           'https://wa.me/51989911414?text=' +
           encodeURIComponent(
             'Hola PRODENPEX, deseo solicitar cotización e información comercial sobre sus líneas de té verde y té negro a granel en sacos.'
           ),
+      },
+      {
+        number: '+51 984 272 761',
       },
     ],
     emails: [
