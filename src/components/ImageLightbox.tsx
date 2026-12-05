@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useRef} from 'react';
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {assetUrl} from '../seo';
 import {SLIDE_EASE} from './MotionPrimitives';
@@ -21,16 +21,23 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
   maxWidthClass = 'max-w-3xl',
 }) => {
   const prefersReducedMotion = useReducedMotion();
+  const onCloseRef = useRef(onClose);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!isOpen) return;
 
+    lastTriggerRef.current = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose();
+        onCloseRef.current();
       }
     };
 
@@ -38,8 +45,9 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
+      lastTriggerRef.current?.focus();
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   return (
     <AnimatePresence>

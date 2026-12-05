@@ -36,12 +36,20 @@ export const DocumentZoomModal: React.FC<DocumentZoomModalProps> = ({
   const modalRef = useRef<HTMLDivElement | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
 
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     setZoomScale(1);
   }, [documentItem?.id]);
 
+  const isOpen = Boolean(documentItem);
+
   useEffect(() => {
-    if (!documentItem) return;
+    if (!isOpen) return;
 
     lastTriggerRef.current = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
@@ -49,14 +57,32 @@ export const DocumentZoomModal: React.FC<DocumentZoomModalProps> = ({
 
     const timer = window.setTimeout(() => {
       const firstFocusable = modalRef.current?.querySelector<HTMLElement>(
-        'button, [href], [tabindex]:not([tabindex="-1"])'
+        'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
       );
       firstFocusable?.focus();
     }, 20);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose();
+        onCloseRef.current();
+        return;
+      }
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusables = Array.from(
+          modalRef.current.querySelectorAll<HTMLElement>(
+            'button, [href], [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => !el.hasAttribute('disabled'));
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -67,7 +93,7 @@ export const DocumentZoomModal: React.FC<DocumentZoomModalProps> = ({
       window.removeEventListener('keydown', onKeyDown);
       lastTriggerRef.current?.focus();
     };
-  }, [documentItem, onClose]);
+  }, [isOpen]);
 
   const handleToggleImageZoom = () => {
     setZoomScale((prev) => (prev > 1 ? 1 : 1.75));

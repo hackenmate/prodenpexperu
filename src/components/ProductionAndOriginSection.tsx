@@ -29,18 +29,24 @@ const HUAYOPATA_GALLERY = [
     alt: 'Terrazas y plantaciones de té rodeadas de muros de piedra y árboles en Huayopata, Cusco',
     ariaLabel: 'Ampliar fotografía de plantaciones de té en Huayopata',
     positionClass: 'object-center',
+    width: 1541,
+    height: 1020,
   },
   {
     src: '/assets/aistudio/image_ef6a4bcc.png',
     alt: 'Cultivo de té bajo sombra natural frente a las montañas de Huayopata, La Convención, Cusco',
     ariaLabel: 'Ampliar fotografía de cultivo de té bajo sombra en Huayopata',
     positionClass: 'object-[center_58%]',
+    width: 768,
+    height: 1024,
   },
   {
     src: '/assets/aistudio/image_47cf9e9b.png',
     alt: 'Vista panorámica del valle de Huayopata en ceja de selva, La Convención, Cusco',
     ariaLabel: 'Ampliar vista panorámica del valle de Huayopata',
     positionClass: 'object-center',
+    width: 1448,
+    height: 1086,
   },
 ];
 
@@ -165,8 +171,8 @@ export const ProductionAndOriginSection: React.FC = () => {
             <img
               src={assetUrl('/assets/aistudio/image_8c7424f7.png')}
               alt="Cosecha manual de hojas de té en las plantaciones de Fábrica de Té MAR – PRODENPEX en Huayopata, Cusco"
-              width={1024}
-              height={1024}
+              width={1254}
+              height={1254}
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover object-[center_25%] brightness-[0.98] contrast-[1.06] saturate-[1.08]"
@@ -182,6 +188,8 @@ export const ProductionAndOriginSection: React.FC = () => {
               preload="none"
               onCanPlay={() => setIsHarvestReady(true)}
               onLoadedData={() => setIsHarvestReady(true)}
+              onPlay={() => setIsHarvestPlaying(true)}
+              onPause={() => setIsHarvestPlaying(false)}
               className={`absolute inset-0 w-full h-full object-cover brightness-[1.03] contrast-[1.08] saturate-[1.1] transition-opacity duration-500 ${
                 isHarvestReady ? 'opacity-100' : 'opacity-0'
               }`}
@@ -449,6 +457,8 @@ export const ProductionAndOriginSection: React.FC = () => {
                   <img
                     src={assetUrl(photo.src)}
                     alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
@@ -540,18 +550,18 @@ export const ProductionAndOriginSection: React.FC = () => {
                       >
                         {area.number}
                       </span>
-                      <div className="min-w-0">
-                        <h3 className="font-bold text-xs sm:text-sm lg:text-base leading-tight lg:leading-snug line-clamp-2">
+                      <span className="min-w-0 block">
+                        <span className="block font-bold text-xs sm:text-sm lg:text-base leading-tight lg:leading-snug line-clamp-2">
                           {area.title}
-                        </h3>
-                        <p
+                        </span>
+                        <span
                           className={`hidden lg:block text-xs uppercase tracking-wider mt-0.5 truncate ${
                             isSelected ? 'text-[#174B14]/75' : 'text-white/75'
                           }`}
                         >
                           {area.photoSlotLabel}
-                        </p>
-                      </div>
+                        </span>
+                      </span>
                     </div>
                     <ChevronRight
                       className={`hidden sm:block w-4 h-4 lg:w-5 lg:h-5 shrink-0 ${
@@ -639,8 +649,20 @@ export const ProductionAndOriginSection: React.FC = () => {
                             <img
                               src={assetUrl(activeArea.image || '')}
                               alt={activeArea.photoSlotLabel}
-                              width={activeArea.isPortraitImage ? 800 : 1200}
-                              height={activeArea.isPortraitImage ? 1421 : 750}
+                              width={
+                                activeArea.isPortraitImage
+                                  ? 768
+                                  : activeArea.id === 'origen-cultivo'
+                                    ? 1254
+                                    : 1671
+                              }
+                              height={
+                                activeArea.isPortraitImage
+                                  ? 1365
+                                  : activeArea.id === 'origen-cultivo'
+                                    ? 1254
+                                    : 941
+                              }
                               loading="lazy"
                               decoding="async"
                               className={`w-full h-full object-cover ${
@@ -719,6 +741,10 @@ export const ProductionAndOriginSection: React.FC = () => {
                                               key={mode.id}
                                               type="button"
                                               role="tab"
+                                              id={`stage-tab-${mode.id}`}
+                                              aria-controls={
+                                                active ? `stage-panel-${mode.id}` : undefined
+                                              }
                                               aria-selected={active}
                                               onClick={() => setSelectedTeaMode(mode.id)}
                                               className={`min-h-[36px] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap cursor-pointer ${
@@ -734,44 +760,51 @@ export const ProductionAndOriginSection: React.FC = () => {
                                       </div>
                                     </div>
 
-                                    <p className="text-sm sm:text-base text-[#174B14] leading-relaxed">
-                                      {currentMode.summary}
-                                    </p>
+                                    <div
+                                      role="tabpanel"
+                                      id={`stage-panel-${currentMode.id}`}
+                                      aria-labelledby={`stage-tab-${currentMode.id}`}
+                                      className="space-y-4"
+                                    >
+                                      <p className="text-sm sm:text-base text-[#174B14] leading-relaxed">
+                                        {currentMode.summary}
+                                      </p>
 
-                                    <div className="grid grid-cols-2 gap-3 sm:gap-4 items-stretch">
-                                      <figure className="h-full rounded-2xl border border-[#174B14]/12 bg-white p-3.5 flex flex-col items-center justify-between text-center shadow-xs">
-                                        <div className="w-full aspect-square max-w-[100px] sm:max-w-[120px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
-                                          <img
-                                            src={assetUrl(currentMode.powderImage)}
-                                            alt={currentMode.powderAlt}
-                                            width={540}
-                                            height={580}
-                                            loading="lazy"
-                                            decoding="async"
-                                            className="w-full h-full object-contain mix-blend-multiply"
-                                          />
-                                        </div>
-                                        <figcaption className="mt-2.5 text-[11px] font-bold uppercase tracking-wider text-[#246E12]">
-                                          Polvo de {currentMode.label}
-                                        </figcaption>
-                                      </figure>
+                                      <div className="grid grid-cols-2 gap-3 sm:gap-4 items-stretch">
+                                        <figure className="h-full rounded-2xl border border-[#174B14]/12 bg-white p-3.5 flex flex-col items-center justify-between text-center shadow-xs">
+                                          <div className="w-full aspect-square max-w-[100px] sm:max-w-[120px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
+                                            <img
+                                              src={assetUrl(currentMode.powderImage)}
+                                              alt={currentMode.powderAlt}
+                                              width={540}
+                                              height={580}
+                                              loading="lazy"
+                                              decoding="async"
+                                              className="w-full h-full object-contain mix-blend-multiply"
+                                            />
+                                          </div>
+                                          <figcaption className="mt-2.5 text-[11px] font-bold uppercase tracking-wider text-[#246E12]">
+                                            Polvo de {currentMode.label}
+                                          </figcaption>
+                                        </figure>
 
-                                      <figure className="h-full rounded-2xl border border-[#174B14]/12 bg-white p-3.5 flex flex-col items-center justify-between text-center shadow-xs">
-                                        <div className="w-full aspect-square max-w-[100px] sm:max-w-[120px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
-                                          <img
-                                            src={assetUrl(currentMode.cupImage)}
-                                            alt={currentMode.cupAlt}
-                                            width={720}
-                                            height={664}
-                                            loading="lazy"
-                                            decoding="async"
-                                            className="w-full h-full object-contain mix-blend-multiply"
-                                          />
-                                        </div>
-                                        <figcaption className="mt-2.5 text-[11px] font-bold uppercase tracking-wider text-[#246E12]">
-                                          Taza de {currentMode.label}
-                                        </figcaption>
-                                      </figure>
+                                        <figure className="h-full rounded-2xl border border-[#174B14]/12 bg-white p-3.5 flex flex-col items-center justify-between text-center shadow-xs">
+                                          <div className="w-full aspect-square max-w-[100px] sm:max-w-[120px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
+                                            <img
+                                              src={assetUrl(currentMode.cupImage)}
+                                              alt={currentMode.cupAlt}
+                                              width={720}
+                                              height={664}
+                                              loading="lazy"
+                                              decoding="async"
+                                              className="w-full h-full object-contain mix-blend-multiply"
+                                            />
+                                          </div>
+                                          <figcaption className="mt-2.5 text-[11px] font-bold uppercase tracking-wider text-[#246E12]">
+                                            Taza de {currentMode.label}
+                                          </figcaption>
+                                        </figure>
+                                      </div>
                                     </div>
                                   </div>
                                 );
@@ -865,6 +898,8 @@ export const ProductionAndOriginSection: React.FC = () => {
                       <img
                         src={assetUrl('/assets/aistudio/image_8b476883.png')}
                         alt="Mapa del Perú — Distribución nacional desde Huayopata, Cusco"
+                        width={1024}
+                        height={1024}
                         loading="lazy"
                         decoding="async"
                         referrerPolicy="no-referrer"

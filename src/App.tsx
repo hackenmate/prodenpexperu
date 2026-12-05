@@ -1,4 +1,4 @@
-import {lazy, Suspense, useEffect, useRef, useState} from 'react';
+import {lazy, Suspense, useCallback, useEffect, useRef, useState} from 'react';
 import {
   ArrowRight,
   Leaf,
@@ -53,14 +53,26 @@ export default function App() {
   const [selectedArticleSlug, setSelectedArticleSlug] = useState<string | null>(null);
   const [quotaExceeded, setQuotaExceeded] = useState(false);
   const [isLogoZoomed, setIsLogoZoomed] = useState(false);
-  const [shouldLoadMap, setShouldLoadMap] = useState<boolean>(() =>
-    typeof window !== 'undefined' && window.location.pathname.includes('ubicacion-huayopata')
-  );
+  const [shouldLoadMap, setShouldLoadMap] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    const p = stripBasePath(window.location.pathname || '/');
+    return (
+      p === '/ubicacion-huayopata' ||
+      p.startsWith('/blog-beneficios-te-peruano') ||
+      p === '/contacto' ||
+      p === '/certificaciones'
+    );
+  });
 
-  // Defer Google Maps JS bundle hydration until user scrolls or visits map route
+  // Defer Google Maps JS bundle hydration until user scrolls or visits map/lower routes
   useEffect(() => {
     if (shouldLoadMap) return;
-    if (activePath === '/ubicacion-huayopata') {
+    if (
+      activePath === '/ubicacion-huayopata' ||
+      activePath.startsWith('/blog-beneficios-te-peruano') ||
+      activePath === '/contacto' ||
+      activePath === '/certificaciones'
+    ) {
       setShouldLoadMap(true);
       return;
     }
@@ -118,7 +130,7 @@ export default function App() {
           path: route.path,
           indexable: route.indexable,
         });
-        if (path !== '/compartir' && (path !== '/' || comingFromShare)) {
+        if (path !== '/compartir' && (comingFromShare || !document.getElementById(route.sectionId))) {
           pendingScrollSectionRef.current = route.sectionId;
         }
       } else {
@@ -215,9 +227,9 @@ export default function App() {
       observer.disconnect();
       window.removeEventListener('scroll', updateClosestSection);
     };
-  }, [activePath]);
+  }, [activePath, shouldLoadMap]);
 
-  // Deterministically scroll after route/view mount
+  // Deterministically scroll after route/view mount (including direct deep-link loads)
   useEffect(() => {
     if (activePath === '/compartir') return;
     const sectionId = pendingScrollSectionRef.current;
@@ -229,6 +241,24 @@ export default function App() {
     });
     return () => window.cancelAnimationFrame(rafId);
   }, [activePath]);
+
+  useEffect(() => {
+    const initialRoute = SEO_ROUTES.find((r) => r.path === stripBasePath(window.location.pathname || '/'));
+    if (initialRoute && initialRoute.path !== '/' && initialRoute.path !== '/compartir') {
+      const rafId = window.requestAnimationFrame(() => {
+        document.getElementById(initialRoute.sectionId)?.scrollIntoView({behavior: 'smooth', block: 'start'});
+      });
+      return () => window.cancelAnimationFrame(rafId);
+    }
+  }, []);
+
+  const handleOpenLogoZoom = useCallback(() => setIsLogoZoomed(true), []);
+  const handleCloseLogoZoom = useCallback(() => setIsLogoZoomed(false), []);
+  const handleSelectArticle = useCallback(
+    (art: (typeof SEED_BLOG_ARTICLES)[number] | null) =>
+      setSelectedArticleSlug(art ? art.slug : null),
+    []
+  );
 
   // Update SEO metadata when landing directly on a legacy article slug
   useEffect(() => {
@@ -279,7 +309,7 @@ export default function App() {
           </div>
         )}
 
-        <Navbar activeSectionId={activeSectionId} onOpenLogoZoom={() => setIsLogoZoomed(true)} />
+        <Navbar activeSectionId={activeSectionId} onOpenLogoZoom={handleOpenLogoZoom} />
 
         <main className="flex-1">
           {activePath === '/compartir' ? (
@@ -294,7 +324,7 @@ export default function App() {
                   pendingScrollSectionRef.current = sectionId;
                   navigateToSeoRoute(path, sectionId);
                 }}
-                onOpenLogoZoom={() => setIsLogoZoomed(true)}
+                onOpenLogoZoom={handleOpenLogoZoom}
               />
             </motion.div>
           ) : (
@@ -366,7 +396,7 @@ export default function App() {
               <BlogSection
                 articles={SEED_BLOG_ARTICLES}
                 selectedSlug={selectedArticleSlug}
-                onSelectArticle={(art) => setSelectedArticleSlug(art ? art.slug : null)}
+                onSelectArticle={handleSelectArticle}
               />
 
               {/* 6. CONTACTO COMERCIAL (#174B14) */}
@@ -499,7 +529,7 @@ export default function App() {
           alt={COMPANY_CONFIG.logo.alt}
           ariaLabel="Logo oficial Té MAR PRODENPEX ampliado"
           maxWidthClass="max-w-xl"
-          onClose={() => setIsLogoZoomed(false)}
+          onClose={handleCloseLogoZoom}
         />
       </div>
     </MotionConfig>

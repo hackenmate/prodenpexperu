@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo, useState} from 'react';
+import React, {useEffect, useMemo, useRef, useState} from 'react';
 import QRCode from 'qrcode';
 import {
   ArrowLeft,
@@ -100,13 +100,47 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute, onOpenLogoZo
     };
   }, [shareUrl]);
 
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
   const copyText = async (text: string) => {
+    let copied = false;
     try {
-      await navigator.clipboard.writeText(text);
-      setCopiedUrl(text);
-      setTimeout(() => setCopiedUrl(null), 2200);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
     } catch {
-      // Clipboard fallback ignored if blocked
+      copied = false;
+    }
+    if (!copied) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch {
+        copied = false;
+      }
+    }
+    if (copied) {
+      setCopiedUrl(text);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => setCopiedUrl(null), 2200);
     }
   };
 
@@ -207,7 +241,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute, onOpenLogoZo
                 <button
                   type="button"
                   onClick={() => setUrlMode('current')}
-                  className={`p-4 rounded-2xl text-left border transition-all ${
+                  className={`p-4 rounded-2xl text-left border transition-all cursor-pointer ${
                     urlMode === 'current'
                       ? 'bg-[#174B14] text-white border-[#174B14] shadow-sm'
                       : 'bg-[#FAF7EB]/60 text-[#174B14] border-[#174B14]/15 hover:border-[#246E12]'
@@ -234,7 +268,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute, onOpenLogoZo
                 <button
                   type="button"
                   onClick={() => setUrlMode('custom')}
-                  className={`p-4 rounded-2xl text-left border transition-all ${
+                  className={`p-4 rounded-2xl text-left border transition-all cursor-pointer ${
                     urlMode === 'custom'
                       ? 'bg-[#174B14] text-white border-[#174B14] shadow-sm'
                       : 'bg-[#FAF7EB]/60 text-[#174B14] border-[#174B14]/15 hover:border-[#246E12]'

@@ -126,8 +126,8 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    // 1. Canonical 301 redirect from www.prodenpexperu.com to https://prodenpexperu.com
-    if (url.hostname === WWW_HOST) {
+    // 1. Canonical 301 redirect from www.prodenpexperu.com or plain http://prodenpexperu.com to https://prodenpexperu.com
+    if (url.hostname === WWW_HOST || (url.protocol === 'http:' && url.hostname === CANONICAL_HOST)) {
       url.hostname = CANONICAL_HOST;
       url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
@@ -168,20 +168,18 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
-    // 5. Fetch compiled dist/index.html and inject per-route canonical + meta tags
-    const cleanPath = pathname === '/index.html' ? '/' : pathname || '/';
+    // 5. Redirect /index.html to canonical root /
     if (pathname === '/index.html') {
       url.pathname = '/';
       return Response.redirect(url.toString(), 301);
     }
 
+    const cleanPath = pathname || '/';
+
+    // Fetch dist/index.html unconditionally (without If-None-Match/If-Modified-Since)
+    // so ASSETS never returns 304 and skips per-route SEO/404 rewriting.
     const indexUrl = new URL('/index.html', url.origin);
-    const htmlResponse = await env.ASSETS.fetch(
-      new Request(indexUrl.toString(), {
-        method: 'GET',
-        headers: request.headers,
-      })
-    );
+    const htmlResponse = await env.ASSETS.fetch(new Request(indexUrl.toString(), {method: 'GET'}));
 
     if (!htmlResponse.ok) {
       return env.ASSETS.fetch(request);

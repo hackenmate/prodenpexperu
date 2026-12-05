@@ -173,7 +173,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                       type="button"
                       role="tab"
                       id={`tab-${line.id}`}
-                      aria-controls={`panel-${line.id}`}
+                      aria-controls={isSelected ? `panel-${line.id}` : undefined}
                       aria-selected={isSelected}
                       onClick={() => handleSelectLine(line.id)}
                       className={`min-h-[44px] px-4 sm:px-6 py-2 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
@@ -277,8 +277,8 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                         <img
                           src={assetUrl(product.image)}
                           alt={`${product.name} – Marca Té MAR de PRODENPEX`}
-                          width={product.lineId === 'te-verde' ? 1448 : 1200}
-                          height={product.lineId === 'te-verde' ? 1086 : 896}
+                          width={product.lineId === 'te-verde' ? 1448 : 1408}
+                          height={product.lineId === 'te-verde' ? 1086 : 768}
                           loading="lazy"
                           decoding="async"
                           className="w-full h-full object-cover object-center"
@@ -376,8 +376,8 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                   <img
                     src={assetUrl(selectedProduct.image)}
                     alt={selectedProduct.name}
-                    width={selectedProduct.lineId === 'te-verde' ? 1448 : 1200}
-                    height={selectedProduct.lineId === 'te-verde' ? 1086 : 896}
+                    width={selectedProduct.lineId === 'te-verde' ? 1448 : 1408}
+                    height={selectedProduct.lineId === 'te-verde' ? 1086 : 768}
                     decoding="async"
                     className="w-full h-full object-cover object-center"
                     referrerPolicy="no-referrer"

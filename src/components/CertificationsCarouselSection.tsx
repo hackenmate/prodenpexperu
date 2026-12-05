@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {assetUrl} from '../seo';
 import {ImageLightbox} from './ImageLightbox';
 import {SlideReveal} from './MotionPrimitives';
@@ -8,6 +8,7 @@ const CERTIFICATE_ALT = 'Certificado oficial ISO 9001:2015 emitido por SMC para 
 
 export const CertificationsCarouselSection: React.FC = () => {
   const [isZoomed, setIsZoomed] = useState(false);
+  const handleCloseZoom = useCallback(() => setIsZoomed(false), []);
 
   return (
     <section
@@ -36,6 +37,8 @@ export const CertificationsCarouselSection: React.FC = () => {
             <img
               src={assetUrl(CERTIFICATE_IMAGE)}
               alt={CERTIFICATE_ALT}
+              width={1448}
+              height={1086}
               loading="lazy"
               decoding="async"
               referrerPolicy="no-referrer"
@@ -51,7 +54,7 @@ export const CertificationsCarouselSection: React.FC = () => {
         alt={CERTIFICATE_ALT}
         ariaLabel="Certificado ISO 9001 ampliado"
         maxWidthClass="max-w-5xl"
-        onClose={() => setIsZoomed(false)}
+        onClose={handleCloseZoom}
       />
     </section>
   );

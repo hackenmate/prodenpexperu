@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo, useRef, useState} from 'react';
+import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {FlaskConical, X, ZoomIn} from 'lucide-react';
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {BlogArticle} from '../types';
@@ -82,19 +82,28 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
   const [zoomedStudy, setZoomedStudy] = useState<ZoomableDocument | null>(null);
   const modalRef = useRef<HTMLDivElement | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
+  const onSelectArticleRef = useRef(onSelectArticle);
+
+  useEffect(() => {
+    onSelectArticleRef.current = onSelectArticle;
+  }, [onSelectArticle]);
 
   const activeArticle = useMemo(
     () => articles.find((a) => a.slug === selectedSlug) || null,
     [articles, selectedSlug]
   );
 
-  const handleCloseArticle = () => {
-    onSelectArticle(null);
+  const handleCloseArticle = useCallback(() => {
+    onSelectArticleRef.current(null);
     navigateToSeoRoute('/blog-beneficios-te-peruano', 'blog');
-  };
+  }, []);
+
+  const handleCloseZoom = useCallback(() => setZoomedStudy(null), []);
+
+  const activeArticleSlug = activeArticle?.slug ?? null;
 
   useEffect(() => {
-    if (!activeArticle) return;
+    if (!activeArticleSlug) return;
 
     lastTriggerRef.current = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
@@ -109,8 +118,25 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onSelectArticle(null);
-        navigateToSeoRoute('/blog-beneficios-te-peruano', 'blog');
+        handleCloseArticle();
+        return;
+      }
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusables = Array.from(
+          modalRef.current.querySelectorAll<HTMLElement>(
+            'button, [href], [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => !el.hasAttribute('disabled'));
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -121,7 +147,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
       window.removeEventListener('keydown', onKeyDown);
       lastTriggerRef.current?.focus();
     };
-  }, [activeArticle, onSelectArticle]);
+  }, [activeArticleSlug, handleCloseArticle]);
 
   return (
     <section
@@ -162,8 +188,8 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                 <img
                   src={assetUrl(COMPLEMENTARY_STUDY_DOC.image)}
                   alt={COMPLEMENTARY_STUDY_DOC.imageAlt}
-                  width={1200}
-                  height={1600}
+                  width={1086}
+                  height={1448}
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
@@ -260,7 +286,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
       {/* Zoomable Poster Viewer */}
       <DocumentZoomModal
         documentItem={zoomedStudy}
-        onClose={() => setZoomedStudy(null)}
+        onClose={handleCloseZoom}
       />
 
       {/* Deep-Link Legacy Article Reader Modal (for direct /blog-beneficios-te-peruano/:slug URLs) */}

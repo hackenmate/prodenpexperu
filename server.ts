@@ -172,6 +172,11 @@ async function startServer() {
     res.json({apiKey});
   });
 
+  // Ensure unknown /api/* endpoints return JSON 404 instead of falling through to Vite/HTML
+  app.all('/api/*', (_req, res) => {
+    res.status(404).set('X-Robots-Tag', 'noindex, nofollow').json({error: 'Not found'});
+  });
+
   // Dynamic robots.txt using centralized SITE_URL
   app.get('/robots.txt', (req, res) => {
     const siteUrl = getSiteUrl(req);
@@ -265,13 +270,20 @@ async function startServer() {
     }
     app.use(express.static(distDir, {index: false}));
 
-    const cachedTemplate = fs.existsSync(path.join(distDir, 'index.html'))
-      ? fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8')
+    const indexHtmlPath = path.join(distDir, 'index.html');
+    const cachedTemplate = fs.existsSync(indexHtmlPath)
+      ? fs.readFileSync(indexHtmlPath, 'utf-8')
       : '';
 
     app.get('*', (req, res) => {
       if (req.path.startsWith('/api/') || path.extname(req.path)) {
         return res.status(404).type('text/plain').send('Not Found');
+      }
+      if (!cachedTemplate) {
+        return res
+          .status(503)
+          .type('text/plain')
+          .send('Application build missing. Run "npm run build" before starting in production mode.');
       }
       const {html, status, xRobotsTag} = injectSeoHtml(cachedTemplate, req);
       if (xRobotsTag) res.set('X-Robots-Tag', xRobotsTag);

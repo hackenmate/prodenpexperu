@@ -120,6 +120,11 @@ export const HeroPortada: React.FC = () => {
               setHasEnded(false);
               setIsPlaying(true);
             }}
+            onPlay={() => {
+              setHasEnded(false);
+              setIsPlaying(true);
+            }}
+            onPause={() => setIsPlaying(false)}
             onCanPlayThrough={() => setIsVideoReady(true)}
             onEnded={() => {
               setIsPlaying(false);
