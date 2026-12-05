@@ -6,7 +6,7 @@ import {fileURLToPath} from 'url';
 import dotenv from 'dotenv';
 import {SEO_ROUTES} from './src/data/seoRoutes.ts';
 import {SEED_BLOG_ARTICLES} from './src/data/blogSeed.ts';
-import type {BlogArticle, ContactInquiry} from './src/types.ts';
+import type {BlogArticle} from './src/types.ts';
 
 dotenv.config();
 
@@ -27,7 +27,6 @@ function getPort(): number {
 const PORT = getPort();
 const DATA_DIR = path.resolve(__dirname, 'data');
 const BLOG_FILE = path.join(DATA_DIR, 'blog.json');
-const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.json');
 const DEFAULT_CANONICAL_ORIGIN = 'https://prodenpexperu.com';
 
 function ensureDataDir() {
@@ -59,11 +58,6 @@ function readJsonFile<T>(filePath: string, fallbackFactory: () => T): T {
     fs.writeFileSync(filePath, JSON.stringify(initial, null, 2), 'utf-8');
     return initial;
   }
-}
-
-function writeJsonFile<T>(filePath: string, data: T) {
-  ensureDataDir();
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
 }
 
 function getBlogArticles(): BlogArticle[] {
@@ -183,32 +177,6 @@ function injectSeoHtml(templateHtml: string, req: express.Request): {html: strin
     html = replaceMetaContent(html, 'name', 'twitter:title', title);
     html = replaceMetaContent(html, 'name', 'twitter:description', description);
     html = replaceMetaContent(html, 'name', 'twitter:image', articleImage);
-
-    const blogPostingSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
-      headline: blogArticle.title,
-      description,
-      image: articleImage,
-      inLanguage: 'es-PE',
-      mainEntityOfPage: canonicalUrl,
-      author: {
-        '@type': 'Organization',
-        name: blogArticle.author,
-      },
-      publisher: {
-        '@type': 'Organization',
-        name: 'PRODENPEX',
-        logo: {
-          '@type': 'ImageObject',
-          url: `${siteUrl}/assets/optimized/prodenpex-logo.png`,
-        },
-      },
-    };
-    html = html.replace(
-      '</head>',
-      `  <script type="application/ld+json">${JSON.stringify(blogPostingSchema).replace(/</g, '\\u003c')}</script>\n  </head>`
-    );
     return {html, status: 200};
   }
 
@@ -217,12 +185,6 @@ function injectSeoHtml(templateHtml: string, req: express.Request): {html: strin
   html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>\s*/i, '');
   return {html, status: 404};
 }
-
-const VALID_PRODUCT_INTERESTS = new Set([
-  'Línea de té verde (a granel)',
-  'Línea de té negro (a granel)',
-  'Ambas líneas (a granel)',
-]);
 
 async function startServer() {
   const app = express();
@@ -244,50 +206,6 @@ async function startServer() {
   app.get('/api/blog', (_req, res) => {
     const articles = getBlogArticles();
     res.json({articles});
-  });
-
-  // Commercial B2B inquiry endpoint
-  app.post('/api/inquiries', (req, res) => {
-    const body = (req.body || {}) as Partial<ContactInquiry>;
-    const name = typeof body.name === 'string' ? body.name.trim().slice(0, 120) : '';
-    const company = typeof body.company === 'string' ? body.company.trim().slice(0, 140) : '';
-    const email = typeof body.email === 'string' ? body.email.trim().slice(0, 140) : '';
-    const phone = typeof body.phone === 'string' ? body.phone.trim().slice(0, 40) : '';
-    const productInterest =
-      typeof body.productInterest === 'string' && VALID_PRODUCT_INTERESTS.has(body.productInterest)
-        ? (body.productInterest as ContactInquiry['productInterest'])
-        : 'Ambas líneas (a granel)';
-    const estimatedQuantity =
-      typeof body.estimatedQuantity === 'string' ? body.estimatedQuantity.trim().slice(0, 100) : '';
-    const message = typeof body.message === 'string' ? body.message.trim().slice(0, 1200) : '';
-
-    if (name.length < 2) {
-      return res.status(400).json({error: 'Ingresa un nombre válido para tu solicitud.'});
-    }
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return res.status(400).json({error: 'Ingresa un correo electrónico válido.'});
-    }
-    if (message.length < 5) {
-      return res.status(400).json({error: 'Indícanos brevemente tu requerimiento comercial.'});
-    }
-
-    const record: ContactInquiry = {
-      id: `inq-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      name,
-      company: company || 'Comprador mayorista',
-      email,
-      phone,
-      productInterest,
-      estimatedQuantity: estimatedQuantity || 'Por definir',
-      message,
-      createdAt: new Date().toISOString(),
-    };
-
-    const existing = readJsonFile<ContactInquiry[]>(INQUIRIES_FILE, () => []);
-    existing.push(record);
-    writeJsonFile(INQUIRIES_FILE, existing.slice(-500));
-
-    return res.status(201).json({ok: true, inquiryId: record.id});
   });
 
   // Dynamic robots.txt using centralized SITE_URL

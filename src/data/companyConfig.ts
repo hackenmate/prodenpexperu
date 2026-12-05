@@ -9,10 +9,6 @@ export const COMPANY_CONFIG = {
   ruc: {
     value: '20400222011',
   },
-  iso9001: {
-    standard: 'ISO 9001:2015',
-    title: 'Sistema de Gestión de Calidad',
-  },
   location: {
     placeName: 'Fábrica de Té MAR – PRODENPEX',
     address: 'Sector Yanayaco Chico s/n, distrito de Huayopata, provincia de La Convención, Cusco, Perú',

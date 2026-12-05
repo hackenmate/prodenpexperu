@@ -62,15 +62,3 @@ export interface BlogArticle {
   image: string;
   seoKeywords: string[];
 }
-
-export interface ContactInquiry {
-  id?: string;
-  name: string;
-  company: string;
-  email: string;
-  phone: string;
-  productInterest: 'Línea de té verde (a granel)' | 'Línea de té negro (a granel)' | 'Ambas líneas (a granel)';
-  estimatedQuantity: string;
-  message: string;
-  createdAt?: string;
-}
