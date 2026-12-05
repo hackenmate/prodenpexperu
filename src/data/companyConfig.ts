@@ -68,24 +68,11 @@ export const COMPANY_CONFIG = {
       'Atención directa de planta para pedidos mayoristas, envasadores, industria alimentaria y exportación en sacos a granel.',
   },
   markets: {
-    nationalChannels: [
-      {
-        name: 'Autoservicios',
-        detail: 'Abastecimiento mayorista para cadenas de supermercados y envasadores de marca propia.',
-      },
-      {
-        name: 'Tiendas naturistas',
-        detail: 'Suministro directo de hoja pura de té verde peruano para puntos especializados.',
-      },
-      {
-        name: 'Hoteles y gastronomía',
-        detail: 'Provisión institucional y de hospitalidad para servicios de alimentación y catering.',
-      },
-      {
-        name: 'Venta horizontal',
-        detail: 'Distribución en sacos a granel para mayoristas y mercados regionales del país.',
-      },
-    ],
+    nationalDistribution: {
+      headline: 'Distribución en todo el Perú',
+      summary:
+        'Despacho directo desde nuestra planta en Huayopata, Cusco, hacia Lima y las principales regiones del país en sacos a granel.',
+    },
     internationalMarkets: [
       {
         name: 'Europa',

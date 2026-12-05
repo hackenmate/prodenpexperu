@@ -1,10 +1,10 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
-import {Check, Share2, X} from 'lucide-react';
+import {FlaskConical, X, ZoomIn} from 'lucide-react';
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
-import {BlogArticle, BlogCategory} from '../types';
-import {assetUrl, navigateToSeoRoute, withBasePath} from '../seo';
+import {BlogArticle} from '../types';
+import {assetUrl, navigateToSeoRoute} from '../seo';
+import {DocumentZoomModal, type ZoomableDocument} from './DocumentZoomModal';
 import {SLIDE_EASE, SlideReveal} from './MotionPrimitives';
-import {TeaSprigIcon} from './TeaIcons';
 
 interface BlogSectionProps {
   articles: BlogArticle[];
@@ -12,11 +12,65 @@ interface BlogSectionProps {
   onSelectArticle: (article: BlogArticle | null) => void;
 }
 
-const CATEGORIES: Array<'Todos' | BlogCategory> = [
-  'Todos',
-  'Té Verde',
-  'Té Negro',
-  'Origen y Tradición',
+const COMPLEMENTARY_STUDY_DOC: ZoomableDocument = {
+  id: 'estudio-unmsm-te-verde-huayopata',
+  eyebrow: 'Estudio Científico Original · VI Congreso de Ciencias Agrarias',
+  title: 'Potencial Antioxidante y Polifenoles del Té Verde Nacional',
+  subtitle:
+    'Investigación realizada por el Instituto de Bioquímica y Nutrición (UNMSM) y Facultad de Zootecnia (UNALM), con participación de la UNT sobre muestras de té verde de Huayopata, Cusco.',
+  image: '/assets/aistudio/image_7ffee914.png',
+  imageAlt:
+    'Póster científico: Potencial antioxidante y contenidos de polifenoles del té verde nacional (Huayopata, Cusco) — UNMSM, UNALM y UNT',
+  details: [
+    {
+      label: 'Instituciones participantes',
+      value: 'UNMSM · UNALM · UNT · VI Congreso de Ciencias Agrarias (2014)',
+    },
+    {
+      label: 'Autoras',
+      value: 'Silvia Suárez-Cuna, María E. Villanueva-Espinoza y María E. Rodrigo-Rojas',
+    },
+    {
+      label: 'Proyecto subvencionado',
+      value: 'N° 014-2016-INIA-PNIA-UPMSI-IE (Programa Nacional de Innovación Agraria)',
+    },
+    {
+      label: 'Colaboración en origen',
+      value: 'Ing. Cristóbal Mar Sota — Huayopata, La Convención, Cusco, Perú',
+    },
+    {
+      label: 'Metodología',
+      value: 'Extractos acuosos al 0.15% (infusión caliente 30 min y fría 24 h); espectros UV-Vis 200–500 nm',
+    },
+    {
+      label: 'Hallazgo principal',
+      value: 'Pico de absorbancia en 278 nm coincidente con patrón de catequina (0.25 mM)',
+    },
+  ],
+  note: 'Haz clic en la imagen para hacer zoom y leer la tabla de resultados, espectrofotogramas UV-Vis y conclusiones completas.',
+};
+
+const LAB_RESULTS = [
+  {
+    assay: 'ABTS (µM Trolox/g)',
+    hot: '13.4 ± 0.8',
+    cold: '11.6 ± 0.2',
+  },
+  {
+    assay: 'DPPH (µM AAE/g)',
+    hot: '4.4 ± 0.06',
+    cold: '14.0 ± 0.12',
+  },
+  {
+    assay: 'Fenoles totales (mg EAG/g)',
+    hot: '16.4 ± 3.7',
+    cold: '13.3 ± 5.1',
+  },
+  {
+    assay: 'Flavonoides (mg EC/g)',
+    hot: '7.10 ± 2.9',
+    cold: '1.00 ± 1.7',
+  },
 ];
 
 export const BlogSection: React.FC<BlogSectionProps> = ({
@@ -25,15 +79,9 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
   onSelectArticle,
 }) => {
   const prefersReducedMotion = useReducedMotion();
-  const [activeCategory, setActiveCategory] = useState<'Todos' | BlogCategory>('Todos');
-  const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
+  const [zoomedStudy, setZoomedStudy] = useState<ZoomableDocument | null>(null);
   const modalRef = useRef<HTMLDivElement | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
-
-  const filteredArticles = useMemo(() => {
-    if (activeCategory === 'Todos') return articles;
-    return articles.filter((art) => art.category === activeCategory);
-  }, [articles, activeCategory]);
 
   const activeArticle = useMemo(
     () => articles.find((a) => a.slug === selectedSlug) || null,
@@ -54,7 +102,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
 
     const timer = window.setTimeout(() => {
       const firstFocusable = modalRef.current?.querySelector<HTMLElement>(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        'button, [href], [tabindex]:not([tabindex="-1"])'
       );
       firstFocusable?.focus();
     }, 20);
@@ -63,24 +111,6 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
       if (e.key === 'Escape') {
         onSelectArticle(null);
         navigateToSeoRoute('/blog-beneficios-te-peruano', 'blog');
-        return;
-      }
-      if (e.key === 'Tab' && modalRef.current) {
-        const focusables = Array.from(
-          modalRef.current.querySelectorAll<HTMLElement>(
-            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-          )
-        ).filter((el) => !el.hasAttribute('disabled'));
-        if (focusables.length === 0) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
       }
     };
 
@@ -93,25 +123,6 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
     };
   }, [activeArticle, onSelectArticle]);
 
-  const handleOpenArticle = (article: BlogArticle) => {
-    onSelectArticle(article);
-    navigateToSeoRoute(`/blog-beneficios-te-peruano/${article.slug}`, 'blog', {
-      title: `${article.title} | Blog PRODENPEX`,
-      description: article.excerpt.slice(0, 155),
-    });
-  };
-
-  const handleShare = async (slug: string) => {
-    const shareUrl = `${window.location.origin}${withBasePath(`/blog-beneficios-te-peruano/${slug}`)}`;
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      setCopiedSlug(slug);
-      setTimeout(() => setCopiedSlug(null), 2000);
-    } catch {
-      // Clipboard fallback ignored cleanly
-    }
-  };
-
   return (
     <section
       id="blog"
@@ -119,149 +130,139 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
       aria-labelledby="blog-heading"
       className="bg-[#FAF7EB] text-[#174B14] py-10 sm:py-12 md:py-16 px-4 sm:px-6 md:px-10 overflow-hidden"
     >
-      <div className="max-w-[1440px] mx-auto">
-        <SlideReveal
-          direction="left"
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 sm:mb-8"
-        >
-          <div>
-            <p className="text-xs sm:text-[13px] font-bold uppercase tracking-widest text-[#246E12]">
-              Blog Informativo · Té Peruano y Huayopata
-            </p>
-            <h2
-              id="blog-heading"
-              className="font-display text-4xl md:text-6xl font-extrabold uppercase tracking-tight text-[#174B14] leading-[0.95] mt-2 text-balance"
-            >
-              BENEFICIOS DEL
-              <br />
-              <span className="text-[#246E12]">TÉ PERUANO.</span>
-            </h2>
-          </div>
-
-          <div
-            className="grid grid-cols-2 sm:inline-flex items-center gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-white border border-[#174B14]/12 w-full sm:w-auto shadow-xs"
-            role="tablist"
-            aria-label="Filtrar artículos por categoría"
+      <div className="max-w-[1440px] mx-auto space-y-6 sm:space-y-8">
+        <SlideReveal direction="left" className="max-w-3xl space-y-3">
+          <p className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold uppercase tracking-widest text-[#246E12]">
+            <FlaskConical className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Estudios Complementarios · Beneficios del Té Peruano</span>
+          </p>
+          <h2
+            id="blog-heading"
+            className="font-display text-4xl md:text-6xl font-extrabold uppercase tracking-tight text-[#174B14] leading-[0.95] text-balance"
           >
-            {CATEGORIES.map((cat) => {
-              const isSelected = activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`min-h-[44px] px-3 sm:px-4 py-2 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#174B14] text-[#EAC100] shadow-sm'
-                      : 'bg-transparent text-[#174B14] hover:bg-[#174B14]/8'
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
+            ESTUDIOS
+            <br />
+            <span className="text-[#246E12]">COMPLEMENTARIOS.</span>
+          </h2>
+          <p className="text-base text-[#174B14]/85 leading-relaxed">
+            Evidencia científica realizada por investigadores de la Universidad Nacional Mayor de San Marcos (UNMSM), UNALM y UNT sobre el potencial antioxidante, polifenoles y catequinas del té verde cultivado en Huayopata, Cusco.
+          </p>
         </SlideReveal>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeCategory}
-            initial={prefersReducedMotion ? false : {opacity: 0}}
-            animate={{opacity: 1}}
-            exit={prefersReducedMotion ? undefined : {opacity: 0}}
-            transition={{duration: 0.16, ease: SLIDE_EASE}}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+          {/* Left 6 Cols: Scientific Poster Image 2 (clickable to zoom) */}
+          <SlideReveal direction="left" className="lg:col-span-6">
+            <button
+              type="button"
+              onClick={() => setZoomedStudy(COMPLEMENTARY_STUDY_DOC)}
+              aria-label="Ampliar póster científico sobre potencial antioxidante del té verde de Huayopata"
+              className="group w-full bg-white rounded-3xl border border-[#174B14]/12 p-3 sm:p-5 shadow-md hover:shadow-xl hover:border-[#246E12]/40 transition-all duration-200 text-left cursor-pointer"
+            >
+              <div className="relative overflow-hidden rounded-2xl bg-white">
+                <img
+                  src={assetUrl(COMPLEMENTARY_STUDY_DOC.image)}
+                  alt={COMPLEMENTARY_STUDY_DOC.imageAlt}
+                  width={1200}
+                  height={1600}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                />
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#174B14]/92 text-[#EAC100] text-xs font-bold uppercase tracking-wider shadow-md absolute bottom-3 right-3">
+                  <ZoomIn className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Ampliar estudio</span>
+                </span>
+              </div>
+              <p className="mt-3 text-xs sm:text-sm text-[#174B14]/75 font-medium px-1">
+                Póster científico original — VI Congreso de Ciencias Agrarias (UNMSM · UNALM · UNT). Haz clic para leer en detalle.
+              </p>
+            </button>
+          </SlideReveal>
+
+          {/* Right 6 Cols: Structured Study Findings & Data Table */}
+          <SlideReveal
+            direction="right"
+            className="lg:col-span-6 bg-white rounded-3xl border border-[#174B14]/12 p-6 sm:p-8 shadow-sm space-y-6"
           >
-            {filteredArticles.map((article) => (
-              <article
-                key={article.slug}
-                className="group rounded-3xl border border-[#174B14]/12 bg-white flex flex-col justify-between overflow-hidden hover:border-[#174B14]/35 hover:shadow-md transition-all duration-200 shadow-xs"
+            <div className="space-y-2 border-b border-[#174B14]/10 pb-5">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+                UNMSM · UNALM · UNT · Proyecto N° 014-2016-INIA-PNIA
+              </p>
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold uppercase leading-tight text-[#174B14] text-balance">
+                Potencial antioxidante y contenido de polifenoles del té verde nacional
+              </h3>
+              <p className="text-sm text-[#174B14]/80 leading-relaxed">
+                Silvia Suárez-Cuna, María E. Villanueva-Espinoza y María E. Rodrigo-Rojas — Instituto de Bioquímica y Nutrición (UNMSM) y Facultad de Zootecnia (UNALM). Muestras de té verde de Huayopata, La Convención, Cusco (colaboración Ing. Cristóbal Mar Sota).
+              </p>
+            </div>
+
+            {/* Table 1 from the Poster */}
+            <div className="space-y-2.5">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+                Resultados en extractos acuosos al 0.15% (Tabla 1)
+              </p>
+              <div className="overflow-x-auto rounded-2xl border border-[#174B14]/12">
+                <table className="w-full text-left text-sm border-collapse">
+                  <thead className="bg-[#FAF7EB] text-[#174B14] text-xs uppercase tracking-wider">
+                    <tr>
+                      <th scope="col" className="px-4 py-3 font-bold">
+                        Ensayo
+                      </th>
+                      <th scope="col" className="px-4 py-3 font-bold text-right">
+                        T° Caliente (30 min)
+                      </th>
+                      <th scope="col" className="px-4 py-3 font-bold text-right">
+                        T° Frío (24 h)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#174B14]/10 tabular-nums">
+                    {LAB_RESULTS.map((row) => (
+                      <tr key={row.assay} className="hover:bg-[#FAF7EB]/50 transition-colors">
+                        <td className="px-4 py-3 font-semibold text-[#174B14]">{row.assay}</td>
+                        <td className="px-4 py-3 text-right text-[#174B14]/90">{row.hot}</td>
+                        <td className="px-4 py-3 text-right text-[#174B14]/90">{row.cold}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-xs text-[#174B14]/70 leading-relaxed">
+                TAC: Capacidad antioxidante equivalente a Trolox · AE: Ácido gálico · AA: Ácido ascórbico · CG: Catequina.
+              </p>
+            </div>
+
+            <div className="space-y-2 border-t border-[#174B14]/10 pt-5">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+                Conclusión del estudio espectrofotométrico
+              </p>
+              <p className="text-sm sm:text-base text-[#174B14]/90 leading-relaxed">
+                Los extractos acuosos de té verde de Huayopata obtenidos tanto en infusión caliente como en frío exhiben capacidad antioxidante y contenido equivalente de metabolitos secundarios. El barrido UV-Vis (200–500 nm) coincide con el pico de absorbancia de la catequina (278 nm), confirmando su aporte natural de polifenoles y flavonoides.
+              </p>
+            </div>
+
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={() => setZoomedStudy(COMPLEMENTARY_STUDY_DOC)}
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-[#174B14] text-[#EAC100] text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-[#246E12] hover:text-white transition-all duration-200 cursor-pointer"
               >
-                <div>
-                  <div
-                    className={`aspect-[16/10] w-full overflow-hidden ${
-                      article.image.includes('image_cb50fcd0')
-                        ? 'bg-white border-b border-[#174B14]/10 p-3'
-                        : 'bg-[#174B14]'
-                    }`}
-                  >
-                    <img
-                      src={assetUrl(article.image)}
-                      alt={article.title}
-                      width={1536}
-                      height={1024}
-                      loading="lazy"
-                      decoding="async"
-                      className={`w-full h-full transition-transform duration-500 group-hover:scale-[1.03] ${
-                        article.image.includes('image_cb50fcd0')
-                          ? 'object-contain'
-                          : `object-cover ${
-                              article.image.includes('image_66493ee5')
-                                ? 'object-[center_28%]'
-                                : 'object-center'
-                            }`
-                      }`}
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-
-                  <div className="p-6 space-y-3">
-                    <div className="flex items-center justify-between gap-2 text-xs text-[#246E12] font-bold uppercase tracking-wider">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center gap-1.5">
-                          <TeaSprigIcon className="w-4 h-4 shrink-0" />
-                          <span>{article.category}</span>
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="text-[#174B14]/75 font-semibold normal-case tabular-nums">
-                          {article.readMinutes} min de lectura
-                        </span>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => handleShare(article.slug)}
-                        className="inline-flex items-center justify-center gap-1 min-w-[44px] min-h-[44px] px-2.5 rounded-full text-xs font-semibold text-[#174B14]/75 hover:bg-[#174B14]/8 hover:text-[#174B14] transition-all cursor-pointer"
-                        aria-label={`Copiar enlace de ${article.title}`}
-                      >
-                        {copiedSlug === article.slug ? (
-                          <>
-                            <Check className="w-4 h-4 text-[#246E12]" />
-                            <span>Copiado</span>
-                          </>
-                        ) : (
-                          <Share2 className="w-4 h-4" />
-                        )}
-                      </button>
-                    </div>
-
-                    <h3 className="font-display text-2xl md:text-3xl font-extrabold uppercase leading-tight text-[#174B14]">
-                      {article.title}
-                    </h3>
-                    <p className="text-base text-[#174B14]/85 leading-relaxed">
-                      {article.excerpt}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="px-6 pb-6 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => handleOpenArticle(article)}
-                    className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-full bg-[#174B14] text-[#EAC100] text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-[#246E12] hover:text-white hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
-                  >
-                    Leer artículo completo
-                  </button>
-                </div>
-              </article>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+                <ZoomIn className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Ver estudio completo con zoom</span>
+              </button>
+            </div>
+          </SlideReveal>
+        </div>
       </div>
 
-      {/* Rounded Accessible Blog Reader Modal */}
+      {/* Zoomable Poster Viewer */}
+      <DocumentZoomModal
+        documentItem={zoomedStudy}
+        onClose={() => setZoomedStudy(null)}
+      />
+
+      {/* Deep-Link Legacy Article Reader Modal (for direct /blog-beneficios-te-peruano/:slug URLs) */}
       <AnimatePresence>
         {activeArticle && (
           <motion.div
@@ -298,28 +299,14 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                 </button>
               </div>
 
-              <div
-                className={`aspect-[16/9] w-full overflow-hidden ${
-                  activeArticle.image.includes('image_cb50fcd0')
-                    ? 'bg-white border-b border-[#174B14]/12 p-4'
-                    : 'bg-[#174B14]'
-                }`}
-              >
+              <div className="aspect-[16/9] w-full overflow-hidden bg-[#174B14]">
                 <img
                   src={assetUrl(activeArticle.image)}
                   alt={activeArticle.title}
                   width={1536}
                   height={1024}
                   decoding="async"
-                  className={`w-full h-full ${
-                    activeArticle.image.includes('image_cb50fcd0')
-                      ? 'object-contain'
-                      : `object-cover ${
-                          activeArticle.image.includes('image_66493ee5')
-                            ? 'object-[center_28%]'
-                            : 'object-center'
-                        }`
-                  }`}
+                  className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />
               </div>

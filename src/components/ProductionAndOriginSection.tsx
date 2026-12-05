@@ -1,7 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {
   ArrowUpRight,
-  Building2,
   ChevronLeft,
   ChevronRight,
   Globe,
@@ -10,9 +9,6 @@ import {
   MapPin,
   Pause,
   Play,
-  ShoppingCart,
-  Store,
-  Truck,
 } from 'lucide-react';
 import {AnimatePresence, motion, useInView, useReducedMotion} from 'motion/react';
 import {COMPANY_CONFIG, PRODUCTION_AREAS} from '../data/companyConfig';
@@ -907,9 +903,9 @@ export const ProductionAndOriginSection: React.FC = () => {
               <div className="w-12 h-1 rounded-full bg-[#174B14]" aria-hidden="true" />
             </SlideReveal>
 
-            <SlideStaggerGrid className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-              <SlideStaggerItem>
-                <div className="bg-white rounded-3xl border border-[#174B14]/10 p-6 sm:p-8 shadow-[0_16px_40px_-14px_rgba(23,75,20,0.12)]">
+            <SlideStaggerGrid className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+              <SlideStaggerItem className="flex">
+                <div className="w-full bg-white rounded-3xl border border-[#174B14]/10 p-6 sm:p-8 shadow-[0_16px_40px_-14px_rgba(23,75,20,0.12)] flex flex-col justify-between">
                   <div className="flex items-center gap-4 pb-5 border-b border-[#174B14]/10">
                     <div
                       className="w-12 h-12 rounded-2xl bg-[#246E12] text-white flex items-center justify-center shrink-0 shadow-sm"
@@ -922,46 +918,31 @@ export const ProductionAndOriginSection: React.FC = () => {
                         Canales Nacionales
                       </h3>
                       <p className="text-sm text-[#174B14]/75 font-medium mt-1">
-                        Distribución en todo el Perú
+                        {COMPANY_CONFIG.markets.nationalDistribution.headline}
                       </p>
                     </div>
                   </div>
 
-                  <ul className="mt-5 space-y-5">
-                    {COMPANY_CONFIG.markets.nationalChannels.map((ch) => {
-                      const ChannelIcon =
-                        ch.name === 'Autoservicios'
-                          ? Truck
-                          : ch.name === 'Tiendas naturistas'
-                            ? ShoppingCart
-                            : ch.name === 'Hoteles y gastronomía'
-                              ? Building2
-                              : Store;
-                      return (
-                        <li key={ch.name} className="flex items-start gap-4">
-                          <div
-                            className="w-11 h-11 rounded-full bg-[#246E12]/10 text-[#246E12] flex items-center justify-center shrink-0 mt-0.5"
-                            aria-hidden="true"
-                          >
-                            <ChannelIcon className="w-5 h-5" />
-                          </div>
-                          <div>
-                            <p className="font-bold text-base text-[#174B14] leading-snug">
-                              {ch.name}
-                            </p>
-                            <p className="text-sm text-[#174B14]/80 mt-0.5 leading-relaxed">
-                              {ch.detail}
-                            </p>
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                  <div className="mt-5 flex-1 flex flex-col items-center justify-center gap-4 text-center">
+                    <div className="w-full max-w-[240px] sm:max-w-[270px] mx-auto overflow-hidden rounded-2xl py-1">
+                      <img
+                        src={assetUrl('/assets/aistudio/image_8b476883.png')}
+                        alt="Mapa del Perú — Distribución nacional desde Huayopata, Cusco"
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-auto object-contain mix-blend-multiply scale-110"
+                      />
+                    </div>
+                    <p className="text-sm sm:text-base text-[#174B14]/85 leading-relaxed max-w-sm">
+                      {COMPANY_CONFIG.markets.nationalDistribution.summary}
+                    </p>
+                  </div>
                 </div>
               </SlideStaggerItem>
 
-              <SlideStaggerItem>
-                <div className="bg-white rounded-3xl border border-[#174B14]/10 p-6 sm:p-8 shadow-[0_16px_40px_-14px_rgba(23,75,20,0.12)]">
+              <SlideStaggerItem className="flex">
+                <div className="w-full bg-white rounded-3xl border border-[#174B14]/10 p-6 sm:p-8 shadow-[0_16px_40px_-14px_rgba(23,75,20,0.12)] flex flex-col">
                   <div className="flex items-center gap-4 pb-5 border-b border-[#174B14]/10">
                     <div
                       className="w-12 h-12 rounded-2xl bg-[#174B14] text-white flex items-center justify-center shrink-0 shadow-sm"

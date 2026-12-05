@@ -13,7 +13,7 @@ const NAV_ITEMS = [
   {label: 'Nosotros', path: '/nosotros', sectionId: 'nosotros'},
   {label: 'Huayopata', path: '/origen-huayopata', sectionId: 'origen-huayopata'},
   {label: 'Producción', path: '/produccion-industrial', sectionId: 'produccion'},
-  {label: 'Blog', path: '/blog-beneficios-te-peruano', sectionId: 'blog'},
+  {label: 'Estudios', path: '/blog-beneficios-te-peruano', sectionId: 'blog'},
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({activeSectionId}) => {

@@ -13,7 +13,18 @@ dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = Number(process.env.PORT) || 3000;
+function getPort(): number {
+  const portFlagIdx = process.argv.indexOf('--port');
+  if (portFlagIdx !== -1 && process.argv[portFlagIdx + 1]) {
+    const cliPort = Number(process.argv[portFlagIdx + 1]);
+    if (Number.isFinite(cliPort) && cliPort > 0) {
+      return cliPort;
+    }
+  }
+  return Number(process.env.PORT) || 3000;
+}
+
+const PORT = getPort();
 const DATA_DIR = path.resolve(__dirname, 'data');
 const BLOG_FILE = path.join(DATA_DIR, 'blog.json');
 const INQUIRIES_FILE = path.join(DATA_DIR, 'inquiries.json');
@@ -219,6 +230,10 @@ async function startServer() {
   app.set('trust proxy', true);
   app.use(express.json({limit: '32kb'}));
 
+  app.get('/api/health', (_req, res) => {
+    res.json({ok: true});
+  });
+
   // Google Maps runtime config endpoint
   app.get('/api/maps-config', (_req, res) => {
     const apiKey = process.env.VITE_GOOGLE_MAPS_API_KEY || process.env.GOOGLE_MAPS_API_KEY || '';
@@ -326,24 +341,34 @@ async function startServer() {
     if (!process.env.DISABLE_HMR) {
       process.env.DISABLE_HMR = 'true';
     }
-    const {createServer: createViteServer} = await import('vite');
-    const vite = await createViteServer({
-      server: {
-        middlewareMode: true,
-        hmr: process.env.DISABLE_HMR !== 'true',
-        ws: {
-          server: httpServer,
+    const isHmrDisabled = process.env.DISABLE_HMR === 'true';
+
+    const vitePromise = import('vite').then(({createServer: createViteServer}) =>
+      createViteServer({
+        server: {
+          middlewareMode: true,
+          hmr: isHmrDisabled ? false : {server: httpServer},
+          ...(isHmrDisabled ? {ws: false} : {}),
         },
-      },
-      appType: 'custom',
-    });
+        appType: 'custom',
+      })
+    );
+
     app.use('/assets', express.static(path.resolve(__dirname, 'public/assets')));
-    app.use(vite.middlewares);
+    app.use(async (req, res, next) => {
+      try {
+        const vite = await vitePromise;
+        vite.middlewares(req, res, next);
+      } catch (err) {
+        next(err);
+      }
+    });
 
     app.get('*', async (req, res, next) => {
       if (req.path.startsWith('/api/') || path.extname(req.path)) {
         return next();
       }
+      const vite = await vitePromise;
       try {
         const templatePath = path.resolve(__dirname, 'index.html');
         const rawTemplate = fs.readFileSync(templatePath, 'utf-8');
@@ -379,9 +404,23 @@ async function startServer() {
     });
   }
 
+  httpServer.on('error', (err) => {
+    console.error('Server listen error:', err);
+    process.exit(1);
+  });
+
+  const shutdown = () => {
+    httpServer.close(() => process.exit(0));
+  };
+  process.once('SIGTERM', shutdown);
+  process.once('SIGINT', shutdown);
+
   httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`PRODENPEX server running on http://0.0.0.0:${PORT}`);
   });
 }
 
-startServer();
+startServer().catch((err) => {
+  console.error('Failed to start PRODENPEX server:', err);
+  process.exit(1);
+});

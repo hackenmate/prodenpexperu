@@ -1,15 +1,8 @@
 import {lazy, Suspense, useEffect, useRef, useState} from 'react';
 import {
   ArrowRight,
-  Compass,
-  Factory,
-  FileText,
-  Handshake,
   Leaf,
-  Mail,
-  MapPin,
   Share2,
-  Users,
 } from 'lucide-react';
 import {motion, MotionConfig} from 'motion/react';
 import {Navbar} from './components/Navbar';
@@ -18,6 +11,7 @@ import {CatalogSection} from './components/CatalogSection';
 import {ProductionAndOriginSection} from './components/ProductionAndOriginSection';
 import {BlogSection} from './components/BlogSection';
 import {ContactSection} from './components/ContactSection';
+import {CertificationsCarouselSection} from './components/CertificationsCarouselSection';
 import {SharePage} from './components/SharePage';
 import {SLIDE_EASE} from './components/MotionPrimitives';
 import {COMPANY_CONFIG} from './data/companyConfig';
@@ -47,6 +41,7 @@ const SCROLL_SECTIONS = [
   'mapa-huayopata',
   'blog',
   'contacto',
+  'certificaciones',
 ];
 
 export default function App() {
@@ -165,7 +160,7 @@ export default function App() {
       const nearBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 100;
       if (nearBottom) {
-        setActiveSectionId('contacto');
+        setActiveSectionId('certificaciones');
         return;
       }
 
@@ -265,10 +260,11 @@ export default function App() {
 
   const footerRoutes = SEO_ROUTES.filter(
     (r) =>
-      r.path !== '/' &&
       r.path !== '/productos/te-verde' &&
-      r.path !== '/productos/te-negro'
+      r.path !== '/productos/te-negro' &&
+      r.path !== '/compartir'
   );
+  const shareRoute = SEO_ROUTES.find((r) => r.path === '/compartir');
 
   return (
     <MotionConfig reducedMotion="user">
@@ -372,7 +368,7 @@ export default function App() {
                 </section>
               )}
 
-              {/* 5. BLOG (#FAF7EB) */}
+              {/* 5. ESTUDIOS COMPLEMENTARIOS (#FAF7EB) */}
               <BlogSection
                 articles={articles}
                 selectedSlug={selectedArticleSlug}
@@ -381,113 +377,118 @@ export default function App() {
 
               {/* 6. CONTACTO COMERCIAL & ISO 9001:2015 (#174B14) */}
               <ContactSection />
+
+              {/* 7. CERTIFICADO ISO 9001:2015 & INSTITUCIONES — CARRUSEL LENTO (#FAF7EB) */}
+              <CertificationsCarouselSection />
             </div>
           )}
         </main>
 
         {/* FOOTER */}
-        <footer className="bg-[radial-gradient(ellipse_at_top_right,rgba(36,110,18,0.28),transparent_55%),linear-gradient(180deg,#10360E_0%,#0B280A_100%)] text-white border-t-2 border-[#EAC100] px-4 sm:px-6 md:px-10 py-8 sm:py-10">
+        <footer className="bg-[linear-gradient(180deg,#10360E_0%,#0B280A_100%)] text-white border-t-2 border-[#EAC100] px-4 sm:px-6 md:px-10 py-10 sm:py-12">
           <div className="max-w-[1440px] mx-auto">
-            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 pb-8 border-b border-[#246E12]/55">
-              {/* Brand Block */}
-              <div className="flex items-center gap-3.5 sm:gap-4 shrink-0">
-                <img
-                  src={assetUrl('/assets/optimized/prodenpex-logo.webp')}
-                  alt="Logo PRODENPEX Té MAR"
-                  width={64}
-                  height={64}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-contain bg-[#174B14] border border-[#EAC100]/50 shadow-md shrink-0"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="space-y-1">
-                  <p className="font-display text-2xl sm:text-[28px] font-extrabold uppercase tracking-wide leading-none">
-                    <span className="text-white">
-                      {COMPANY_CONFIG.tradeName}{' '}
-                      <span className="normal-case font-sans text-sm sm:text-base font-semibold tracking-normal text-white/90">
-                        s.a.c.
-                      </span>
-                    </span>{' '}
-                    <span className="text-[#EAC100]">- {COMPANY_CONFIG.brandMarkName}</span>
-                  </p>
-                  <p className="text-xs sm:text-sm text-white/80 leading-snug max-w-[260px]">
-                    Fábrica de Té MAR · {COMPANY_CONFIG.location.shortAddress}
-                  </p>
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 pb-8 border-b border-white/15 items-start">
+              {/* Left 4 Cols: Brand & Plant */}
+              <div className="md:col-span-4 space-y-4">
+                <div className="flex items-center gap-3.5">
+                  <img
+                    src={assetUrl('/assets/optimized/prodenpex-logo.webp')}
+                    alt="Logo PRODENPEX Té MAR"
+                    width={56}
+                    height={56}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-14 h-14 rounded-2xl object-contain bg-[#174B14] border border-[#EAC100]/50 shadow-md shrink-0"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div>
+                    <p className="font-display text-2xl sm:text-[26px] font-extrabold uppercase tracking-wide leading-none">
+                      <span className="text-white">
+                        {COMPANY_CONFIG.tradeName}{' '}
+                        <span className="normal-case font-sans text-sm font-semibold tracking-normal text-white/90">
+                          s.a.c.
+                        </span>
+                      </span>{' '}
+                      <span className="text-[#EAC100]">- {COMPANY_CONFIG.brandMarkName}</span>
+                    </p>
+                    <p className="text-xs sm:text-sm text-white/75 mt-1">
+                      Fábrica de Té MAR
+                    </p>
+                  </div>
                 </div>
+                <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-xs">
+                  {COMPANY_CONFIG.location.shortAddress}
+                </p>
               </div>
 
-              {/* Centered Icon + Label Route Grid Flanked by Hairline Dividers */}
+              {/* Center 5 Cols: Clean 2-Column Structured Navigation */}
               <nav
                 aria-label="Enlaces del pie de página"
-                className="w-full lg:w-auto lg:flex-1 lg:border-x lg:border-white/20 lg:px-8"
+                className="md:col-span-5 space-y-3"
               >
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap lg:justify-center gap-x-4 sm:gap-x-8 gap-y-4 sm:gap-y-5 max-w-[680px] mx-auto">
-                  {footerRoutes.map((route) => {
-                    const FooterIcon =
-                      route.path === '/productos'
-                        ? Leaf
-                        : route.path === '/nosotros'
-                          ? Users
-                          : route.path === '/origen-huayopata'
-                            ? MapPin
-                            : route.path === '/produccion-industrial'
-                              ? Factory
-                              : route.path === '/mercados'
-                                ? Handshake
-                                : route.path === '/ubicacion-huayopata'
-                                  ? Compass
-                                  : route.path === '/blog-beneficios-te-peruano'
-                                    ? FileText
-                                    : route.path === '/contacto'
-                                      ? Mail
-                                      : Share2;
-                    return (
+                <p className="text-xs font-bold uppercase tracking-widest text-[#EAC100]">
+                  Secciones del sitio
+                </p>
+                <ul className="grid grid-cols-2 gap-x-6 sm:gap-x-10 gap-y-2.5">
+                  {footerRoutes.map((route) => (
+                    <li key={route.path}>
                       <a
-                        key={route.path}
                         href={withBasePath(route.path)}
                         onClick={(e) => {
                           e.preventDefault();
                           navigateToSeoRoute(route.path, route.sectionId);
                         }}
-                        className="group flex flex-col items-start lg:items-center text-left lg:text-center gap-1.5 lg:min-w-[108px] text-xs sm:text-[13px] font-medium text-white/85 hover:text-[#EAC100] transition-colors py-1"
+                        className="inline-block text-xs sm:text-sm font-medium text-white/85 hover:text-[#EAC100] hover:underline underline-offset-4 transition-colors py-0.5"
                       >
-                        <FooterIcon
-                          className="w-5 h-5 text-white/85 group-hover:text-[#EAC100] transition-colors shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span className="leading-tight">{route.footerLabel}</span>
+                        {route.footerLabel}
                       </a>
-                    );
-                  })}
-                </div>
+                    </li>
+                  ))}
+                </ul>
               </nav>
 
-              {/* Right Return CTA */}
-              <a
-                href={withBasePath('/')}
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigateToSeoRoute('/', 'inicio');
-                }}
-                className="inline-flex items-center justify-center gap-2.5 min-h-[44px] w-full sm:w-auto px-6 py-2.5 rounded-full border-2 border-[#EAC100]/85 bg-white/5 hover:bg-[#EAC100] text-sm font-bold text-white hover:text-[#174B14] transition-all whitespace-nowrap shrink-0"
-              >
-                <span>Volver al inicio</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
+              {/* Right 3 Cols: Quick Actions */}
+              <div className="md:col-span-3 flex flex-col md:items-end gap-3.5">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#EAC100]">
+                  Acceso directo
+                </p>
+                <div className="flex flex-col sm:flex-row md:flex-col items-stretch sm:items-center md:items-end gap-3 w-full md:w-auto">
+                  {shareRoute && (
+                    <a
+                      href={withBasePath(shareRoute.path)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateToSeoRoute(shareRoute.path, shareRoute.sectionId);
+                      }}
+                      className="inline-flex items-center justify-center md:justify-end gap-2 min-h-[40px] text-xs sm:text-sm font-medium text-white/85 hover:text-[#EAC100] transition-colors"
+                    >
+                      <Share2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>{shareRoute.footerLabel}</span>
+                    </a>
+                  )}
+                  <a
+                    href={withBasePath('/')}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToSeoRoute('/', 'inicio');
+                    }}
+                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-[#EAC100]/80 bg-white/5 hover:bg-[#EAC100] text-xs sm:text-sm font-bold text-white hover:text-[#174B14] transition-all whitespace-nowrap"
+                  >
+                    <span>Volver al inicio</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
             </div>
 
-            <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-white/80">
+            <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-white/75">
               <span>
-                © {new Date().getFullYear()} {COMPANY_CONFIG.legalName} ({COMPANY_CONFIG.factoryName}), Fabricante de té verde y té negro a granel en Huayopata, Cusco.
+                © {new Date().getFullYear()} {COMPANY_CONFIG.legalName} ({COMPANY_CONFIG.factoryName}) · Huayopata, Cusco, Perú.
               </span>
-              <div className="flex items-center gap-4 shrink-0">
-                <span className="hidden sm:block h-5 w-px bg-white/20" aria-hidden="true" />
-                <span className="inline-flex items-center gap-2 font-bold text-[#EAC100]">
-                  <Leaf className="w-4 h-4 text-[#49A026] shrink-0" aria-hidden="true" />
-                  <span>RUC: {COMPANY_CONFIG.ruc.value}</span>
-                </span>
-              </div>
+              <span className="inline-flex items-center gap-2 font-bold text-[#EAC100] tabular-nums shrink-0">
+                <Leaf className="w-4 h-4 text-[#49A026] shrink-0" aria-hidden="true" />
+                <span>RUC: {COMPANY_CONFIG.ruc.value}</span>
+              </span>
             </div>
           </div>
         </footer>

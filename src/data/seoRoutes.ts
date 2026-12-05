@@ -103,10 +103,10 @@ export const SEO_ROUTES: SeoMetaConfig[] = [
   {
     path: '/blog-beneficios-te-peruano',
     sectionId: 'blog',
-    footerLabel: 'Blog del té peruano',
-    title: 'Blog del Té Perú: Té Verde y Té Negro | PRODENPEX',
+    footerLabel: 'Estudios complementarios',
+    title: 'Estudios Complementarios y Beneficios del Té Peruano | PRODENPEX',
     description:
-      'Artículos técnicos sobre el té verde del Perú, té negro peruano y la tradición productora de Huayopata, Cusco por PRODENPEX – Té MAR.',
+      'Estudios científicos de UNMSM, UNALM y UNT sobre el potencial antioxidante, polifenoles y catequinas del té verde peruano de Huayopata, Cusco.',
     changefreq: 'weekly',
     priority: '0.85',
   },
@@ -119,6 +119,16 @@ export const SEO_ROUTES: SeoMetaConfig[] = [
       'Cotiza directo con nuestra fábrica de té en Perú. Despacho mayorista en sacos a granel de té verde y té negro marca Té MAR – PRODENPEX.',
     changefreq: 'monthly',
     priority: '0.9',
+  },
+  {
+    path: '/certificaciones',
+    sectionId: 'certificaciones',
+    footerLabel: 'Certificado ISO 9001',
+    title: 'Certificado ISO 9001:2015 e Instituciones | PRODENPEX',
+    description:
+      'Certificado ISO 9001:2015 CQ 9143-PE (SMC, IAF, SAS) y respaldo académico de universidades peruanas para PRODENPEX – Fábrica de Té MAR.',
+    changefreq: 'monthly',
+    priority: '0.8',
   },
   {
     path: '/compartir',
