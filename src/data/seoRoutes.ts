@@ -16,7 +16,7 @@ export const SEO_ROUTES: SeoMetaConfig[] = [
     footerLabel: 'Inicio',
     title: 'Fábrica de Té en Perú | Té MAR – PRODENPEX (Té a Granel)',
     description:
-      'Fábrica de té en Perú con 81 años de trayectoria. Té verde y té negro peruano marca Té MAR en sacos a granel desde Huayopata, Cusco. Cotiza directo.',
+      'PRODENPEX procesa té verde y té negro en su planta de Huayopata, La Convención, Cusco. Conoce la fábrica Té MAR y consulta por suministro mayorista a granel.',
     changefreq: 'weekly',
     priority: '1.0',
   },
@@ -54,9 +54,9 @@ export const SEO_ROUTES: SeoMetaConfig[] = [
     path: '/nosotros',
     sectionId: 'nosotros',
     footerLabel: 'Nosotros',
-    title: 'Fábrica de Té en Perú – 81 Años | PRODENPEX Té MAR',
+    title: 'PRODENPEX – Fábrica de Té MAR en Huayopata, Cusco',
     description:
-      'Conoce PRODENPEX, fábrica de té en Perú con 81 años de tradición familiar en Huayopata, Cusco, elaborando té verde y té negro marca Té MAR.',
+      'Conoce PRODENPEX, planta procesadora de té verde y té negro ubicada en Huayopata, La Convención, Cusco. Su marca comercial es Té MAR.',
     changefreq: 'monthly',
     priority: '0.9',
   },
@@ -84,9 +84,9 @@ export const SEO_ROUTES: SeoMetaConfig[] = [
     path: '/mercados',
     sectionId: 'mercados',
     footerLabel: 'Mercados y canales',
-    title: 'Exportador de Té Perú a Granel | PRODENPEX Té MAR',
+    title: 'Suministro de Té Peruano al por Mayor | PRODENPEX',
     description:
-      'Fábrica de té en Perú con abastecimiento mayorista de té verde y té negro en sacos a granel para mercado nacional y exportación internacional.',
+      'PRODENPEX atiende consultas de suministro mayorista de té verde y té negro a granel para el mercado nacional y operaciones de exportación.',
     changefreq: 'monthly',
     priority: '0.8',
   },
