@@ -174,7 +174,7 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
     id: 'envasado',
     title: 'Almacén de envasado',
     description:
-      'En sacos a granel con doble envase —uno externo de polietileno y otro interior de polipropileno—, dirigidos a compradores nacionales e internacionales de los sectores mayorista, industrial y farmacéutico.',
+      'Envasado a granel en sacos de 45 kg con doble barrera —exterior de polipropileno tejido e interior de polietileno grado alimentario—, formulado para preservar las propiedades del té en cadenas de suministro nacionales e internacionales.',
     photoSlotLabel: 'Almacén de envasado a granel',
     image: '/assets/aistudio/image_68c80cec.png',
     objectPositionClass: 'object-center',

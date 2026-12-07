@@ -20,7 +20,7 @@ const COMPLEMENTARY_STUDY_DOC: ZoomableDocument = {
   title: 'Potencial Antioxidante y Polifenoles del Té Verde Nacional',
   subtitle:
     'Investigación realizada por el Instituto de Bioquímica y Nutrición (UNMSM) y Facultad de Zootecnia (UNALM), con participación de la UNT sobre muestras de té verde de Huayopata, Cusco.',
-  image: '/assets/aistudio/image_7ffee914.png',
+  image: '/assets/aistudio/Estudio_universidad_prodenpex_80887283.png',
   imageAlt:
     'Póster científico: Potencial antioxidante y contenidos de polifenoles del té verde nacional (Huayopata, Cusco) — UNMSM, UNALM y UNT',
   details: [
@@ -38,7 +38,7 @@ const COMPLEMENTARY_STUDY_DOC: ZoomableDocument = {
     },
     {
       label: 'Colaboración en origen',
-      value: 'Ing. Cristóbal Mar Sota — Huayopata, La Convención, Cusco, Perú',
+      value: 'Arq. Cristóbal Mar Sota — Huayopata, La Convención, Cusco, Perú',
     },
     {
       label: 'Metodología',
@@ -211,7 +211,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                   Potencial antioxidante y contenido de polifenoles del té verde nacional
                 </h3>
                 <p className="text-sm text-[#174B14]/85 leading-relaxed">
-                  Silvia Suárez-Cuna, María E. Villanueva-Espinoza y María E. Rodrigo-Rojas — Instituto de Bioquímica y Nutrición (UNMSM) y Facultad de Zootecnia (UNALM). Muestras de té verde de Huayopata, La Convención, Cusco (colaboración Ing. Cristóbal Mar Sota).
+                  Silvia Suárez-Cuna, María E. Villanueva-Espinoza y María E. Rodrigo-Rojas — Instituto de Bioquímica y Nutrición (UNMSM) y Facultad de Zootecnia (UNALM). Muestras de té verde de Huayopata, La Convención, Cusco (colaboración Arq. Cristóbal Mar Sota).
                 </p>
               </div>
 
