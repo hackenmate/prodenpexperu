@@ -3,7 +3,7 @@ import {motion, useInView, useReducedMotion, useScroll, useSpring} from 'motion/
 
 export const SLIDE_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-export type SlideDirection = 'up' | 'down' | 'left' | 'right' | 'zoom';
+type SlideDirection = 'up' | 'down' | 'left' | 'right' | 'zoom';
 
 interface SlideRevealProps {
   children: React.ReactNode;

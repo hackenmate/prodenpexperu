@@ -5,7 +5,7 @@ interface TeaIconProps {
 }
 
 /**
- * Brote apical de Camellia sinensis (dos hojas y un cogollo) con nervaduras finas.
+ * Brote apical de Camellia sinensis Kuntze (dos hojas y un cogollo) con nervaduras finas.
  */
 export const TeaSprigIcon: React.FC<TeaIconProps> = ({className = 'w-5 h-5'}) => (
   <svg

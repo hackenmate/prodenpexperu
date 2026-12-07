@@ -64,7 +64,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute, onOpenLogoZo
   );
 
   const shareUrl = `${normalizedBaseUrl}${activeDest.path}`;
-  const shareMessage = `Te comparto la web oficial de PRODENPEX (Fábrica de té en Huayopata, Cusco, Perú): ${activeDest.label}`;
+  const shareMessage = `Te comparto la web oficial de PRODENPEX s.a.c. (Fábrica de té en Huayopata, Cusco, Perú): ${activeDest.label}`;
 
   useEffect(() => {
     let active = true;
@@ -201,7 +201,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute, onOpenLogoZo
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#EAC100] hover:text-white transition-colors"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Volver al sitio principal de PRODENPEX</span>
+            <span>Volver al sitio principal de PRODENPEX s.a.c.</span>
           </a>
 
           <div className="mt-5 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -215,7 +215,12 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute, onOpenLogoZo
               >
                 COMPARTIR
                 <br />
-                <span className="text-[#EAC100]">PRODENPEX.</span>
+                <span className="text-[#EAC100]">
+                  PRODENPEX{' '}
+                  <span className="normal-case font-sans text-2xl sm:text-3xl md:text-4xl font-semibold tracking-normal">
+                    s.a.c.
+                  </span>
+                </span>
               </h1>
             </div>
 
@@ -433,7 +438,7 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute, onOpenLogoZo
                 <button
                   type="button"
                   onClick={onOpenLogoZoom}
-                  aria-label="Ampliar logo oficial Té MAR PRODENPEX"
+                  aria-label="Ampliar logo oficial Té MAR PRODENPEX s.a.c."
                   className="w-28 h-28 rounded-2xl overflow-hidden border border-[#EAC100]/40 hover:scale-105 transition-transform duration-200 cursor-zoom-in"
                 >
                   <img
@@ -449,7 +454,10 @@ export const SharePage: React.FC<SharePageProps> = ({onSelectRoute, onOpenLogoZo
               <div className="sm:col-span-8 p-4 flex flex-col justify-center">
                 <p className="text-xs break-all text-[#174B14]/60 truncate">{shareUrl}</p>
                 <p className="font-display text-xl font-bold uppercase text-[#174B14] mt-1">
-                  {activeDest.label} | {COMPANY_CONFIG.tradeName}
+                  {activeDest.label} | PRODENPEX{' '}
+                  <span className="normal-case font-sans text-sm font-semibold tracking-normal">
+                    s.a.c.
+                  </span>
                 </p>
                 <p className="text-xs text-[#174B14]/75 mt-1 line-clamp-2">
                   {activeDest.description}

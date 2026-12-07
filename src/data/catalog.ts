@@ -4,18 +4,26 @@ export const PRODUCT_LINES: ProductLineMeta[] = [
   {
     id: 'te-verde',
     slug: 'te-verde',
-    numberLabel: '01 / LÍNEA A GRANEL',
+    numberLabel: '01 / LÍNEA EN SACOS',
     name: 'Línea de té verde',
     description:
-      'PRODENPEX elabora y comercializa té verde peruano marca Té MAR exclusivamente a granel en sacos desde Fábrica de Té MAR en Huayopata, La Convención, Cusco.',
+      'Hoja sin oxidar fijada por vapor temprano en Huayopata, La Convención. Perfil fresco, vegetal y ligero en taza.',
   },
   {
     id: 'te-negro',
     slug: 'te-negro',
-    numberLabel: '02 / LÍNEA A GRANEL',
+    numberLabel: '02 / LÍNEA EN SACOS',
     name: 'Línea de té negro',
     description:
-      'Elaboración tradicional de té negro peruano marca Té MAR en Fábrica de Té MAR – PRODENPEX, suministrado íntegramente a granel en sacos sin subproductos.',
+      'Oxidación completa y enrollado tradicional en Huayopata, La Convención. Mayor cuerpo, intensidad y presencia en taza.',
+  },
+  {
+    id: 'te-rojo',
+    slug: 'te-rojo',
+    numberLabel: '03 / LÍNEA EN SACOS',
+    name: 'Línea de té rojo',
+    description:
+      'Oxidación parcial controlada en Huayopata, La Convención. Tono rojizo y carácter equilibrado entre frescura y cuerpo.',
   },
 ];
 
@@ -23,35 +31,52 @@ export const HISTORICAL_PRODUCTS: HistoricalProduct[] = [
   {
     id: 'te-verde-a-granel',
     lineId: 'te-verde',
-    name: 'Té verde a granel en sacos',
+    name: 'Té verde Té MAR',
     image: '/assets/aistudio/image_f6085833.png',
     description:
-      'Té verde peruano puro de Huayopata sin mezclas, subproductos ni fraccionamiento en infusiones.',
+      'Fijación térmica inmediata tras la recolección de brotes tiernos de Camellia sinensis Kuntze para conservar polifenoles y flavonoides con notas herbales limpias.',
     characteristics: [
-      'Hoja de té verde de La Convención procesada mediante fijación temprana para conservar polifenoles',
-      'Dirigido a envasadores, distribuidores mayoristas e industria alimentaria',
-      'Procesado en Fábrica de Té MAR – PRODENPEX, Sector Yanayaco Chico s/n, Huayopata',
+      'Cultivo bajo sombra arbórea natural a 1,853 m s. n. m.',
+      'Vaporizado temprano que preserva el color vivo y la frescura de la hoja.',
+      'Tamizado uniforme en grado 20/40 para envasado e industria alimentaria y farmacéutica.',
     ],
-    presentations: ['Exclusivamente a granel en sacos para despacho mayorista e industrial'],
+    presentations: ['Sacos sellados desde planta · Lotes trazables'],
     commercialInfo:
-      'Suministro directo desde planta por lote o programación anual según volumen requerido.',
-    availabilityLabel: 'Venta exclusiva a granel en sacos · Despacho mayorista',
+      'Programación por lote o contrato anual directo de planta según volumen requerido.',
+    availabilityLabel: 'Sin oxidación · Cosecha en altura',
   },
   {
     id: 'te-negro-a-granel',
     lineId: 'te-negro',
-    name: 'Té negro a granel en sacos',
-    image: '/assets/aistudio/image_25299e3e.png',
+    name: 'Té negro Té MAR',
+    image: '/assets/aistudio/image_8637c07b.png',
     description:
-      'Té negro peruano puro elaborado en Huayopata con oxidación controlada, sin subproductos ni mezclas aromatizadas.',
+      'Marchitamiento en zarandas y fermentación controlada que desarrollan un licor oscuro, aroma cálido y carácter intenso en infusión.',
     characteristics: [
-      'Hoja de té negro tradicional de La Convención con aroma cálido, cuerpo firme y color ámbar',
-      'Suministro directo de fábrica para compradores mayoristas, industria y envasadores',
-      'Trazabilidad desde plantaciones tipo jardín en ceja de selva cusqueña',
+      'Deshidratación previa y enrulamiento mecánico tradicional en planta.',
+      'Oxidación completa de la hoja para mayor astringencia y cuerpo firme.',
+      'Clasificación en grado 20/40 de alto rendimiento por extracción.',
     ],
-    presentations: ['Exclusivamente a granel en sacos según especificación de pedido'],
+    presentations: ['Sacos cerrados de planta · Nacional y exportación'],
     commercialInfo:
-      'Despacho directo desde planta para mercado nacional y exportación internacional.',
-    availabilityLabel: 'Venta exclusiva a granel en sacos · Despacho mayorista',
+      'Suministro continuo directo desde Sector Yanayaco Chico s/n, Huayopata.',
+    availabilityLabel: 'Oxidación completa · Cuerpo firme',
+  },
+  {
+    id: 'te-rojo-a-granel',
+    lineId: 'te-rojo',
+    name: 'Té rojo Té MAR',
+    image: '/assets/aistudio/image_b8cd0e5f.png',
+    description:
+      'Oxidación parcial ajustada en planta para lograr una infusión cobriza de carácter balanceado entre ligereza aromática y cuerpo medio.',
+    characteristics: [
+      'Curva de oxidación intermedia detenida en su punto de equilibrio.',
+      'Licor de tono rojizo limpio y suavidad persistente al paladar.',
+      'Presentación en grado 20/40 lista para mezcla o envasado directo.',
+    ],
+    presentations: ['Sacos cerrados de planta · Pedidos bajo programación'],
+    commercialInfo:
+      'Coordinación directa de planta para distribuidores, hoteles, casas envasadoras e industria alimentaria y farmacéutica.',
+    availabilityLabel: 'Oxidación intermedia · Tono rojizo',
   },
 ];

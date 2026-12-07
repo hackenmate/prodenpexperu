@@ -118,6 +118,8 @@ export default function App() {
         setActiveTeaLine('te-verde');
       } else if (path === '/productos/te-negro') {
         setActiveTeaLine('te-negro');
+      } else if (path === '/productos/te-rojo') {
+        setActiveTeaLine('te-rojo');
       }
 
       const route = SEO_ROUTES.find((r) => r.path === path);
@@ -135,7 +137,7 @@ export default function App() {
         }
       } else {
         setIsUnknownRoute(true);
-        document.title = 'Página no encontrada (404) | PRODENPEX';
+        document.title = 'Página no encontrada (404) | PRODENPEX s.a.c.';
         document
           .querySelector('meta[name="robots"]')
           ?.setAttribute('content', 'noindex, nofollow');
@@ -267,13 +269,13 @@ export default function App() {
     if (found) {
       setIsUnknownRoute(false);
       updateDocumentSeo({
-        title: `${found.title} | Estudios PRODENPEX`,
+        title: `${found.title} | Estudios PRODENPEX s.a.c.`,
         description: found.excerpt.slice(0, 155),
         path: `/blog-beneficios-te-peruano/${found.slug}`,
       });
     } else {
       setIsUnknownRoute(true);
-      document.title = 'Página no encontrada (404) | PRODENPEX';
+      document.title = 'Página no encontrada (404) | PRODENPEX s.a.c.';
       document
         .querySelector('meta[name="robots"]')
         ?.setAttribute('content', 'noindex, nofollow');
@@ -285,6 +287,7 @@ export default function App() {
     (r) =>
       r.path !== '/productos/te-verde' &&
       r.path !== '/productos/te-negro' &&
+      r.path !== '/productos/te-rojo' &&
       r.path !== '/compartir'
   );
   const shareRoute = SEO_ROUTES.find((r) => r.path === '/compartir');
@@ -344,7 +347,7 @@ export default function App() {
                     }}
                     className="font-bold underline hover:text-[#246E12]"
                   >
-                    Volver a la página principal de PRODENPEX
+                    Volver a la página principal de PRODENPEX s.a.c.
                   </a>
                 </div>
               )}
@@ -418,7 +421,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setIsLogoZoomed(true)}
-                    aria-label="Ampliar logo oficial Té MAR PRODENPEX"
+                    aria-label="Ampliar logo oficial Té MAR PRODENPEX s.a.c."
                     className="w-14 h-14 rounded-2xl overflow-hidden bg-[#174B14] border border-[#EAC100]/50 shadow-md shrink-0 hover:scale-105 transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] cursor-zoom-in"
                   >
                     <img
@@ -435,7 +438,7 @@ export default function App() {
                   <div>
                     <p className="font-display text-2xl sm:text-[26px] font-extrabold uppercase tracking-wide leading-none">
                       <span className="text-white">
-                        {COMPANY_CONFIG.tradeName}{' '}
+                        PRODENPEX{' '}
                         <span className="normal-case font-sans text-sm font-semibold tracking-normal text-white/90">
                           s.a.c.
                         </span>
@@ -527,7 +530,7 @@ export default function App() {
           isOpen={isLogoZoomed}
           src={COMPANY_CONFIG.logo.src}
           alt={COMPANY_CONFIG.logo.alt}
-          ariaLabel="Logo oficial Té MAR PRODENPEX ampliado"
+          ariaLabel="Logo oficial Té MAR PRODENPEX s.a.c. ampliado"
           maxWidthClass="max-w-xl"
           onClose={handleCloseLogoZoom}
         />

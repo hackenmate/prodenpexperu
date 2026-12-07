@@ -41,7 +41,7 @@ export function stripBasePath(pathname: string): string {
   return stripped === '/' ? '/' : stripped.replace(/\/+$/, '');
 }
 
-export function getCanonicalBaseUrl(): string {
+function getCanonicalBaseUrl(): string {
   const configured = (import.meta.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '');
   if (configured && configured.startsWith('http')) {
     return configured;

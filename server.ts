@@ -126,7 +126,7 @@ function injectSeoHtml(
   }
 
   if (blogArticle) {
-    const title = `${blogArticle.title} | Estudios PRODENPEX`;
+    const title = `${blogArticle.title} | Estudios PRODENPEX s.a.c.`;
     const description = blogArticle.excerpt.slice(0, 160);
     const canonicalUrl = `${siteUrl}/blog-beneficios-te-peruano/${blogArticle.slug}`;
     const articleImage = blogArticle.image.startsWith('http')
@@ -150,7 +150,7 @@ function injectSeoHtml(
     return {html, status: 200};
   }
 
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, '<title>Página no encontrada (404) | PRODENPEX</title>');
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, '<title>Página no encontrada (404) | PRODENPEX s.a.c.</title>');
   html = replaceMetaContent(html, 'name', 'robots', 'noindex, nofollow');
   html = html.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>\s*/i, '');
   return {html, status: 404, xRobotsTag: 'noindex, nofollow'};

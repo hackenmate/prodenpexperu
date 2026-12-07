@@ -28,7 +28,7 @@ export const ContactSection: React.FC = () => {
         >
           <div className="max-w-2xl space-y-3">
             <p className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#EAC100]">
-              Contacto Comercial · PRODENPEX
+              Contacto Comercial · PRODENPEX <span className="normal-case">s.a.c.</span>
             </p>
             <h2
               id="contacto-heading"

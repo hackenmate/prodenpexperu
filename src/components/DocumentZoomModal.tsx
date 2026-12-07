@@ -4,7 +4,7 @@ import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {assetUrl} from '../seo';
 import {SLIDE_EASE} from './MotionPrimitives';
 
-export interface DocumentZoomDetail {
+interface DocumentZoomDetail {
   label: string;
   value: string;
 }

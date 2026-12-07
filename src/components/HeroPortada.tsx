@@ -19,7 +19,7 @@ export const HeroPortada: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState(!prefersReducedMotion);
   const [hasEnded, setHasEnded] = useState(false);
 
-  const videoSrc = assetUrl('/assets/aistudio/videointro3.0_c21b6d06.mp4');
+  const videoSrc = assetUrl('/assets/aistudio/videointrofinal_95d75fe9.mp4');
 
   useEffect(() => {
     const videoEl = videoRef.current;
@@ -97,7 +97,7 @@ export const HeroPortada: React.FC = () => {
           {!isVideoReady && (
             <img
               src={assetUrl('/assets/optimized/hero_portada_poster.webp')}
-              alt="Fábrica de Té MAR – PRODENPEX en Huayopata, Cusco"
+              alt="Fábrica de Té MAR – PRODENPEX s.a.c. en Huayopata, Cusco"
               width={1280}
               height={720}
               fetchPriority="high"
@@ -201,9 +201,9 @@ export const HeroPortada: React.FC = () => {
             </h1>
 
             <p className="text-sm lg:text-base text-white/95 font-normal leading-snug max-w-2xl md:text-right">
-              Té verde y té negro del Perú en sacos a granel directo de Fábrica de{' '}
+              Té verde, té negro y té rojo del Perú en sacos a granel directo de la Fábrica de{' '}
               <br className="hidden sm:inline" />
-              <span className="whitespace-nowrap">Té MAR – PRODENPEX.</span>
+              <span className="whitespace-nowrap">Té MAR – PRODENPEX s.a.c.</span>
             </p>
           </div>
         </motion.div>

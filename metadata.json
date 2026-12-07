@@ -1,6 +1,6 @@
 {
   "name": "Fábrica de Té Perú | PRODENPEX Exportador de Té Mayorista",
-  "description": "PRODENPEX (Té MAR): fábrica de té en Perú con 81 años de trayectoria en Huayopata, Cusco y despacho mayorista en sacos a granel de té verde y té negro con certificación ISO 9001.",
+  "description": "PRODENPEX s.a.c. (Té MAR): fábrica de té en Perú con 81 años de trayectoria en Huayopata, Cusco y despacho mayorista en sacos a granel de té verde, té negro y té rojo con certificación ISO 9001.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

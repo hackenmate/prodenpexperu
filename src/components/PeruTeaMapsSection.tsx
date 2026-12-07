@@ -219,7 +219,10 @@ const InteractiveHuayopataMap: React.FC = () => {
             Planta Industrial · Huayopata, Cusco
           </p>
           <h3 className="font-display text-3xl font-extrabold uppercase tracking-tight mt-1.5 text-balance">
-            {COMPANY_CONFIG.location.placeName}
+            Fábrica de Té MAR – PRODENPEX{' '}
+            <span className="normal-case font-sans text-lg font-semibold tracking-normal">
+              s.a.c.
+            </span>
           </h3>
           <p className="text-sm text-[#174B14]/85 mt-1">
             {COMPANY_CONFIG.location.address}
@@ -494,7 +497,10 @@ export const PeruTeaMapsSection: React.FC = () => {
                   <span>Ubicación GPS verificada</span>
                 </div>
                 <h3 className="font-display text-3xl font-extrabold uppercase leading-tight text-[#174B14]">
-                  {COMPANY_CONFIG.location.placeName}
+                  Fábrica de Té MAR – PRODENPEX{' '}
+                  <span className="normal-case font-sans text-lg font-semibold tracking-normal">
+                    s.a.c.
+                  </span>
                 </h3>
                 <p className="text-base text-[#174B14]/90 leading-relaxed">
                   {COMPANY_CONFIG.location.address}
@@ -533,7 +539,7 @@ export const PeruTeaMapsSection: React.FC = () => {
               className="lg:col-span-7 min-h-[340px] sm:min-h-[420px] lg:min-h-[540px] lg:h-auto rounded-3xl border border-white/15 bg-[#10360E] overflow-hidden shadow-xl"
             >
               <iframe
-                title="Mapa de ubicación Fábrica de Té MAR – PRODENPEX en Huayopata, Cusco"
+                title="Mapa de ubicación Fábrica de Té MAR – PRODENPEX s.a.c. en Huayopata, Cusco"
                 src={EMBED_MAP_URL}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

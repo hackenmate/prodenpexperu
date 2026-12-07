@@ -1,20 +1,20 @@
 import type {ProductionArea} from '../types';
 
 export const COMPANY_CONFIG = {
-  tradeName: 'PRODENPEX',
+  tradeName: 'PRODENPEX s.a.c.',
   legalName: 'PRODENPEX s.a.c.',
   brandMarkName: 'Té MAR',
-  factoryName: 'Fábrica de Té MAR – PRODENPEX',
+  factoryName: 'Fábrica de Té MAR – PRODENPEX s.a.c.',
   logo: {
     src: '/assets/aistudio/3994e386-0def-4227-bb41-3a6facf7ede6_40962aac.png',
-    alt: 'Logo oficial Té MAR – PRODENPEX (Green Tea · Black Tea · Red Tea)',
+    alt: 'Logo oficial Té MAR – PRODENPEX s.a.c. (Green Tea · Black Tea · Red Tea)',
   },
-  activity: 'Procesamiento, fabricación y despacho mayorista a granel en sacos de té verde y té negro peruano.',
+  activity: 'Procesamiento, fabricación y suministro en sacos de té verde, té negro y té rojo peruano.',
   ruc: {
     value: '20400222011',
   },
   location: {
-    placeName: 'Fábrica de Té MAR – PRODENPEX',
+    placeName: 'Fábrica de Té MAR – PRODENPEX s.a.c.',
     address: 'Sector Yanayaco Chico s/n, distrito de Huayopata, provincia de La Convención, Cusco, Perú',
     shortAddress: 'Sector Yanayaco Chico s/n, Huayopata, La Convención, Cusco, Perú',
     district: 'Huayopata',
@@ -37,10 +37,12 @@ export const COMPANY_CONFIG = {
     familyTraditionHeadline: 'Tradición familiar vinculada a la fabricación de té',
     experienceYears: 81,
     familyYearsLabel: '81 años de trayectoria familiar',
+    resena:
+      'En el año 1910, el Dr. B. Latorre Mar, siendo Senador de la República del Perú, hizo traer las semillas del té «Camellia sinensis Kuntze» de la Prov. Yunnan en la República China, brotando satisfactoriamente en su hacienda Huyro. Desde aquella vez, la familia Mar, por tradición familiar y por generaciones, venimos industrializando el té negro y, acorde con nuestra política innovadora, realizamos pasantías en fábricas de té en la China; luego, desde hace 15 años, venimos fabricando el té verde de alta calidad cumpliendo los estándares correspondientes, constituyéndonos como los PIONEROS DEL TÉ EN EL PERÚ.',
     pillars: [
       'Tradición familiar vinculada a la elaboración e industria del té en el sur del Perú.',
-      'Planta Fábrica de Té MAR – PRODENPEX ubicada en Sector Yanayaco Chico s/n, Huayopata, La Convención, Cusco.',
-      'Elaboración de té verde y té negro comercializados íntegramente a granel en sacos para abastecimiento mayorista.',
+      'Planta de la Fábrica de Té MAR – PRODENPEX s.a.c. ubicada en Sector Yanayaco Chico s/n, Huayopata, La Convención, Cusco.',
+      'Elaboración de té verde, té negro y té rojo en sacos para envasadores e industria alimentaria y farmacéutica.',
       'Plantaciones propias tipo jardín en ceja de selva cusqueña.',
     ],
   },
@@ -51,7 +53,7 @@ export const COMPANY_CONFIG = {
         whatsappHref:
           'https://wa.me/51989911414?text=' +
           encodeURIComponent(
-            'Hola PRODENPEX, deseo solicitar cotización e información comercial sobre sus líneas de té verde y té negro a granel en sacos.'
+            'Hola PRODENPEX s.a.c., deseo solicitar cotización e información comercial sobre sus líneas de té verde, té negro y té rojo en sacos.'
           ),
       },
       {
@@ -65,7 +67,7 @@ export const COMPANY_CONFIG = {
       },
     ],
     directNotice:
-      'Atención directa de planta para pedidos mayoristas, envasadores, industria alimentaria y exportación en sacos a granel.',
+      'Atención directa de planta para pedidos mayoristas, envasadores, industria alimentaria y farmacéutica, y exportación en sacos a granel.',
   },
   markets: {
     nationalDistribution: {
@@ -76,11 +78,11 @@ export const COMPANY_CONFIG = {
     internationalMarkets: [
       {
         name: 'Europa',
-        statusNote: 'Despacho de lotes a granel en sacos para importadores y casas envasadoras.',
+        statusNote: 'Despacho de lotes a granel en sacos para importadores, casas envasadoras e industria alimentaria y farmacéutica.',
       },
       {
         name: 'Estados Unidos',
-        statusNote: 'Suministro industrial de té verde y té negro peruano según volumen requerido.',
+        statusNote: 'Suministro industrial de té verde, té negro y té rojo peruano según volumen requerido.',
       },
       {
         name: 'Sudamérica',
@@ -107,10 +109,10 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
     title: 'Materia prima',
     description:
       'Traslado e ingreso a la planta industrial en sacos con hojas y brotes frescos de la especie "Camellia sinensis Kuntze" para el control de calidad y pesado, luego almacenamiento.',
-    photoSlotLabel: 'Traslado de cosecha hacia planta',
-    image: '/assets/aistudio/image_bb3fa913.png',
+    photoSlotLabel: 'Traslado de cosecha hacia la planta industrial',
+    image: '/assets/aistudio/image_a33e65f7.png',
     isPortraitImage: true,
-    objectPositionClass: 'object-[center_52%]',
+    objectPositionClass: 'object-[center_55%]',
   },
   {
     number: '03',
@@ -129,8 +131,8 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
     id: 'elaboracion-te',
     title: 'Elaboración de té',
     description:
-      'Enrulamiento y transformación mecánica en planta para obtener nuestras dos variedades puras —té verde y té negro— comercializadas íntegramente a granel en sacos.',
-    photoSlotLabel: 'Maquinaria en operación · Té verde y té negro',
+      'Enrulamiento, control de oxidación y tamizado en planta para obtener nuestras tres variedades puras —té verde, té negro y té rojo— envasadas en sacos.',
+    photoSlotLabel: 'Maquinaria en operación · Té verde, negro y rojo',
     video: '/assets/optimized/procesamiento-maquina.mp4',
     videoPoster: '/assets/optimized/maquina-poster.webp',
     isPortraitVideo: true,
@@ -139,9 +141,9 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
         id: 'te-verde',
         label: 'Té Verde',
         summary:
-          'Fijación temprana de la hoja fresca que conserva sus polifenoles naturales, carácter vegetal y licor verde dorado en taza.',
+          'Hoja sin oxidar con fijación térmica temprana que preserva sus polifenoles y flavonoides naturales, carácter vegetal ligero y licor verde dorado.',
         powderImage: '/assets/optimized/polvo-te-verde.webp',
-        powderAlt: 'Hoja procesada y polvo fino de té verde peruano Té MAR',
+        powderAlt: 'Té verde peruano grado 20/40 marca Té MAR',
         cupImage: '/assets/optimized/taza-te-verde.webp',
         cupAlt: 'Taza de infusión de té verde peruano Té MAR',
       },
@@ -149,21 +151,31 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
         id: 'te-negro',
         label: 'Té Negro',
         summary:
-          'Marchitamiento, enrollado en máquina y oxidación controlada que desarrollan cuerpo firme, aroma cálido y color ámbar rojizo en taza.',
-        powderImage: '/assets/optimized/polvo-te-negro.webp',
-        powderAlt: 'Hoja procesada y polvo fino de té negro peruano Té MAR',
-        cupImage: '/assets/optimized/taza-te-negro.webp',
+          'Marchitamiento, enrollado y oxidación completa que desarrollan mayor cuerpo, intensidad aromática y presencia en taza.',
+        powderImage: '/assets/aistudio/image_05ea1d49.png',
+        powderAlt: 'Té negro peruano grado 20/40 marca Té MAR',
+        cupImage: '/assets/aistudio/image_d9f18029.png',
         cupAlt: 'Taza de infusión de té negro peruano Té MAR',
+      },
+      {
+        id: 'te-rojo',
+        label: 'Té Rojo',
+        summary:
+          'Oxidación parcial controlada que entrega una infusión de tono rojizo con carácter equilibrado entre frescura y cuerpo.',
+        powderImage: '/assets/aistudio/image_7c1959df.png',
+        powderAlt: 'Té rojo peruano grado 20/40 marca Té MAR',
+        cupImage: '/assets/aistudio/image_1b4fd591.png',
+        cupAlt: 'Taza de infusión de té rojo peruano Té MAR',
       },
     ],
   },
   {
     number: '05',
     id: 'envasado',
-    title: 'Envasado a granel',
+    title: 'Almacén de envasado',
     description:
-      'Clasificación, pesaje y cierre hermético de té verde y té negro exclusivamente en sacos a granel para compradores mayoristas e industria.',
-    photoSlotLabel: 'Bodega de ensacado a granel',
+      'En sacos a granel con doble envase —uno externo de polietileno y otro interior de polipropileno—, dirigidos a compradores nacionales e internacionales de los sectores mayorista, industrial y farmacéutico.',
+    photoSlotLabel: 'Almacén de envasado a granel',
     image: '/assets/aistudio/image_68c80cec.png',
     objectPositionClass: 'object-center',
   },
@@ -172,9 +184,12 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
     id: 'productos-terminados',
     title: 'Productos terminados y despacho',
     description:
-      'Lotes trazables de té verde y té negro marca Té MAR preparados en sacos a granel para despacho nacional y exportación directa desde planta.',
+      'Lotes trazables de té verde, té negro y té rojo marca Té MAR preparados en sacos a granel para despacho nacional y exportación directa desde planta.',
     photoSlotLabel: 'Despacho mayorista directo de planta',
     video: '/assets/aistudio/gemini_generated_video_fac4bd16_891d261c.mp4',
+    secondaryVideo: '/assets/optimized/despacho-exportacion-6s.mp4',
+    secondaryVideoPoster: '/assets/optimized/despacho-exportacion-poster.webp',
+    secondaryVideoLabel: 'Despacho marítimo de exportación',
     isBrandPlaceholder: true,
   },
 ];

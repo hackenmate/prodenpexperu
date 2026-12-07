@@ -4,7 +4,7 @@ import {ImageLightbox} from './ImageLightbox';
 import {SlideReveal} from './MotionPrimitives';
 
 const CERTIFICATE_IMAGE = '/assets/aistudio/image_b542c3cc.png';
-const CERTIFICATE_ALT = 'Certificado oficial ISO 9001:2015 emitido por SMC para PRODENPEX';
+const CERTIFICATE_ALT = 'Certificado oficial ISO 9001:2015 emitido por SMC para PRODENPEX s.a.c.';
 
 export const CertificationsCarouselSection: React.FC = () => {
   const [isZoomed, setIsZoomed] = useState(false);

@@ -21,6 +21,11 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://prodenpexperu.com/productos/te-rojo</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://prodenpexperu.com/nosotros</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>

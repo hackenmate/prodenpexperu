@@ -40,7 +40,7 @@ export const Navbar: React.FC<NavbarProps> = ({activeSectionId, onOpenLogoZoom})
           <button
             type="button"
             onClick={onOpenLogoZoom}
-            aria-label="Ampliar logo oficial Té MAR PRODENPEX"
+            aria-label="Ampliar logo oficial Té MAR PRODENPEX s.a.c."
             className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl overflow-hidden bg-[#10360E]/60 border border-[#EAC100]/45 shrink-0 transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] cursor-zoom-in"
           >
             <img
@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({activeSectionId, onOpenLogoZoom})
             href={withBasePath('/')}
             onClick={(e) => handleNavClick(e, '/', 'inicio')}
             className="inline-flex items-center min-h-[44px] rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100]"
-            aria-label="PRODENPEX – Fábrica de Té MAR, Ir al inicio"
+            aria-label="PRODENPEX s.a.c. – Fábrica de Té MAR, Ir al inicio"
           >
             <span className="font-display text-xl sm:text-2xl md:text-[28px] font-extrabold tracking-wide uppercase text-white whitespace-nowrap">
               PRODENPEX{' '}

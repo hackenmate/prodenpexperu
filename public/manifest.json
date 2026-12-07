@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "PRODENPEX – Fábrica de Té MAR | Huayopata, Cusco",
-  "short_name": "PRODENPEX",
-  "description": "Procesamiento, fabricación y despacho a granel en sacos de té verde peruano y té negro peruano en Huayopata, La Convención, Cusco.",
+  "name": "PRODENPEX s.a.c. – Fábrica de Té MAR | Huayopata, Cusco",
+  "short_name": "PRODENPEX s.a.c.",
+  "description": "Procesamiento, fabricación y despacho a granel en sacos de té verde, té negro y té rojo peruano en Huayopata, La Convención, Cusco.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

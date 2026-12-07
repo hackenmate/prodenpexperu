@@ -171,7 +171,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
             <span className="text-[#246E12]">COMPLEMENTARIOS.</span>
           </h2>
           <p className="text-base text-[#174B14]/85 leading-relaxed">
-            Evidencia científica realizada por investigadores de la Universidad Nacional Mayor de San Marcos (UNMSM), UNALM y UNT sobre el potencial antioxidante, polifenoles y catequinas del té verde cultivado en Huayopata, Cusco.
+            Evidencia científica realizada por investigadores de la Universidad Nacional Mayor de San Marcos (UNMSM), UNALM y UNT sobre el potencial antioxidante, polifenoles, flavonoides y catequinas del té verde cultivado en Huayopata, Cusco.
           </p>
         </SlideReveal>
 

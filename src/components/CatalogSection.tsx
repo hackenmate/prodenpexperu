@@ -12,15 +12,104 @@ interface CatalogSectionProps {
   onSelectLine: (line: TeaLineId) => void;
 }
 
+interface LineVisualConfig {
+  tabActiveClass: string;
+  accentTextClass: string;
+  cardSurfaceClass: string;
+  ctaHoverClass: string;
+  modalHeaderClass: string;
+  modalBadgeClass: string;
+  cupImage: string;
+  cupAlt: string;
+  cupCaption: string;
+  cupWidth: number;
+  cupHeight: number;
+  gradeImage: string;
+  gradeAlt: string;
+  gradeCaption: string;
+  gradeWidth: number;
+  gradeHeight: number;
+  productWidth: number;
+  productHeight: number;
+  productPositionClass: string;
+}
+
+const LINE_VISUALS: Record<TeaLineId, LineVisualConfig> = {
+  'te-verde': {
+    tabActiveClass: 'bg-[#174B14] text-[#EAC100] shadow-sm',
+    accentTextClass: 'text-[#246E12]',
+    cardSurfaceClass: 'border-[#246E12]/18 bg-[#FAF7EB]/65',
+    ctaHoverClass: 'hover:border-[#174B14] hover:bg-[#174B14] hover:text-[#EAC100]',
+    modalHeaderClass: 'bg-[#174B14]',
+    modalBadgeClass: 'text-[#EAC100]',
+    cupImage: '/assets/optimized/taza-te-verde.webp',
+    cupAlt: 'Taza de infusión de té verde peruano Té MAR',
+    cupCaption: 'Taza de té verde',
+    cupWidth: 720,
+    cupHeight: 664,
+    gradeImage: '/assets/optimized/polvo-te-verde.webp',
+    gradeAlt: 'Té verde peruano grado 20/40 Té MAR',
+    gradeCaption: 'Grado 20/40 de té verde',
+    gradeWidth: 540,
+    gradeHeight: 580,
+    productWidth: 1448,
+    productHeight: 1086,
+    productPositionClass: 'object-center',
+  },
+  'te-negro': {
+    tabActiveClass: 'bg-[#2B1F16] text-[#EAC100] shadow-sm',
+    accentTextClass: 'text-[#5C3A21]',
+    cardSurfaceClass: 'border-[#5C3A21]/18 bg-[#F7F3EA]',
+    ctaHoverClass: 'hover:border-[#2B1F16] hover:bg-[#2B1F16] hover:text-[#EAC100]',
+    modalHeaderClass: 'bg-[#2B1F16]',
+    modalBadgeClass: 'text-[#EAC100]',
+    cupImage: '/assets/aistudio/image_d9f18029.png',
+    cupAlt: 'Taza de infusión de té negro peruano Té MAR',
+    cupCaption: 'Taza de té negro',
+    cupWidth: 1306,
+    cupHeight: 1204,
+    gradeImage: '/assets/aistudio/image_05ea1d49.png',
+    gradeAlt: 'Té negro peruano grado 20/40 Té MAR',
+    gradeCaption: 'Grado 20/40 de té negro',
+    gradeWidth: 1024,
+    gradeHeight: 1024,
+    productWidth: 1422,
+    productHeight: 1106,
+    productPositionClass: 'object-center',
+  },
+  'te-rojo': {
+    tabActiveClass: 'bg-[#7B241C] text-[#FDEBD0] shadow-sm',
+    accentTextClass: 'text-[#922B21]',
+    cardSurfaceClass: 'border-[#922B21]/18 bg-[#FDF7F5]',
+    ctaHoverClass: 'hover:border-[#7B241C] hover:bg-[#7B241C] hover:text-[#FDEBD0]',
+    modalHeaderClass: 'bg-[#7B241C]',
+    modalBadgeClass: 'text-[#FDEBD0]',
+    cupImage: '/assets/aistudio/image_1b4fd591.png',
+    cupAlt: 'Taza de infusión de té rojo peruano Té MAR',
+    cupCaption: 'Taza de té rojo',
+    cupWidth: 1306,
+    cupHeight: 1204,
+    gradeImage: '/assets/aistudio/image_7c1959df.png',
+    gradeAlt: 'Té rojo peruano grado 20/40 Té MAR',
+    gradeCaption: 'Grado 20/40 de té rojo',
+    gradeWidth: 1436,
+    gradeHeight: 1096,
+    productWidth: 1086,
+    productHeight: 1448,
+    productPositionClass: 'object-[center_62%]',
+  },
+};
+
 const ProductSpecsBody: React.FC<{
   product: HistoricalProduct;
-}> = ({product}) => {
+  accentTextClass: string;
+}> = ({product, accentTextClass}) => {
   return (
     <div className="space-y-4">
       <p className="text-base text-[#174B14] leading-relaxed">{product.description}</p>
 
       <div className="pt-3 border-t border-[#174B14]/12">
-        <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+        <p className={`text-xs font-bold uppercase tracking-wider ${accentTextClass}`}>
           Características técnicas
         </p>
         <ul className="mt-1.5 space-y-1.5 text-base text-[#174B14]/90 list-disc list-inside">
@@ -31,7 +120,7 @@ const ProductSpecsBody: React.FC<{
       </div>
 
       <div className="pt-3 border-t border-[#174B14]/12">
-        <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+        <p className={`text-xs font-bold uppercase tracking-wider ${accentTextClass}`}>
           Presentación comercial
         </p>
         <p className="text-base text-[#174B14] mt-1">{product.presentations.join(' · ')}</p>
@@ -107,6 +196,11 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
     [activeLine]
   );
 
+  const activeVisual = LINE_VISUALS[activeLine] || LINE_VISUALS['te-verde'];
+  const modalVisual = selectedProduct
+    ? LINE_VISUALS[selectedProduct.lineId] || activeVisual
+    : activeVisual;
+
   const handleSelectLine = (lineId: TeaLineId) => {
     onSelectLine(lineId);
     const meta = PRODUCT_LINES.find((l) => l.id === lineId);
@@ -129,7 +223,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
         >
           <div>
             <p className="text-xs sm:text-[13px] font-bold uppercase tracking-widest text-[#246E12]">
-              Líneas Productivas · Té MAR de PRODENPEX
+              Líneas Productivas · Té MAR de PRODENPEX <span className="normal-case">s.a.c.</span>
             </p>
             <h2
               id="catalogo-heading"
@@ -137,12 +231,12 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             >
               VENTA A GRANEL.
               <br />
-              <span className="text-[#246E12]">DOS LÍNEAS EN SACOS.</span>
+              <span className="text-[#246E12]">LÍNEAS EN SACOS.</span>
             </h2>
           </div>
 
           <p className="max-w-md text-base text-[#174B14]/85 font-normal leading-relaxed">
-            Té verde y té negro marca Té MAR elaborados en Huayopata y comercializados únicamente a granel en sacos, sin subproductos ni infusiones.
+            Tres variedades puras elaboradas en Huayopata, Cusco, destinadas a envasadores, distribuidores e industria alimentaria y farmacéutica sin mezclas ni fraccionamiento.
           </p>
         </SlideReveal>
 
@@ -155,20 +249,24 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             id={`linea-${currentLineMeta.slug}`}
             className="pb-6 sm:pb-8 border-b border-[#174B14]/10 space-y-6"
           >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-              <p className="text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
+              <p
+                className={`text-xs sm:text-[13px] font-bold uppercase tracking-wider transition-colors duration-200 ${activeVisual.accentTextClass}`}
+              >
                 {currentLineMeta.numberLabel}
               </p>
 
               <div
-                className="grid grid-cols-2 sm:inline-flex gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-[#FAF7EB] border border-[#174B14]/12 w-full sm:w-auto shrink-0"
+                className="grid grid-cols-1 sm:inline-flex sm:flex-wrap gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-[#FAF7EB] border border-[#174B14]/12 w-full sm:w-auto shrink-0"
                 role="tablist"
                 aria-label="Seleccionar línea de té a granel"
                 onKeyDown={(e) => {
                   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
                     e.preventDefault();
                     const idx = PRODUCT_LINES.findIndex((l) => l.id === activeLine);
-                    const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + PRODUCT_LINES.length) % PRODUCT_LINES.length;
+                    const nextIdx =
+                      (idx + (e.key === 'ArrowRight' ? 1 : -1) + PRODUCT_LINES.length) %
+                      PRODUCT_LINES.length;
                     const nextLine = PRODUCT_LINES[nextIdx];
                     handleSelectLine(nextLine.id);
                     document.getElementById(`tab-${nextLine.id}`)?.focus();
@@ -177,6 +275,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
               >
                 {PRODUCT_LINES.map((line) => {
                   const isSelected = line.id === activeLine;
+                  const lineVisual = LINE_VISUALS[line.id];
                   return (
                     <button
                       key={line.id}
@@ -186,9 +285,9 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                       aria-controls={isSelected ? `panel-${line.id}` : undefined}
                       aria-selected={isSelected}
                       onClick={() => handleSelectLine(line.id)}
-                      className={`min-h-[44px] px-4 sm:px-6 py-2 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`min-h-[44px] px-4 sm:px-5 py-2 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                         isSelected
-                          ? 'bg-[#174B14] text-[#EAC100] shadow-sm'
+                          ? lineVisual.tabActiveClass
                           : 'bg-transparent text-[#174B14] hover:bg-[#174B14]/10'
                       }`}
                     >
@@ -213,50 +312,38 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                 <figure className="h-full rounded-2xl border border-[#174B14]/12 bg-white p-4 sm:p-6 flex flex-col items-center justify-between text-center shadow-sm">
                   <div className="w-full aspect-square max-w-[135px] sm:max-w-[190px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
                     <img
-                      src={assetUrl(
-                        activeLine === 'te-verde'
-                          ? '/assets/optimized/taza-te-verde.webp'
-                          : '/assets/optimized/taza-te-negro.webp'
-                      )}
-                      alt={
-                        activeLine === 'te-verde'
-                          ? 'Taza de infusión de té verde peruano Té MAR'
-                          : 'Taza de infusión de té negro peruano Té MAR'
-                      }
-                      width={720}
-                      height={664}
+                      src={assetUrl(activeVisual.cupImage)}
+                      alt={activeVisual.cupAlt}
+                      width={activeVisual.cupWidth}
+                      height={activeVisual.cupHeight}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-contain mix-blend-multiply"
                     />
                   </div>
-                  <figcaption className="mt-3 text-[11px] sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
-                    {activeLine === 'te-verde' ? 'Taza de té verde' : 'Taza de té negro'}
+                  <figcaption
+                    className={`mt-3 text-[11px] sm:text-[13px] font-bold uppercase tracking-wider transition-colors duration-200 ${activeVisual.accentTextClass}`}
+                  >
+                    {activeVisual.cupCaption}
                   </figcaption>
                 </figure>
 
                 <figure className="h-full rounded-2xl border border-[#174B14]/12 bg-white p-4 sm:p-6 flex flex-col items-center justify-between text-center shadow-sm">
                   <div className="w-full aspect-square max-w-[135px] sm:max-w-[190px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
                     <img
-                      src={assetUrl(
-                        activeLine === 'te-verde'
-                          ? '/assets/optimized/polvo-te-verde.webp'
-                          : '/assets/optimized/polvo-te-negro.webp'
-                      )}
-                      alt={
-                        activeLine === 'te-verde'
-                          ? 'Té verde procesado en polvo y hoja fina Té MAR'
-                          : 'Té negro procesado en polvo y hoja fina Té MAR'
-                      }
-                      width={540}
-                      height={580}
+                      src={assetUrl(activeVisual.gradeImage)}
+                      alt={activeVisual.gradeAlt}
+                      width={activeVisual.gradeWidth}
+                      height={activeVisual.gradeHeight}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-contain mix-blend-multiply"
                     />
                   </div>
-                  <figcaption className="mt-3 text-[11px] sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
-                    {activeLine === 'te-verde' ? 'Polvo de té verde' : 'Polvo de té negro'}
+                  <figcaption
+                    className={`mt-3 text-[11px] sm:text-[13px] font-bold uppercase tracking-wider transition-colors duration-200 ${activeVisual.accentTextClass}`}
+                  >
+                    {activeVisual.gradeCaption}
                   </figcaption>
                 </figure>
               </div>
@@ -277,67 +364,74 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                 exit={prefersReducedMotion ? undefined : {opacity: 0}}
                 transition={{duration: 0.16, ease: SLIDE_EASE}}
               >
-                {lineProducts.map((product) => (
-                  <article
-                    key={product.id}
-                    className="rounded-2xl border border-[#174B14]/12 bg-[#FAF7EB]/65 text-[#174B14] overflow-hidden min-h-[340px] flex flex-col justify-between"
-                  >
-                    <div className="grid grid-cols-1 md:grid-cols-12 items-stretch flex-1">
-                      <div className="md:col-span-5 aspect-[4/3] md:aspect-auto md:min-h-[380px] lg:min-h-[420px] w-full overflow-hidden bg-[#174B14]">
-                        <img
-                          src={assetUrl(product.image)}
-                          alt={`${product.name} – Marca Té MAR de PRODENPEX`}
-                          width={product.lineId === 'te-verde' ? 1448 : 1408}
-                          height={product.lineId === 'te-verde' ? 1086 : 768}
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-full object-cover object-center"
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-
-                      <div className="md:col-span-7 p-5 sm:p-6 md:p-8 flex flex-col justify-between gap-6">
-                        <div className="space-y-3">
-                          <p className="text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#246E12]">
-                            {product.availabilityLabel}
-                          </p>
-                          <h4 className="font-display text-3xl md:text-4xl font-extrabold uppercase text-[#174B14] leading-tight">
-                            {product.name}
-                          </h4>
-                          <p className="text-base text-[#174B14]/90 leading-relaxed max-w-xl">
-                            {product.description}
-                          </p>
-
-                          <ul className="space-y-2 pt-2">
-                            {product.characteristics.map((feat, i) => (
-                              <li
-                                key={i}
-                                className="flex items-start gap-2.5 text-base text-[#174B14]/90"
-                              >
-                                <TeaSprigIcon className="w-5 h-5 text-[#246E12] shrink-0 mt-0.5" />
-                                <span>{feat}</span>
-                              </li>
-                            ))}
-                          </ul>
+                {lineProducts.map((product) => {
+                  const visual = LINE_VISUALS[product.lineId] || activeVisual;
+                  return (
+                    <article
+                      key={product.id}
+                      className={`rounded-2xl border ${visual.cardSurfaceClass} text-[#174B14] overflow-hidden min-h-[340px] flex flex-col justify-between transition-colors duration-200`}
+                    >
+                      <div className="grid grid-cols-1 md:grid-cols-12 items-stretch flex-1">
+                        <div className="md:col-span-5 aspect-[4/3] md:aspect-auto md:min-h-[380px] lg:min-h-[420px] w-full overflow-hidden bg-[#174B14]">
+                          <img
+                            src={assetUrl(product.image)}
+                            alt={`${product.name} – PRODENPEX s.a.c.`}
+                            width={visual.productWidth}
+                            height={visual.productHeight}
+                            loading="lazy"
+                            decoding="async"
+                            className={`w-full h-full object-cover ${visual.productPositionClass}`}
+                            referrerPolicy="no-referrer"
+                          />
                         </div>
 
-                        <div className="pt-5 border-t border-[#174B14]/10 flex flex-wrap items-center justify-between gap-4">
-                          <span className="text-xs sm:text-sm font-medium text-[#174B14]/75">
-                            {product.presentations.join(' · ')}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => setSelectedProduct(product)}
-                            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-[#174B14]/25 bg-white text-[#174B14] text-xs sm:text-sm font-semibold hover:border-[#174B14] hover:bg-[#174B14] hover:text-[#EAC100] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
-                          >
-                            <Maximize2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                            <span>Ver ficha completa</span>
-                          </button>
+                        <div className="md:col-span-7 p-5 sm:p-6 md:p-8 flex flex-col justify-between gap-6">
+                          <div className="space-y-3">
+                            <p
+                              className={`text-xs sm:text-[13px] font-bold uppercase tracking-wider ${visual.accentTextClass}`}
+                            >
+                              {product.availabilityLabel}
+                            </p>
+                            <h4 className="font-display text-3xl md:text-4xl font-extrabold uppercase text-[#174B14] leading-tight">
+                              {product.name}
+                            </h4>
+                            <p className="text-base text-[#174B14]/90 leading-relaxed max-w-xl">
+                              {product.description}
+                            </p>
+
+                            <ul className="space-y-2 pt-2">
+                              {product.characteristics.map((feat, i) => (
+                                <li
+                                  key={i}
+                                  className="flex items-start gap-2.5 text-base text-[#174B14]/90"
+                                >
+                                  <TeaSprigIcon
+                                    className={`w-5 h-5 shrink-0 mt-0.5 ${visual.accentTextClass}`}
+                                  />
+                                  <span>{feat}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+
+                          <div className="pt-5 border-t border-[#174B14]/10 flex flex-wrap items-center justify-between gap-4">
+                            <span className="text-xs sm:text-sm font-medium text-[#174B14]/75">
+                              {product.presentations.join(' · ')}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => setSelectedProduct(product)}
+                              className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-[#174B14]/25 bg-white text-[#174B14] text-xs sm:text-sm font-semibold ${visual.ctaHoverClass} transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer`}
+                            >
+                              <Maximize2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                              <span>Ver ficha completa</span>
+                            </button>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </article>
-                ))}
+                    </article>
+                  );
+                })}
               </motion.div>
             </AnimatePresence>
           </div>
@@ -367,8 +461,12 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
               onClick={(e) => e.stopPropagation()}
               className="bg-[#FAF7EB] text-[#174B14] max-w-3xl w-full max-h-[90svh] rounded-3xl overflow-y-auto border border-[#174B14]/20 shadow-2xl"
             >
-              <div className="sticky top-0 z-10 bg-[#174B14] text-white px-5 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-4">
-                <span className="text-xs sm:text-[13px] font-bold uppercase tracking-wider text-[#EAC100]">
+              <div
+                className={`sticky top-0 z-10 ${modalVisual.modalHeaderClass} text-white px-5 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-4`}
+              >
+                <span
+                  className={`text-xs sm:text-[13px] font-bold uppercase tracking-wider ${modalVisual.modalBadgeClass}`}
+                >
                   {selectedProduct.availabilityLabel}
                 </span>
                 <button
@@ -386,10 +484,10 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                   <img
                     src={assetUrl(selectedProduct.image)}
                     alt={selectedProduct.name}
-                    width={selectedProduct.lineId === 'te-verde' ? 1448 : 1408}
-                    height={selectedProduct.lineId === 'te-verde' ? 1086 : 768}
+                    width={modalVisual.productWidth}
+                    height={modalVisual.productHeight}
                     decoding="async"
-                    className="w-full h-full object-cover object-center"
+                    className={`w-full h-full object-cover ${modalVisual.productPositionClass}`}
                     referrerPolicy="no-referrer"
                   />
                 </div>
@@ -401,7 +499,10 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                   >
                     {selectedProduct.name}
                   </h3>
-                  <ProductSpecsBody product={selectedProduct} />
+                  <ProductSpecsBody
+                    product={selectedProduct}
+                    accentTextClass={modalVisual.accentTextClass}
+                  />
                 </div>
               </div>
             </motion.div>

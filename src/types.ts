@@ -1,4 +1,4 @@
-export type TeaLineId = 'te-verde' | 'te-negro';
+export type TeaLineId = 'te-verde' | 'te-negro' | 'te-rojo';
 
 export interface HistoricalProduct {
   id: string;
@@ -20,7 +20,7 @@ export interface ProductLineMeta {
   description: string;
 }
 
-export interface ProductionTeaMode {
+interface ProductionTeaMode {
   id: TeaLineId;
   label: string;
   summary: string;
@@ -44,10 +44,13 @@ export interface ProductionArea {
   objectPositionClass?: string;
   isBrandPlaceholder?: boolean;
   videoTitle?: string;
+  secondaryVideo?: string;
+  secondaryVideoPoster?: string;
+  secondaryVideoLabel?: string;
   teaModes?: ProductionTeaMode[];
 }
 
-export type BlogCategory = 'Té Verde' | 'Té Negro' | 'Origen y Tradición';
+type BlogCategory = 'Té Verde' | 'Té Negro' | 'Origen y Tradición';
 
 export interface BlogArticle {
   slug: string;
