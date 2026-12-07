@@ -1,10 +1,11 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {
+  ArrowRight,
+  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  Globe,
-  Globe2,
   MapPin,
+  MessageCircle,
   Pause,
   Play,
 } from 'lucide-react';
@@ -99,28 +100,137 @@ const STAGE_MODE_STYLES: Record<
   },
 };
 
-const ContinentSilhouetteIcon: React.FC<{name: string; className?: string}> = ({
-  name,
-  className = 'w-6 h-6',
-}) => {
-  if (name === 'Europa') {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-        <path d="M9.6 4.2c1.1-.7 2.8-.9 3.9-.3.9.5 1.3 1.4.8 2.2-.3.5-.9.7-1.2 1.2-.2.5.4 1.1 1.1 1.1.9 0 1.7-.7 2.7-.6 1.2.1 2.2.8 2.9 1.7.4.5.3 1.3-.3 1.7-.9.6-2.1.4-2.9 1.1-.6.5-.5 1.4-1.2 1.8-.9.5-2.1.1-2.8.8-.5.5-.3 1.4-.9 1.8-.8.6-2 .2-2.8.7-.6.4-.8 1.2-1.5 1.5-.8.3-1.8 0-2.4-.7-.5-.6-.4-1.5.1-2.1.5-.6 1.4-.9 1.7-1.6.3-.8-.4-1.7-.2-2.5.2-.7 1-1.1 1.3-1.8.4-.9-.1-2 .4-2.9.3-.6.8-1.1 1.3-1.6zM6.1 8.5c-.7.1-1.2.7-1.1 1.4.1.6.7 1.1 1.3 1 .6-.1 1-.7.9-1.3-.1-.6-.5-1.1-1.1-1.1z" />
-      </svg>
-    );
-  }
-  if (name === 'Estados Unidos') {
-    return (
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-        <path d="M3.2 8.2c.4-.9 1.6-1.2 2.6-1.1 3.1.2 6.2.1 9.3-.1 1.6-.1 3.3-.6 4.7-.1.7.2 1.3.9 1.1 1.6-.2.7-.9 1.1-1.3 1.8-.4.8-.1 1.8-.6 2.5-.5.8-1.5 1.1-2 1.9-.4.7-.2 1.6-.6 2.2-.5.6-1.4.4-1.9-.2-.6-.7-.8-1.8-1.7-2.1-.9-.3-1.8.5-2.8.6-1.1.1-2-.7-2.7-1.5-.6-.7-1.3-1.3-2.2-1.4-1-.1-2 .2-2.7-.5-.6-.6-.6-1.6-.4-2.4.3-.9.9-1.5 1.8-1.2z" />
-      </svg>
-    );
-  }
+interface MarketCardData {
+  id: string;
+  title: string;
+  description: string;
+  mapSrc: string;
+  mapAlt: string;
+  mapWidth: number;
+  mapHeight: number;
+  mapBoxClass?: string;
+}
+
+const NATIONAL_MARKET_CARD: MarketCardData = {
+  id: 'peru',
+  title: 'PERÚ',
+  description: COMPANY_CONFIG.markets.nationalDistribution.summary,
+  mapSrc: '/assets/aistudio/image_8b476883.png',
+  mapAlt: 'Mapa del Perú — Distribución nacional desde Huayopata, Cusco',
+  mapWidth: 1024,
+  mapHeight: 1024,
+};
+
+const INTERNATIONAL_MARKET_CARDS: MarketCardData[] = [
+  {
+    id: 'europa',
+    title: 'EUROPA',
+    description: COMPANY_CONFIG.markets.internationalMarkets[0]?.statusNote || '',
+    mapSrc: '/assets/aistudio/image_e33c71fc.png',
+    mapAlt: 'Mapa de Europa — Exportación de té peruano Té MAR',
+    mapWidth: 1024,
+    mapHeight: 1024,
+    mapBoxClass: 'max-w-[136px] max-h-[122px]',
+  },
+  {
+    id: 'estados-unidos',
+    title: 'ESTADOS UNIDOS',
+    description: COMPANY_CONFIG.markets.internationalMarkets[1]?.statusNote || '',
+    mapSrc: '/assets/aistudio/image_e10226fc.png',
+    mapAlt: 'Mapa de Estados Unidos — Suministro industrial de té peruano Té MAR',
+    mapWidth: 1200,
+    mapHeight: 800,
+    mapBoxClass: 'max-w-[164px] max-h-[116px]',
+  },
+  {
+    id: 'sudamerica',
+    title: 'SUDAMÉRICA',
+    description: COMPANY_CONFIG.markets.internationalMarkets[2]?.statusNote || '',
+    mapSrc: '/assets/aistudio/image_69e47a2b.png',
+    mapAlt: 'Mapa de Sudamérica — Comercio regional directo desde Huayopata, Cusco',
+    mapWidth: 1024,
+    mapHeight: 1024,
+    mapBoxClass: 'max-w-[140px] max-h-[140px]',
+  },
+];
+
+const MarketNationalCard: React.FC<{card: MarketCardData}> = ({card}) => {
+  const infusion = useTeaInfusion();
+
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-      <path d="M9.7 3.2c1.2-.2 2.5.4 3.4 1.3.8.8 1.5 1.8 2.6 2.2 1.1.4 2.5.7 2.9 1.8.5 1.2-.4 2.5-1.1 3.5-.8 1.1-1.7 2-2.3 3.2-.6 1.2-.8 2.6-1.5 3.8-.5.8-1.3 1.7-2.2 1.6-.9-.1-1.4-1.2-1.6-2.1-.3-1.3-.3-2.7-.8-4-.5-1.2-1.4-2.1-1.9-3.3-.5-1.2-.6-2.6-.1-3.8.4-1.1.9-2.1 1.7-3 .3-.4.5-1 .9-1.2z" />
-    </svg>
+    <article
+      {...infusion.handlers}
+      className="group relative overflow-hidden rounded-3xl p-7 bg-[#F3EFE0] border border-[#246E12] transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-[#174B14] flex flex-col sm:flex-row items-center gap-6"
+    >
+      <TeaInfusionLayer
+        origin={infusion.origin}
+        active={infusion.active}
+        tone="green"
+        reducedMotion={infusion.prefersReducedMotion}
+      />
+
+      <img
+        src={assetUrl(card.mapSrc)}
+        alt={card.mapAlt}
+        width={card.mapWidth}
+        height={card.mapHeight}
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+        className="relative z-10 w-32 h-32 sm:w-36 sm:h-36 shrink-0 object-contain scale-[1.28] mix-blend-multiply brightness-[1.06] contrast-[1.06] pointer-events-none select-none transition-transform duration-300 group-hover:scale-[1.32]"
+      />
+
+      <div className="relative z-10 flex-1 min-w-0 w-full space-y-2 text-left">
+        <h3 className="font-display text-2xl sm:text-[28px] font-extrabold uppercase tracking-tight text-[#174B14] leading-none">
+          {card.title}
+        </h3>
+        <p className="text-[15px] text-[#174B14]/90 leading-relaxed">
+          {card.description}
+        </p>
+      </div>
+    </article>
+  );
+};
+
+const MarketInternationalCard: React.FC<{card: MarketCardData}> = ({card}) => {
+  const infusion = useTeaInfusion();
+
+  return (
+    <article
+      {...infusion.handlers}
+      className="group relative overflow-hidden h-full w-full rounded-3xl p-7 bg-white border border-[#174B14]/20 transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-[#246E12] flex flex-col gap-5"
+    >
+      <TeaInfusionLayer
+        origin={infusion.origin}
+        active={infusion.active}
+        tone="green"
+        reducedMotion={infusion.prefersReducedMotion}
+      />
+
+      <div className="relative z-10 h-[140px] w-full shrink-0 flex items-center justify-center">
+        <img
+          src={assetUrl(card.mapSrc)}
+          alt={card.mapAlt}
+          width={card.mapWidth}
+          height={card.mapHeight}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          className={`pointer-events-none select-none w-full h-full object-contain mix-blend-multiply brightness-[1.06] contrast-[1.06] transition-transform duration-300 group-hover:scale-[1.04] ${
+            card.mapBoxClass || ''
+          }`}
+        />
+      </div>
+
+      <div className="relative z-10 flex-1 grid grid-rows-[48px_1fr] gap-2 items-start">
+        <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[#174B14] leading-[1.02]">
+          {card.title}
+        </h3>
+        <p className="text-[15px] text-[#174B14]/90 leading-relaxed">
+          {card.description}
+        </p>
+      </div>
+    </article>
   );
 };
 
@@ -177,8 +287,6 @@ export const ProductionAndOriginSection: React.FC = () => {
 
   const stageVideoRef = useRef<HTMLVideoElement | null>(null);
   const [isStageVideoPlaying, setIsStageVideoPlaying] = useState(!prefersReducedMotion);
-  const secondaryVideoRef = useRef<HTMLVideoElement | null>(null);
-  const [isSecondaryVideoPlaying, setIsSecondaryVideoPlaying] = useState(!prefersReducedMotion);
   const marketsVideoRef = useRef<HTMLVideoElement | null>(null);
   const marketsVideoContainerRef = useRef<HTMLDivElement | null>(null);
   const isMarketsVideoInView = useInView(marketsVideoContainerRef, {amount: 0.2});
@@ -230,20 +338,6 @@ export const ProductionAndOriginSection: React.FC = () => {
     }
   };
 
-  const toggleSecondaryVideo = () => {
-    const videoEl = secondaryVideoRef.current;
-    if (!videoEl) return;
-    if (videoEl.paused) {
-      videoEl
-        .play()
-        .then(() => setIsSecondaryVideoPlaying(true))
-        .catch(() => setIsSecondaryVideoPlaying(false));
-    } else {
-      videoEl.pause();
-      setIsSecondaryVideoPlaying(false);
-    }
-  };
-
   const [selectedAreaId, setSelectedAreaId] = useState<string>(PRODUCTION_AREAS[0].id);
   const [selectedTeaMode, setSelectedTeaMode] = useState<TeaLineId>('te-verde');
   const [showNosotrosFicha, setShowNosotrosFicha] = useState(false);
@@ -257,7 +351,6 @@ export const ProductionAndOriginSection: React.FC = () => {
 
   useEffect(() => {
     setIsStageVideoPlaying(!prefersReducedMotion);
-    setIsSecondaryVideoPlaying(!prefersReducedMotion);
   }, [selectedAreaId, prefersReducedMotion]);
 
   const activeIndex = Math.max(
@@ -874,67 +967,9 @@ export const ProductionAndOriginSection: React.FC = () => {
                         </div>
 
                         <div className="p-5 sm:p-6 bg-[#FAF7EB] space-y-4 flex-1 flex flex-col justify-between">
-                          {activeArea.secondaryVideo ? (
-                            <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-                              <div className="md:col-span-7 space-y-3 text-left">
-                                <div>
-                                  <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
-                                    {activeArea.photoSlotLabel}
-                                  </p>
-                                  <h4 className="font-display text-2xl sm:text-3xl font-extrabold uppercase text-[#174B14] mt-1 leading-tight">
-                                    {activeArea.number}. {activeArea.title}
-                                  </h4>
-                                </div>
-                                <p className="text-base sm:text-[17px] text-[#174B14]/90 leading-relaxed max-w-2xl">
-                                  {activeArea.description}
-                                </p>
-                              </div>
-
-                              <div className="md:col-span-5">
-                                <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-[#174B14]/20 bg-[#10360E]">
-                                  <video
-                                    ref={secondaryVideoRef}
-                                    src={assetUrl(activeArea.secondaryVideo)}
-                                    poster={
-                                      activeArea.secondaryVideoPoster
-                                        ? assetUrl(activeArea.secondaryVideoPoster)
-                                        : undefined
-                                    }
-                                    autoPlay={!prefersReducedMotion}
-                                    loop
-                                    muted
-                                    playsInline
-                                    preload="auto"
-                                    aria-label={activeArea.secondaryVideoLabel || activeArea.title}
-                                    onClick={toggleSecondaryVideo}
-                                    onPlay={() => setIsSecondaryVideoPlaying(true)}
-                                    onPause={() => setIsSecondaryVideoPlaying(false)}
-                                    className="w-full h-full object-cover object-center cursor-pointer [transform:translateZ(0)]"
-                                  />
-                                  <button
-                                    type="button"
-                                    onClick={toggleSecondaryVideo}
-                                    aria-label={
-                                      isSecondaryVideoPlaying
-                                        ? 'Pausar video de exportación'
-                                        : 'Reproducir video de exportación'
-                                    }
-                                    title={isSecondaryVideoPlaying ? 'Pausar' : 'Reproducir'}
-                                    className="absolute bottom-2.5 right-2.5 z-10 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#10360E]/20 hover:bg-[#10360E]/65 border border-white/25 text-white/85 hover:text-[#EAC100] hover:border-[#EAC100]/80 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] transition-[transform,background-color,color,border-color] cursor-pointer after:content-[''] after:absolute after:-inset-1.5"
-                                  >
-                                    {isSecondaryVideoPlaying ? (
-                                      <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-                                    ) : (
-                                      <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                                    )}
-                                  </button>
-                                </div>
-                              </div>
-                            </div>
-                          ) : (
-                            <div className="space-y-3 text-left">
-                              <div>
-                                <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+                          <div className="space-y-3 text-left">
+                            <div>
+                              <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
                                   {activeArea.photoSlotLabel}
                                 </p>
                                 <h4 className="font-display text-2xl sm:text-3xl font-extrabold uppercase text-[#174B14] mt-1 leading-tight">
@@ -1134,8 +1169,7 @@ export const ProductionAndOriginSection: React.FC = () => {
                                   {activeArea.description}
                                 </p>
                               )}
-                            </div>
-                          )}
+                          </div>
 
                           <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#174B14] pt-3.5 border-t border-[#174B14]/15">
                             {activeArea.isBrandPlaceholder ? (
@@ -1158,32 +1192,32 @@ export const ProductionAndOriginSection: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. MERCADO NACIONAL E INTERNACIONAL — ASYMMETRIC OPEN ARCHITECTURE */}
+      {/* 4. MERCADO NACIONAL E INTERNACIONAL — 40/60 TWO-COLUMN LAYOUT */}
       <section
         id="mercados"
         data-scroll-section="mercados"
         aria-labelledby="mercados-heading"
         className="bg-[#FAF7EB] text-[#174B14] py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-10 overflow-hidden"
       >
-        <div className="max-w-[1440px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <SlideReveal direction="left" className="lg:col-span-5 space-y-6">
-              <div className="space-y-4">
+        <div className="max-w-[1440px] mx-auto space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-6 items-stretch">
+            {/* COLUMNA IZQUIERDA (40%): Título, párrafo y media del puerto ocupando el alto restante */}
+            <div className="flex flex-col gap-5 sm:gap-6 h-full">
+              <SlideReveal direction="left" className="space-y-4">
                 <h2
                   id="mercados-heading"
-                  className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase leading-[0.93] tracking-tight text-[#174B14] text-balance"
+                  className="font-display text-4xl sm:text-5xl xl:text-6xl font-extrabold uppercase leading-[0.93] tracking-tight text-[#174B14] text-balance"
                 >
                   CANALES Y MERCADOS EN <span className="text-[#246E12]">EXPANSIÓN.</span>
                 </h2>
-
-                <p className="text-base text-[#174B14]/90 leading-relaxed max-w-md">
+                <p className="text-[15px] sm:text-base text-[#174B14]/90 leading-relaxed">
                   Abastecimiento mayorista en sacos a granel de té verde, té negro y té rojo para distribuidores nacionales, industria alimentaria y farmacéutica e importadores internacionales.
                 </p>
-              </div>
+              </SlideReveal>
 
               <div
                 ref={marketsVideoContainerRef}
-                className="relative aspect-video w-full rounded-xl overflow-hidden border border-[#174B14]/20 bg-[#10360E]"
+                className="relative h-[220px] lg:h-auto lg:flex-1 w-full rounded-3xl overflow-hidden border border-[#174B14]/20 bg-[#10360E]"
               >
                 <video
                   ref={marketsVideoRef}
@@ -1196,7 +1230,11 @@ export const ProductionAndOriginSection: React.FC = () => {
                   onClick={toggleMarketsVideo}
                   onPlay={() => setIsMarketsVideoPlaying(true)}
                   onPause={() => setIsMarketsVideoPlaying(false)}
-                  className="w-full h-full object-cover object-center cursor-pointer [transform:translateZ(0)]"
+                  className="absolute inset-0 w-full h-full object-cover object-center cursor-pointer [transform:translateZ(0)]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#10360E]/65 to-transparent"
                 />
                 <button
                   type="button"
@@ -1207,7 +1245,7 @@ export const ProductionAndOriginSection: React.FC = () => {
                       : 'Reproducir video de despacho marítimo'
                   }
                   title={isMarketsVideoPlaying ? 'Pausar' : 'Reproducir'}
-                  className="absolute bottom-2.5 right-2.5 z-10 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#10360E]/20 hover:bg-[#10360E]/65 border border-white/25 text-white/85 hover:text-[#EAC100] hover:border-[#EAC100]/80 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] transition-[transform,background-color,color,border-color] cursor-pointer after:content-[''] after:absolute after:-inset-1.5"
+                  className="absolute bottom-3 right-3 z-10 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#10360E]/20 hover:bg-[#10360E]/65 border border-white/25 text-white/85 hover:text-[#EAC100] hover:border-[#EAC100]/80 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] transition-[transform,background-color,color,border-color] cursor-pointer after:content-[''] after:absolute after:-inset-1.5"
                 >
                   {isMarketsVideoPlaying ? (
                     <Pause className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1216,94 +1254,62 @@ export const ProductionAndOriginSection: React.FC = () => {
                   )}
                 </button>
               </div>
-            </SlideReveal>
+            </div>
 
-            {/* Stacked Editorial Architecture: Wide National Block + Open Hairline International Ledger */}
-            <SlideStaggerGrid className="lg:col-span-7 space-y-6">
-              <SlideStaggerItem>
-                <div className="bg-white rounded-2xl border border-[#174B14]/18 p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-                  <div className="sm:col-span-7 space-y-3">
-                    <div className="flex items-center gap-3">
-                      <div
-                        className="w-10 h-10 rounded-xl bg-[#174B14] text-[#EAC100] flex items-center justify-center shrink-0"
-                        aria-hidden="true"
-                      >
-                        <Globe className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <h3 className="font-display text-2xl sm:text-[26px] font-extrabold uppercase tracking-tight text-[#174B14] leading-none">
-                          Canales Nacionales
-                        </h3>
-                        <p className="text-sm text-[#174B14]/85 font-medium mt-1">
-                          {COMPANY_CONFIG.markets.nationalDistribution.headline}
-                        </p>
-                      </div>
-                    </div>
+            {/* COLUMNA DERECHA (60%): Nivel 1 Canal Nacional + Nivel 2 Canales Internacionales */}
+            <div className="flex flex-col gap-5 sm:gap-6 h-full justify-between">
+              <div className="space-y-2.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+                  CANAL NACIONAL
+                </p>
+                <MarketNationalCard card={NATIONAL_MARKET_CARD} />
+              </div>
 
-                    <p className="text-sm sm:text-base text-[#174B14]/90 leading-relaxed pt-1">
-                      {COMPANY_CONFIG.markets.nationalDistribution.summary}
-                    </p>
-                  </div>
+              <div className="space-y-2.5 flex-1 flex flex-col">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+                  CANALES INTERNACIONALES
+                </p>
+                <SlideStaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-stretch flex-1">
+                  {INTERNATIONAL_MARKET_CARDS.map((card) => (
+                    <SlideStaggerItem key={card.id} className="flex">
+                      <MarketInternationalCard card={card} />
+                    </SlideStaggerItem>
+                  ))}
+                </SlideStaggerGrid>
+              </div>
+            </div>
+          </div>
 
-                  <div className="sm:col-span-5 flex items-center justify-center">
-                    <div className="w-full max-w-[180px] sm:max-w-[200px] overflow-hidden rounded-xl p-1">
-                      <img
-                        src={assetUrl('/assets/aistudio/image_8b476883.png')}
-                        alt="Mapa del Perú — Distribución nacional desde Huayopata, Cusco"
-                        width={1024}
-                        height={1024}
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-auto object-contain mix-blend-multiply"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </SlideStaggerItem>
+          {/* PIE: Botones alineados a la derecha sin barra contenedora */}
+          <div className="flex flex-wrap items-center justify-end gap-3">
+            <TeaButton
+              href={withBasePath('/contacto')}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToSeoRoute('/contacto', 'contacto');
+              }}
+              variant="whatsapp"
+              surface="light"
+            >
+              <span>Solicitar cotización por volumen</span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </TeaButton>
 
-              <SlideStaggerItem>
-                <div className="bg-white rounded-xl border border-[#174B14]/18 p-6 sm:p-8">
-                  <div className="flex items-center gap-3 pb-4 border-b border-[#174B14]/15">
-                    <div
-                      className="w-10 h-10 rounded-lg bg-[#174B14] text-[#EAC100] flex items-center justify-center shrink-0"
-                      aria-hidden="true"
-                    >
-                      <Globe2 className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-display text-2xl sm:text-[26px] font-extrabold uppercase tracking-tight text-[#174B14] leading-none">
-                        Mercados Internacionales
-                      </h3>
-                      <p className="text-sm text-[#174B14]/85 font-medium mt-1">
-                        Calidad que cruza fronteras
-                      </p>
-                    </div>
-                  </div>
-
-                  <ul className="divide-y divide-[#174B14]/15">
-                    {COMPANY_CONFIG.markets.internationalMarkets.map((mkt) => (
-                      <li key={mkt.name} className="py-4 first:pt-5 last:pb-1 flex items-start gap-4">
-                        <div
-                          className="w-10 h-10 rounded-full bg-[#174B14]/10 text-[#174B14] flex items-center justify-center shrink-0 mt-0.5"
-                          aria-hidden="true"
-                        >
-                          <ContinentSilhouetteIcon name={mkt.name} className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <p className="font-bold text-base text-[#174B14] leading-snug">
-                            {mkt.name}
-                          </p>
-                          <p className="text-sm text-[#174B14]/85 mt-1 leading-relaxed">
-                            {mkt.statusNote}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </SlideStaggerItem>
-            </SlideStaggerGrid>
+            <TeaButton
+              href={
+                COMPANY_CONFIG.contact.phones.find(
+                  (p) => 'whatsappHref' in p && p.whatsappHref
+                )?.whatsappHref || 'https://wa.me/51989911414'
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="secondary"
+              surface="light"
+            >
+              <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Hablar con ventas por WhatsApp</span>
+              <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </TeaButton>
           </div>
         </div>
       </section>

@@ -78,15 +78,15 @@ export const COMPANY_CONFIG = {
     internationalMarkets: [
       {
         name: 'Europa',
-        statusNote: 'Despacho de lotes a granel en sacos para importadores, casas envasadoras e industria alimentaria y farmacéutica.',
+        statusNote: 'Del valle de Huayopata a las casas envasadoras del Viejo Continente.',
       },
       {
         name: 'Estados Unidos',
-        statusNote: 'Suministro industrial de té verde, té negro y té rojo peruano según volumen requerido.',
+        statusNote: 'Cómprale al Perú: té industrial por volumen.',
       },
       {
         name: 'Sudamérica',
-        statusNote: 'Comercio regional directo desde planta con logística de exportación.',
+        statusNote: 'Té peruano para la región, sin cruzar océanos.',
       },
     ],
   },
@@ -187,8 +187,6 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
       'Lotes trazables de té verde, té negro y té rojo marca Té MAR preparados en sacos a granel para despacho nacional y exportación directa desde planta.',
     photoSlotLabel: 'Despacho mayorista directo de planta',
     video: '/assets/aistudio/gemini_generated_video_fac4bd16_891d261c.mp4',
-    secondaryVideo: '/assets/aistudio/gruamaritima_ce3115ce.mp4',
-    secondaryVideoLabel: 'Despacho marítimo de exportación',
     isBrandPlaceholder: true,
   },
 ];
