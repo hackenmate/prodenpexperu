@@ -82,7 +82,7 @@ export const COMPANY_CONFIG = {
       },
       {
         name: 'Estados Unidos',
-        statusNote: 'Cómprale al Perú: té industrial por volumen.',
+        statusNote: 'De nuestra fábrica a suelo americano: Té MAR.',
       },
       {
         name: 'Sudamérica',
