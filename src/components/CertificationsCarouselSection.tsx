@@ -32,7 +32,7 @@ export const CertificationsCarouselSection: React.FC = () => {
             type="button"
             onClick={() => setIsZoomed(true)}
             aria-label="Ampliar Certificado ISO 9001"
-            className="block w-full rounded-2xl bg-white border border-[#174B14]/12 p-2.5 sm:p-3 shadow-md hover:shadow-xl hover:border-[#246E12]/40 transition-all duration-200 cursor-zoom-in"
+            className="block w-full rounded-xl bg-white border border-[#174B14]/20 p-2.5 sm:p-3 hover:border-[#246E12] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B14] transition-[transform,border-color] duration-200 cursor-zoom-in"
           >
             <img
               src={assetUrl(CERTIFICATE_IMAGE)}
@@ -42,7 +42,7 @@ export const CertificationsCarouselSection: React.FC = () => {
               loading="lazy"
               decoding="async"
               referrerPolicy="no-referrer"
-              className="w-full h-auto object-contain rounded-xl"
+              className="w-full h-auto object-contain rounded-lg"
             />
           </button>
         </SlideReveal>

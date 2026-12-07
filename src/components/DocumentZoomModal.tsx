@@ -3,6 +3,7 @@ import {RotateCcw, X, ZoomIn, ZoomOut} from 'lucide-react';
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {assetUrl} from '../seo';
 import {SLIDE_EASE} from './MotionPrimitives';
+import {UnfoldingLeafGlyph} from './TeaIcons';
 
 interface DocumentZoomDetail {
   label: string;
@@ -108,7 +109,7 @@ export const DocumentZoomModal: React.FC<DocumentZoomModalProps> = ({
           exit={{opacity: 0}}
           transition={{duration: 0.18}}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="document-zoom-title"
@@ -120,25 +121,28 @@ export const DocumentZoomModal: React.FC<DocumentZoomModalProps> = ({
             exit={prefersReducedMotion ? undefined : {opacity: 0, scale: 0.97, y: 8}}
             transition={{duration: 0.2, ease: SLIDE_EASE}}
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#FAF7EB] text-[#174B14] max-w-6xl w-full max-h-[92svh] rounded-3xl overflow-hidden shadow-2xl border border-[#174B14]/20 flex flex-col"
+            className="bg-[#FAF7EB] text-[#174B14] max-w-6xl w-full max-h-[92svh] rounded-2xl overflow-hidden border border-[#174B14]/25 flex flex-col"
           >
             {/* Top Bar */}
             <div className="bg-[#174B14] text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
-              <div className="min-w-0">
-                <p className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#EAC100] truncate">
-                  {documentItem.eyebrow}
-                </p>
-                <h3
-                  id="document-zoom-title"
-                  className="font-display text-lg sm:text-2xl font-extrabold uppercase tracking-tight text-white truncate"
-                >
-                  {documentItem.title}
-                </h3>
+              <div className="min-w-0 flex items-center gap-2.5">
+                <UnfoldingLeafGlyph open={true} className="w-5 h-5 text-[#EAC100] shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-[#EAC100] truncate">
+                    {documentItem.eyebrow}
+                  </p>
+                  <h3
+                    id="document-zoom-title"
+                    className="font-display text-lg sm:text-2xl font-extrabold uppercase tracking-tight text-white truncate"
+                  >
+                    {documentItem.title}
+                  </h3>
+                </div>
               </div>
 
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <div
-                  className="inline-flex items-center gap-1 bg-white/10 rounded-full p-1"
+                  className="inline-flex items-center gap-1 bg-white/10 rounded-xl p-1"
                   role="group"
                   aria-label="Controles de zoom"
                 >
@@ -146,7 +150,7 @@ export const DocumentZoomModal: React.FC<DocumentZoomModalProps> = ({
                     type="button"
                     onClick={() => setZoomScale((s) => Math.max(1, Number((s - 0.5).toFixed(2))))}
                     disabled={zoomScale <= 1}
-                    className="min-w-[36px] min-h-[36px] rounded-full inline-flex items-center justify-center text-white hover:bg-white/15 disabled:opacity-40 cursor-pointer transition-colors"
+                    className="min-w-[40px] min-h-[40px] rounded-lg inline-flex items-center justify-center text-white hover:bg-white/15 active:scale-[0.94] disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] cursor-pointer transition-[transform,background-color,color]"
                     aria-label="Reducir zoom"
                   >
                     <ZoomOut className="w-4 h-4" />
@@ -156,7 +160,7 @@ export const DocumentZoomModal: React.FC<DocumentZoomModalProps> = ({
                       key={lvl}
                       type="button"
                       onClick={() => setZoomScale(lvl)}
-                      className={`min-h-[36px] px-2.5 rounded-full text-xs font-bold tabular-nums transition-colors cursor-pointer ${
+                      className={`min-h-[40px] px-2.5 rounded-lg text-xs font-bold tabular-nums active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] transition-[transform,background-color,color] cursor-pointer ${
                         Math.abs(zoomScale - lvl) < 0.2
                           ? 'bg-[#EAC100] text-[#174B14]'
                           : 'text-white hover:bg-white/15'
@@ -169,7 +173,7 @@ export const DocumentZoomModal: React.FC<DocumentZoomModalProps> = ({
                     type="button"
                     onClick={() => setZoomScale((s) => Math.min(2.5, Number((s + 0.5).toFixed(2))))}
                     disabled={zoomScale >= 2.5}
-                    className="min-w-[36px] min-h-[36px] rounded-full inline-flex items-center justify-center text-white hover:bg-white/15 disabled:opacity-40 cursor-pointer transition-colors"
+                    className="min-w-[40px] min-h-[40px] rounded-lg inline-flex items-center justify-center text-white hover:bg-white/15 active:scale-[0.94] disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] cursor-pointer transition-[transform,background-color,color]"
                     aria-label="Aumentar zoom"
                   >
                     <ZoomIn className="w-4 h-4" />
@@ -178,7 +182,7 @@ export const DocumentZoomModal: React.FC<DocumentZoomModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setZoomScale(1)}
-                      className="min-w-[36px] min-h-[36px] rounded-full inline-flex items-center justify-center text-white hover:bg-white/15 cursor-pointer transition-colors"
+                      className="min-w-[40px] min-h-[40px] rounded-lg inline-flex items-center justify-center text-white hover:bg-white/15 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] cursor-pointer transition-[transform,background-color,color]"
                       aria-label="Restablecer vista"
                     >
                       <RotateCcw className="w-4 h-4" />
@@ -189,7 +193,7 @@ export const DocumentZoomModal: React.FC<DocumentZoomModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="min-w-[44px] min-h-[44px] rounded-full inline-flex items-center justify-center text-white hover:bg-white/10 hover:text-[#EAC100] transition-colors cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] rounded-full inline-flex items-center justify-center text-white hover:bg-white/10 hover:text-[#EAC100] active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] transition-[transform,background-color,color] cursor-pointer"
                   aria-label="Cerrar vista ampliada"
                 >
                   <X className="w-5 h-5" />
@@ -197,10 +201,10 @@ export const DocumentZoomModal: React.FC<DocumentZoomModalProps> = ({
               </div>
             </div>
 
-            {/* Body: Zoomable Image + Structured Data */}
+            {/* Body: Compositor transform-only Zoom Image + Structured Data */}
             <div className="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-8 bg-[#10260F]/8 border-b lg:border-b-0 lg:border-r border-[#174B14]/12 p-3 sm:p-5 flex flex-col gap-2 min-h-[320px] lg:min-h-[520px]">
-                <div className="flex items-center justify-between text-xs text-[#174B14]/75 font-medium px-1">
+              <div className="lg:col-span-8 bg-[#10260F]/10 border-b lg:border-b-0 lg:border-r border-[#174B14]/15 p-3 sm:p-5 flex flex-col gap-2 min-h-[320px] lg:min-h-[520px]">
+                <div className="flex items-center justify-between text-xs text-[#174B14]/85 font-medium px-1">
                   <span>
                     {zoomScale > 1
                       ? 'Desplázate dentro del recuadro para leer cada detalle.'
@@ -211,41 +215,45 @@ export const DocumentZoomModal: React.FC<DocumentZoomModalProps> = ({
                   </span>
                 </div>
 
-                <div className="flex-1 overflow-auto rounded-2xl bg-white border border-[#174B14]/12 p-2 sm:p-4 shadow-inner">
-                  <div
-                    className="mx-auto transition-[width] duration-200 ease-out"
-                    style={{width: `${Math.round(zoomScale * 100)}%`, minWidth: '100%'}}
+                <div className="flex-1 overflow-auto rounded-xl bg-white border border-[#174B14]/18 p-2 sm:p-4">
+                  <motion.div
+                    animate={{scale: zoomScale}}
+                    transition={
+                      prefersReducedMotion ? {duration: 0} : {duration: 0.22, ease: SLIDE_EASE}
+                    }
+                    style={{transformOrigin: 'top left'}}
+                    className="w-full will-change-transform"
                   >
                     <img
                       src={assetUrl(documentItem.image)}
                       alt={documentItem.imageAlt}
                       onClick={handleToggleImageZoom}
-                      className={`w-full h-auto rounded-xl select-none ${
+                      className={`w-full h-auto rounded-lg select-none ${
                         zoomScale > 1 ? 'cursor-zoom-out' : 'cursor-zoom-in'
                       }`}
                       referrerPolicy="no-referrer"
                     />
-                  </div>
+                  </motion.div>
                 </div>
               </div>
 
               <div className="lg:col-span-4 p-5 sm:p-6 space-y-5 bg-[#FAF7EB]">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-[#246E12]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
                     Datos del documento
                   </p>
-                  <p className="text-sm text-[#174B14]/85 mt-1.5 leading-relaxed">
+                  <p className="text-sm text-[#174B14]/90 mt-1.5 leading-relaxed">
                     {documentItem.subtitle}
                   </p>
                 </div>
 
-                <dl className="space-y-3 border-t border-[#174B14]/12 pt-4">
+                <dl className="space-y-3 border-t border-[#174B14]/15 pt-4">
                   {documentItem.details.map((item) => (
                     <div
                       key={item.label}
-                      className="border-b border-[#174B14]/10 pb-2.5 last:border-b-0 last:pb-0"
+                      className="border-b border-[#174B14]/12 pb-2.5 last:border-b-0 last:pb-0"
                     >
-                      <dt className="text-[11px] font-bold uppercase tracking-wider text-[#246E12]">
+                      <dt className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
                         {item.label}
                       </dt>
                       <dd className="text-sm font-semibold text-[#174B14] mt-0.5 leading-snug tabular-nums">
@@ -256,7 +264,7 @@ export const DocumentZoomModal: React.FC<DocumentZoomModalProps> = ({
                 </dl>
 
                 {documentItem.note && (
-                  <p className="text-xs text-[#174B14]/75 leading-relaxed pt-2 border-t border-[#174B14]/12">
+                  <p className="text-xs text-[#174B14]/85 leading-relaxed pt-2 border-t border-[#174B14]/15">
                     {documentItem.note}
                   </p>
                 )}

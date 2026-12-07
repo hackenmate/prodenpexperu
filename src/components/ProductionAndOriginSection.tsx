@@ -1,11 +1,9 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {
-  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   Globe,
   Globe2,
-  Leaf,
   MapPin,
   Pause,
   Play,
@@ -21,7 +19,14 @@ import {
   SlideStaggerGrid,
   SlideStaggerItem,
 } from './MotionPrimitives';
-import {AndeanTeaTerraceIcon, TeaFactoryIcon, TeaSackIcon} from './TeaIcons';
+import {TeaButton, TeaInfusionLayer, type TeaInfusionTone, useTeaInfusion} from './TeaButton';
+import {
+  AndeanTeaTerraceIcon,
+  TeaFactoryIcon,
+  TeaSackIcon,
+  TeaSteamOverlay,
+  UnfoldingLeafGlyph,
+} from './TeaIcons';
 import {ImageLightbox} from './ImageLightbox';
 
 const HUAYOPATA_GALLERY = [
@@ -32,6 +37,8 @@ const HUAYOPATA_GALLERY = [
     positionClass: 'object-center',
     width: 1541,
     height: 1020,
+    captionTitle: 'Cultivo en ceja de selva',
+    captionSub: 'Lotes en ladera a 1,853 m s. n. m.',
   },
   {
     src: '/assets/aistudio/image_ef6a4bcc.png',
@@ -50,6 +57,47 @@ const HUAYOPATA_GALLERY = [
     height: 1086,
   },
 ];
+
+const STAGE_MODE_STYLES: Record<
+  TeaLineId,
+  {
+    tone: TeaInfusionTone;
+    tabBg: string;
+    tabText: string;
+    captionClass: string;
+    borderClass: string;
+    topStripClass: string;
+    steamColorClass: string;
+  }
+> = {
+  'te-verde': {
+    tone: 'green',
+    tabBg: '#174B14',
+    tabText: '#EAC100',
+    captionClass: 'text-[#246E12]',
+    borderClass: 'border-[#246E12]/35',
+    topStripClass: 'border-t-2 border-t-[#246E12]',
+    steamColorClass: 'text-[#246E12]',
+  },
+  'te-negro': {
+    tone: 'amber',
+    tabBg: '#4A290D',
+    tabText: '#EAC100',
+    captionClass: 'text-[#4A290D]',
+    borderClass: 'border-[#593514]/35',
+    topStripClass: 'border-t-2 border-t-[#593514]',
+    steamColorClass: 'text-[#593514]',
+  },
+  'te-rojo': {
+    tone: 'crimson',
+    tabBg: '#7A1C1C',
+    tabText: '#FAF7EB',
+    captionClass: 'text-[#7A1C1C]',
+    borderClass: 'border-[#8C2318]/35',
+    topStripClass: 'border-t-2 border-t-[#8C2318]',
+    steamColorClass: 'text-[#8C2318]',
+  },
+};
 
 const ContinentSilhouetteIcon: React.FC<{name: string; className?: string}> = ({
   name,
@@ -84,6 +132,17 @@ export const ProductionAndOriginSection: React.FC = () => {
   const [isHarvestReady, setIsHarvestReady] = useState(false);
   const [isHarvestPlaying, setIsHarvestPlaying] = useState(false);
   const [harvestUserPaused, setHarvestUserPaused] = useState(false);
+
+  const [stageCupSteaming, setStageCupSteaming] = useState(false);
+  const stageSteamTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (stageSteamTimerRef.current !== null) {
+        window.clearTimeout(stageSteamTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const videoEl = harvestVideoRef.current;
@@ -152,7 +211,13 @@ export const ProductionAndOriginSection: React.FC = () => {
   const [selectedAreaId, setSelectedAreaId] = useState<string>(PRODUCTION_AREAS[0].id);
   const [selectedTeaMode, setSelectedTeaMode] = useState<TeaLineId>('te-verde');
   const [showNosotrosFicha, setShowNosotrosFicha] = useState(false);
-  const [zoomedOriginImage, setZoomedOriginImage] = useState<{src: string; alt: string; ariaLabel: string} | null>(null);
+  const [zoomedOriginImage, setZoomedOriginImage] = useState<{
+    src: string;
+    alt: string;
+    ariaLabel: string;
+  } | null>(null);
+
+  const stageModeInfusion = useTeaInfusion();
 
   useEffect(() => {
     setIsStageVideoPlaying(!prefersReducedMotion);
@@ -180,20 +245,31 @@ export const ProductionAndOriginSection: React.FC = () => {
     }
   };
 
+  const triggerStageCupSteam = (durationMs?: number) => {
+    if (stageSteamTimerRef.current !== null) {
+      window.clearTimeout(stageSteamTimerRef.current);
+      stageSteamTimerRef.current = null;
+    }
+    setStageCupSteaming(true);
+    if (durationMs) {
+      stageSteamTimerRef.current = window.setTimeout(() => setStageCupSteaming(false), durationMs);
+    }
+  };
+
   return (
     <>
-      {/* 1. NOSOTROS — LIGHTER BOTANICAL GREEN (#174B14) */}
+      {/* 1. NOSOTROS — FULL-WIDTH BOTANICAL GREEN (#174B14) */}
       <section
         id="nosotros"
         data-scroll-section="nosotros"
         aria-labelledby="nosotros-heading"
         className="bg-[#174B14] text-white py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-10 overflow-hidden"
       >
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 items-stretch gap-8 lg:gap-10">
-          {/* Left 50%: Soft Rounded Huayopata Tea Harvesting Video */}
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch gap-8 lg:gap-12">
+          {/* Left 6 Cols: Video stage with overlaid text and scrim */}
           <div
             ref={harvestContainerRef}
-            className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[500px] rounded-3xl overflow-hidden bg-[#10360E] border border-white/10 shadow-lg"
+            className="lg:col-span-6 relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[520px] rounded-xl overflow-hidden bg-[#10360E] border border-white/20"
           >
             <img
               src={assetUrl('/assets/aistudio/image_8c7424f7.png')}
@@ -222,7 +298,7 @@ export const ProductionAndOriginSection: React.FC = () => {
               }`}
             />
             <div
-              className="absolute inset-x-0 bottom-0 h-32 sm:h-36 bg-gradient-to-t from-[#10360E]/95 via-[#10360E]/45 to-transparent pointer-events-none"
+              className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#10360E]/95 via-[#10360E]/55 to-transparent pointer-events-none"
               aria-hidden="true"
             />
             <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-wrap items-end justify-between gap-3 sm:gap-4">
@@ -230,7 +306,7 @@ export const ProductionAndOriginSection: React.FC = () => {
                 <p className="font-display text-xl sm:text-2xl font-bold uppercase tracking-wide text-white">
                   EL TÉ ES NUESTRO OFICIO.
                 </p>
-                <p className="text-xs sm:text-sm text-white/90 mt-0.5 sm:mt-1">
+                <p className="text-xs sm:text-sm text-white/90 mt-1">
                   {COMPANY_CONFIG.location.shortAddress}
                 </p>
               </div>
@@ -238,84 +314,81 @@ export const ProductionAndOriginSection: React.FC = () => {
                 type="button"
                 onClick={toggleHarvestVideo}
                 aria-label={isHarvestPlaying ? 'Pausar video de cosecha' : 'Reproducir video de cosecha'}
-                className="shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] px-4 py-2 rounded-full bg-[#10360E]/85 border border-white/30 text-xs font-semibold uppercase tracking-wider text-white hover:text-[#EAC100] hover:border-[#EAC100] transition-all whitespace-nowrap cursor-pointer"
+                className="relative shrink-0 inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-full bg-[#10360E]/20 hover:bg-[#10360E]/65 border border-white/25 text-[11px] font-semibold uppercase tracking-wider text-white/85 hover:text-[#EAC100] hover:border-[#EAC100]/80 active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] transition-[transform,background-color,color,border-color] whitespace-nowrap cursor-pointer after:content-[''] after:absolute after:-inset-y-1.5 after:-inset-x-1"
               >
                 {isHarvestPlaying ? (
                   <>
-                    <Pause className="w-4 h-4 text-[#EAC100] shrink-0" aria-hidden="true" />
-                    <span>Pausar</span>
+                    <Pause className="w-3.5 h-3.5 text-[#EAC100] shrink-0" aria-hidden="true" />
+                    <span>Pausar video</span>
                   </>
                 ) : (
                   <>
-                    <Play className="w-4 h-4 text-[#EAC100] shrink-0" aria-hidden="true" />
-                    <span>Reproducir</span>
+                    <Play className="w-3.5 h-3.5 text-[#EAC100] shrink-0" aria-hidden="true" />
+                    <span>Reproducir video</span>
                   </>
                 )}
               </button>
             </div>
           </div>
 
-          {/* Right 50%: Brand Identity & Trajectory */}
+          {/* Right 6 Cols: Open Typographic Narrative & Figures (zero boxed KPI cards) */}
           <SlideReveal
             direction="right"
-            className="flex flex-col justify-between gap-6 py-1 lg:py-3"
+            className="lg:col-span-6 flex flex-col justify-between gap-6 py-1 lg:py-2"
           >
             <div>
-              <p className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#EAC100]">
-                Nosotros · Empresa y Planta Industrial
-              </p>
               <h2
                 id="nosotros-heading"
-                className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight leading-[0.94] mt-2 text-balance"
+                className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight leading-[0.94] text-balance"
               >
-                TRADICIÓN FAMILIAR
-                <br />
-                EN <span className="text-[#EAC100]">HUAYOPATA.</span>
+                TRADICIÓN FAMILIAR EN{' '}
+                <span className="text-[#EAC100]">HUAYOPATA.</span>
               </h2>
 
-              <p className="mt-4 text-base text-white/90 max-w-xl leading-relaxed">
+              <p className="mt-4 text-base text-white/95 max-w-xl leading-relaxed">
                 <strong>{COMPANY_CONFIG.legalName}</strong> produce la línea mayorista <strong>Té MAR</strong> en nuestra{' '}
                 <strong>Fábrica de Té MAR</strong>, combinando plantaciones propias tipo jardín y procesamiento directo en La Convención, Cusco.
               </p>
 
-              <div className="mt-6 pt-6 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-5 items-stretch">
+              <div className="mt-7 pt-6 border-t border-white/20 grid grid-cols-1 sm:grid-cols-3 gap-6 items-stretch">
                 <div className="flex flex-col justify-start">
                   <AnimatedCounter
                     value={COMPANY_CONFIG.history.experienceYears}
-                    className="font-display text-3xl md:text-4xl font-extrabold text-[#EAC100] leading-none block tabular-nums"
+                    className="font-display text-4xl md:text-[2.75rem] font-extrabold text-[#EAC100] leading-none block tabular-nums"
                   />
-                  <p className="text-sm font-medium text-white mt-2">
+                  <p className="text-sm font-medium text-white/90 mt-2">
                     Años de trayectoria familiar
                   </p>
                 </div>
 
-                <div className="border-t sm:border-t-0 sm:border-l border-white/15 pt-4 sm:pt-0 sm:pl-5 flex flex-col justify-start">
+                <div className="border-t sm:border-t-0 sm:border-l border-white/20 pt-4 sm:pt-0 sm:pl-6 flex flex-col justify-start">
                   <AnimatedCounter
                     value={3}
-                    className="font-display text-3xl md:text-4xl font-extrabold text-[#EAC100] leading-none block tabular-nums"
+                    className="font-display text-4xl md:text-[2.75rem] font-extrabold text-[#EAC100] leading-none block tabular-nums"
                   />
-                  <p className="text-sm font-medium text-white mt-2">
+                  <p className="text-sm font-medium text-white/90 mt-2">
                     Líneas: verde, negro y rojo
                   </p>
                 </div>
 
-                <div className="border-t sm:border-t-0 sm:border-l border-white/15 pt-4 sm:pt-0 sm:pl-5 flex flex-col justify-start">
+                <div className="border-t sm:border-t-0 sm:border-l border-white/20 pt-4 sm:pt-0 sm:pl-6 flex flex-col justify-start">
                   <AnimatedCounter
                     value={100}
                     suffix="%"
-                    className="font-display text-3xl md:text-4xl font-extrabold text-[#EAC100] leading-none block tabular-nums"
+                    className="font-display text-4xl md:text-[2.75rem] font-extrabold text-[#EAC100] leading-none block tabular-nums"
                   />
-                  <p className="text-sm font-medium text-white mt-2">
+                  <p className="text-sm font-medium text-white/90 mt-2">
                     Puro y natural
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="space-y-3 pt-1">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-                <button
-                  type="button"
+            <div className="space-y-4 pt-1">
+              <div className="flex flex-wrap items-center gap-3">
+                <TeaButton
+                  variant={showNosotrosFicha ? 'primary' : 'secondary'}
+                  surface="dark"
                   aria-expanded={showNosotrosFicha}
                   aria-label={
                     showNosotrosFicha
@@ -323,45 +396,43 @@ export const ProductionAndOriginSection: React.FC = () => {
                       : 'Leer reseña histórica de Té MAR'
                   }
                   onClick={() => setShowNosotrosFicha((prev) => !prev)}
-                  className={`inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full border text-xs sm:text-sm font-bold tracking-wide transition-all whitespace-nowrap cursor-pointer ${
-                    showNosotrosFicha
-                      ? 'bg-[#EAC100] border-[#EAC100] text-[#174B14] shadow-sm'
-                      : 'bg-white/12 border-[#EAC100]/45 text-[#EAC100] hover:bg-[#EAC100] hover:border-[#EAC100] hover:text-[#174B14]'
-                  }`}
                 >
                   <span>Reseña</span>
                   <ChevronRight
-                    className={`w-4 h-4 shrink-0 transition-transform duration-200 ${showNosotrosFicha ? 'rotate-90' : ''}`}
+                    className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                      showNosotrosFicha ? 'rotate-90' : ''
+                    }`}
                     aria-hidden="true"
                   />
-                </button>
+                </TeaButton>
 
-                <a
+                <TeaButton
                   href={withBasePath('/origen-huayopata')}
                   onClick={(e) => {
                     e.preventDefault();
                     navigateToSeoRoute('/origen-huayopata', 'origen-huayopata');
                   }}
-                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full border border-white/35 bg-white/[0.03] text-xs sm:text-sm font-semibold text-white hover:text-[#EAC100] hover:border-[#EAC100] hover:bg-white/[0.08] transition-all whitespace-nowrap"
+                  variant="text"
+                  surface="dark"
                 >
-                  <span>Explorar origen Huayopata</span>
-                  <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                </a>
+                  Explorar origen en Huayopata
+                </TeaButton>
               </div>
 
               <AnimatePresence>
                 {showNosotrosFicha && (
                   <motion.div
-                    initial={prefersReducedMotion ? false : {opacity: 0, height: 0}}
-                    animate={{opacity: 1, height: 'auto'}}
-                    exit={prefersReducedMotion ? undefined : {opacity: 0, height: 0}}
-                    transition={{duration: 0.25, ease: SLIDE_EASE}}
-                    className="overflow-hidden"
+                    initial={prefersReducedMotion ? false : {opacity: 0, scaleY: 0.94}}
+                    animate={{opacity: 1, scaleY: 1}}
+                    exit={prefersReducedMotion ? undefined : {opacity: 0, scaleY: 0.94}}
+                    style={{transformOrigin: 'top'}}
+                    transition={{duration: 0.24, ease: SLIDE_EASE}}
                   >
-                    <div className="p-5 sm:p-6 rounded-2xl bg-[#10360E]/75 border border-[#EAC100]/25 space-y-2.5">
-                      <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#EAC100]">
-                        Reseña Histórica · Desde 1910
-                      </p>
+                    <div className="p-5 sm:p-6 rounded-xl bg-[#10360E] border border-[#EAC100]/40 space-y-3">
+                      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#EAC100]">
+                        <UnfoldingLeafGlyph open={showNosotrosFicha} className="w-5 h-5 shrink-0" />
+                        <span>Reseña Histórica desde 1910</span>
+                      </div>
                       <p className="text-sm sm:text-[15px] text-white/95 leading-relaxed">
                         {COMPANY_CONFIG.history.resena}
                       </p>
@@ -374,7 +445,7 @@ export const ProductionAndOriginSection: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. ORIGEN HUAYOPATA — CREAM (#FAF7EB) WITH SOFT ROUNDED CARDS */}
+      {/* 2. ORIGEN HUAYOPATA — CREAM (#FAF7EB), ASYMMETRIC BENTO + OVERLAID PHOTO */}
       <section
         id="origen-huayopata"
         data-scroll-section="origen-huayopata"
@@ -384,56 +455,52 @@ export const ProductionAndOriginSection: React.FC = () => {
         <div className="max-w-[1440px] mx-auto">
           <SlideReveal
             direction="left"
-            className="flex items-center justify-between gap-4 pb-4 border-b border-[#174B14]/15"
+            className="flex items-center justify-between gap-4 pb-4 border-b border-[#174B14]/20"
           >
-            <p className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] text-[#246E12]">
-              Origen geográfico e identidad territorial
+            <p className="text-sm font-bold text-[#246E12]">
+              Origen geográfico e identidad territorial en La Convención, Cusco
             </p>
-            <AndeanTeaTerraceIcon className="w-7 h-7 text-[#174B14]" />
+            <AndeanTeaTerraceIcon className="w-7 h-7 text-[#174B14] shrink-0" />
           </SlideReveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch py-8 sm:py-10">
-            <SlideReveal direction="left" className="lg:col-span-6 flex flex-col justify-center space-y-3">
-              <p className="text-xs sm:text-[13px] font-bold uppercase tracking-widest text-[#246E12]">
-                Provincia de La Convención · Región Cusco
-              </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start py-8 sm:py-10">
+            <SlideReveal direction="left" className="lg:col-span-5 flex flex-col justify-center space-y-4">
               <h2
                 id="origen-heading"
                 className="font-display font-extrabold uppercase leading-[0.88] tracking-tight text-[#174B14] text-5xl sm:text-6xl md:text-7xl text-balance"
               >
-                HUAYOPATA,
-                <br />
-                <span className="text-[#246E12]">CUSCO.</span>
+                HUAYOPATA, <span className="text-[#246E12]">CUSCO.</span>
               </h2>
-              <p className="text-base text-[#174B14]/90 max-w-lg leading-relaxed pt-1">
+              <p className="text-base text-[#174B14]/90 max-w-lg leading-relaxed">
                 En nuestra <strong>Fábrica de Té MAR – PRODENPEX s.a.c.</strong> conectamos plantaciones tipo jardín en ceja de selva con el procesamiento industrial del té peruano.
               </p>
             </SlideReveal>
 
-            <SlideStaggerGrid className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
-              <SlideStaggerItem className="flex">
-                <div className="w-full bg-[#174B14] text-white rounded-2xl border border-[#EAC100]/40 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+            {/* Asymmetric Bento: 1 Wide Dark Anchor + 3 Hairline Editorial Cells */}
+            <SlideStaggerGrid className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
+              <SlideStaggerItem className="flex sm:col-span-3">
+                <div className="w-full bg-[#174B14] text-white rounded-2xl border border-[#EAC100]/45 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-[#EAC100]">
                       Ubicación de planta
                     </p>
-                    <p className="font-display text-2xl sm:text-[26px] font-extrabold uppercase mt-1.5 leading-tight">
+                    <p className="font-display text-2xl sm:text-3xl font-extrabold uppercase mt-1 leading-tight">
                       Yanayaco Chico s/n
                     </p>
                   </div>
-                  <p className="text-sm text-white/90 mt-3 leading-relaxed">
+                  <p className="text-sm sm:text-base text-white/90 sm:max-w-xs leading-relaxed">
                     Distrito de Huayopata, provincia de La Convención, Cusco.
                   </p>
                 </div>
               </SlideStaggerItem>
 
               <SlideStaggerItem className="flex">
-                <div className="w-full bg-white rounded-2xl border border-[#174B14]/12 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+                <div className="w-full bg-white rounded-xl border border-[#174B14]/18 p-5 flex flex-col justify-between">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
                       Plantaciones propias
                     </p>
-                    <p className="font-display text-2xl sm:text-[26px] font-extrabold uppercase text-[#174B14] mt-1.5 leading-tight">
+                    <p className="font-display text-2xl font-extrabold uppercase text-[#174B14] mt-1.5 leading-tight">
                       Cultivo tipo jardín
                     </p>
                   </div>
@@ -444,12 +511,12 @@ export const ProductionAndOriginSection: React.FC = () => {
               </SlideStaggerItem>
 
               <SlideStaggerItem className="flex">
-                <div className="w-full bg-white rounded-2xl border border-[#174B14]/12 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+                <div className="w-full bg-white rounded-lg border border-[#174B14]/18 p-5 flex flex-col justify-between">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
                       Identidad territorial
                     </p>
-                    <p className="font-display text-2xl sm:text-[26px] font-extrabold uppercase text-[#174B14] mt-1.5 leading-tight">
+                    <p className="font-display text-2xl font-extrabold uppercase text-[#174B14] mt-1.5 leading-tight">
                       Valle La Convención
                     </p>
                   </div>
@@ -460,12 +527,12 @@ export const ProductionAndOriginSection: React.FC = () => {
               </SlideStaggerItem>
 
               <SlideStaggerItem className="flex">
-                <div className="w-full bg-white rounded-2xl border border-[#174B14]/12 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+                <div className="w-full bg-white rounded-xl border border-[#174B14]/18 p-5 flex flex-col justify-between">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
-                      Altitud de zona agrícola
+                      Altitud agrícola
                     </p>
-                    <p className="font-display text-2xl sm:text-[26px] font-extrabold uppercase text-[#174B14] mt-1.5 leading-tight tabular-nums">
+                    <p className="font-display text-2xl font-extrabold uppercase text-[#174B14] mt-1.5 leading-tight tabular-nums">
                       <AnimatedCounter value={COMPANY_CONFIG.location.altitudeMsnm} /> m s. n. m.
                     </p>
                   </div>
@@ -477,49 +544,78 @@ export const ProductionAndOriginSection: React.FC = () => {
             </SlideStaggerGrid>
           </div>
 
-          {/* Structured 3-Photo Huayopata Gallery (text-free, click-to-zoom) */}
-          <SlideStaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 pb-8">
-            {HUAYOPATA_GALLERY.map((photo) => (
-              <SlideStaggerItem key={photo.src}>
-                <button
-                  type="button"
-                  onClick={() => setZoomedOriginImage(photo)}
-                  aria-label={photo.ariaLabel}
-                  className="group block w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#10360E] border border-[#174B14]/15 shadow-sm hover:shadow-xl hover:border-[#246E12]/40 transition-all duration-200 cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#246E12]"
+          {/* Asymmetric Gallery: 1 Featured Panorama with Text Scrim + 2 Companion Frames */}
+          <SlideStaggerGrid className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 pb-8 items-stretch">
+            {HUAYOPATA_GALLERY.map((photo, idx) => {
+              const isFeatured = idx === 0;
+              return (
+                <SlideStaggerItem
+                  key={photo.src}
+                  className={isFeatured ? 'md:col-span-6 flex' : 'md:col-span-3 flex'}
                 >
-                  <img
-                    src={assetUrl(photo.src)}
-                    alt={photo.alt}
-                    width={photo.width}
-                    height={photo.height}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className={`w-full h-full object-cover ${photo.positionClass} transition-transform duration-300 group-hover:scale-[1.03]`}
-                  />
-                </button>
-              </SlideStaggerItem>
-            ))}
+                  <button
+                    type="button"
+                    onClick={() => setZoomedOriginImage(photo)}
+                    aria-label={photo.ariaLabel}
+                    className={`group relative block w-full overflow-hidden bg-[#10360E] border border-[#174B14]/20 transition-[transform,border-color] duration-200 hover:border-[#246E12] active:scale-[0.985] cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B14] ${
+                      isFeatured
+                        ? 'aspect-[4/3] md:aspect-auto md:min-h-[300px] rounded-2xl'
+                        : idx === 1
+                          ? 'aspect-[4/3] md:aspect-auto rounded-xl'
+                          : 'aspect-[4/3] md:aspect-auto rounded-lg'
+                    }`}
+                  >
+                    <img
+                      src={assetUrl(photo.src)}
+                      alt={photo.alt}
+                      width={photo.width}
+                      height={photo.height}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className={`w-full h-full object-cover ${photo.positionClass} transition-transform duration-300 group-hover:scale-[1.03]`}
+                    />
+                    {isFeatured && photo.captionTitle && (
+                      <>
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/80 via-black/40 to-transparent"
+                        />
+                        <div className="absolute bottom-4 left-4 right-4 text-left">
+                          <p className="font-display text-2xl font-extrabold uppercase text-white leading-none">
+                            {photo.captionTitle}
+                          </p>
+                          <p className="text-xs sm:text-sm text-white/95 mt-1">{photo.captionSub}</p>
+                        </div>
+                      </>
+                    )}
+                  </button>
+                </SlideStaggerItem>
+              );
+            })}
           </SlideStaggerGrid>
 
-          <div className="pt-6 border-t border-[#174B14]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs sm:text-sm font-bold uppercase tracking-wider">
-            <span>Productores de té en Cusco · Té MAR de Huayopata</span>
-            <a
+          <div className="pt-6 border-t border-[#174B14]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <span className="text-sm font-bold text-[#174B14]">
+              Productores de té en Cusco — Té MAR de Huayopata
+            </span>
+            <TeaButton
               href={withBasePath('/ubicacion-huayopata')}
               onClick={(e) => {
                 e.preventDefault();
                 navigateToSeoRoute('/ubicacion-huayopata', 'mapa-huayopata');
               }}
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#174B14] text-[#EAC100] hover:bg-[#246E12] hover:text-white transition-all whitespace-nowrap self-start sm:self-auto"
+              variant="secondary"
+              surface="light"
             >
               <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Ver planta en el mapa</span>
-            </a>
+            </TeaButton>
           </div>
         </div>
       </section>
 
-      {/* 3. PRODUCCIÓN E INDUSTRIA — BOTANICAL GREEN (#174B14), SOFT ROUNDED CARDS */}
+      {/* 3. PRODUCCIÓN E INDUSTRIA — SEQUENTIAL STEPS 01–06 KEPT HERE ONLY */}
       <section
         id="produccion"
         data-scroll-section="produccion"
@@ -531,25 +627,18 @@ export const ProductionAndOriginSection: React.FC = () => {
             direction="left"
             className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 sm:mb-10"
           >
-            <div>
-              <p className="text-xs sm:text-[13px] font-bold uppercase tracking-widest text-[#EAC100]">
-                Actividad Industrial · Fábrica de Té MAR – PRODENPEX <span className="normal-case">s.a.c.</span>
-              </p>
-              <h2
-                id="produccion-heading"
-                className="font-display text-4xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-[0.95] mt-2 text-balance"
-              >
-                PRODUCCIÓN E
-                <br />
-                <span className="text-[#EAC100]">INDUSTRIA.</span>
-              </h2>
-            </div>
+            <h2
+              id="produccion-heading"
+              className="font-display text-4xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-[0.95] text-balance"
+            >
+              PRODUCCIÓN E <span className="text-[#EAC100]">INDUSTRIA.</span>
+            </h2>
 
-            <p className="max-w-md text-base text-white/90 font-normal leading-relaxed">
+            <p className="max-w-md text-base text-white/95 font-normal leading-relaxed">
               <strong className="text-[#EAC100] font-bold">
                 <AnimatedCounter value={PRODUCTION_AREAS.length} /> etapas productivas
               </strong>{' '}
-              desde la selección manual en jardín hasta el despacho mayorista en sacos a granel.
+              en secuencia continua desde la selección manual en jardín hasta el despacho mayorista en sacos a granel.
             </p>
           </SlideReveal>
 
@@ -569,10 +658,10 @@ export const ProductionAndOriginSection: React.FC = () => {
                     role="option"
                     aria-selected={isSelected}
                     onClick={() => setSelectedAreaId(area.id)}
-                    className={`relative w-full lg:flex-1 text-left min-h-[56px] px-3.5 py-3 lg:px-5 lg:py-3.5 rounded-2xl border transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer ${
+                    className={`relative w-full lg:flex-1 text-left min-h-[56px] px-3.5 py-3 lg:px-5 lg:py-3.5 rounded-xl border transition-[transform,background-color,color,border-color] duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] flex items-center justify-between gap-3 cursor-pointer ${
                       isSelected
-                        ? 'bg-[#FAF7EB] text-[#174B14] border-[#EAC100] shadow-md'
-                        : 'bg-[#10360E]/65 text-white border-white/15 hover:border-[#EAC100]/65 hover:bg-[#10360E]/85'
+                        ? 'bg-[#FAF7EB] text-[#174B14] border-[#EAC100]'
+                        : 'bg-[#10360E] text-white border-white/20 hover:border-[#EAC100]/75'
                     }`}
                   >
                     <div className="flex items-center gap-3 lg:gap-4 min-w-0">
@@ -588,8 +677,8 @@ export const ProductionAndOriginSection: React.FC = () => {
                           {area.title}
                         </span>
                         <span
-                          className={`hidden lg:block text-xs uppercase tracking-wider mt-0.5 truncate ${
-                            isSelected ? 'text-[#174B14]/75' : 'text-white/75'
+                          className={`hidden lg:block text-xs mt-0.5 truncate ${
+                            isSelected ? 'text-[#174B14]/85' : 'text-white/85'
                           }`}
                         >
                           {area.photoSlotLabel}
@@ -597,8 +686,8 @@ export const ProductionAndOriginSection: React.FC = () => {
                       </span>
                     </div>
                     <ChevronRight
-                      className={`hidden sm:block w-4 h-4 lg:w-5 lg:h-5 shrink-0 ${
-                        isSelected ? 'text-[#174B14]' : 'text-white/60'
+                      className={`hidden sm:block w-4 h-4 lg:w-5 lg:h-5 shrink-0 transition-transform duration-150 ${
+                        isSelected ? 'text-[#174B14] translate-x-0.5' : 'text-white/80'
                       }`}
                       aria-hidden="true"
                     />
@@ -609,7 +698,7 @@ export const ProductionAndOriginSection: React.FC = () => {
 
             <SlideReveal
               direction="right"
-              className="lg:col-span-8 bg-[#FAF7EB] text-[#174B14] rounded-3xl border border-white/15 overflow-hidden shadow-xl flex flex-col lg:min-h-[640px]"
+              className="lg:col-span-8 bg-[#FAF7EB] text-[#174B14] rounded-2xl border border-white/25 overflow-hidden flex flex-col lg:min-h-[640px]"
             >
               <AnimatePresence mode="wait">
                 {(() => {
@@ -661,7 +750,7 @@ export const ProductionAndOriginSection: React.FC = () => {
                               className="w-full h-full object-cover object-center cursor-pointer [transform:translateZ(0)]"
                             />
                             {activeArea.videoTitle && (
-                              <div className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-[#10360E]/88 via-[#10360E]/45 to-transparent px-4 pt-4 pb-10 text-center">
+                              <div className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-[#10360E]/90 via-[#10360E]/45 to-transparent px-4 pt-4 pb-10 text-center">
                                 <p className="font-display text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.75)]">
                                   {activeArea.videoTitle}
                                 </p>
@@ -676,12 +765,12 @@ export const ProductionAndOriginSection: React.FC = () => {
                                   : `Reproducir video de ${activeArea.title}`
                               }
                               title={isStageVideoPlaying ? 'Pausar' : 'Reproducir'}
-                              className="absolute bottom-3 right-3 z-20 inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/50 border border-white/25 text-white/95 hover:bg-black/70 hover:text-[#EAC100] transition-all cursor-pointer"
+                              className="absolute bottom-3 right-3 z-20 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#10360E]/20 hover:bg-[#10360E]/65 border border-white/25 text-white/85 hover:text-[#EAC100] hover:border-[#EAC100]/80 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] transition-[transform,background-color,color,border-color] cursor-pointer after:content-[''] after:absolute after:-inset-1.5"
                             >
                               {isStageVideoPlaying ? (
-                                <Pause className="w-4 h-4" aria-hidden="true" />
+                                <Pause className="w-3.5 h-3.5" aria-hidden="true" />
                               ) : (
-                                <Play className="w-4 h-4" aria-hidden="true" />
+                                <Play className="w-3.5 h-3.5" aria-hidden="true" />
                               )}
                             </button>
                           </div>
@@ -715,15 +804,15 @@ export const ProductionAndOriginSection: React.FC = () => {
                         )}
                       </div>
 
-                      {/* Text & Controls Column (Beside portrait media, below landscape media) */}
+                      {/* Text & Controls Column */}
                       <div
                         className={
                           isSplitVertical
-                            ? 'md:col-span-6 bg-[#FAF7EB] border-t md:border-t-0 md:border-l border-[#174B14]/10 flex flex-col justify-between h-full'
-                            : 'bg-[#FAF7EB] border-t border-[#174B14]/10 flex-1 flex flex-col justify-between'
+                            ? 'md:col-span-6 bg-[#FAF7EB] border-t md:border-t-0 md:border-l border-[#174B14]/15 flex flex-col justify-between h-full'
+                            : 'bg-[#FAF7EB] border-t border-[#174B14]/15 flex-1 flex flex-col justify-between'
                         }
                       >
-                        <div className="px-5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-4 border-b border-[#174B14]/10 bg-[#FAF7EB] shrink-0">
+                        <div className="px-5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-4 border-b border-[#174B14]/15 bg-[#FAF7EB] shrink-0">
                           <span className="text-xs sm:text-sm font-bold tabular-nums text-[#174B14]">
                             Etapa {activeArea.number} / 0{PRODUCTION_AREAS.length}
                           </span>
@@ -733,7 +822,7 @@ export const ProductionAndOriginSection: React.FC = () => {
                               type="button"
                               onClick={() => handleStepStage(-1)}
                               aria-label="Etapa anterior de producción"
-                              className="min-w-[40px] min-h-[40px] rounded-full border border-[#174B14]/20 bg-white flex items-center justify-center text-[#174B14] hover:bg-[#174B14] hover:text-[#EAC100] transition-all cursor-pointer"
+                              className="min-w-[44px] min-h-[44px] rounded-xl border border-[#174B14]/25 bg-white flex items-center justify-center text-[#174B14] hover:bg-[#174B14] hover:text-[#EAC100] active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B14] transition-[transform,background-color,color] cursor-pointer"
                             >
                               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
                             </button>
@@ -741,7 +830,7 @@ export const ProductionAndOriginSection: React.FC = () => {
                               type="button"
                               onClick={() => handleStepStage(1)}
                               aria-label="Siguiente etapa de producción"
-                              className="min-w-[40px] min-h-[40px] rounded-full bg-[#174B14] text-[#EAC100] flex items-center justify-center hover:bg-[#246E12] hover:text-white transition-all cursor-pointer"
+                              className="min-w-[44px] min-h-[44px] rounded-xl bg-[#174B14] text-[#EAC100] flex items-center justify-center hover:bg-[#246E12] hover:text-white active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B14] transition-[transform,background-color,color] cursor-pointer"
                             >
                               <ChevronRight className="w-5 h-5" aria-hidden="true" />
                             </button>
@@ -766,7 +855,7 @@ export const ProductionAndOriginSection: React.FC = () => {
                               </div>
 
                               <div className="md:col-span-5">
-                                <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-[#174B14]/15 bg-[#10360E] shadow-sm">
+                                <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-[#174B14]/20 bg-[#10360E]">
                                   <video
                                     ref={secondaryVideoRef}
                                     src={assetUrl(activeArea.secondaryVideo)}
@@ -795,7 +884,7 @@ export const ProductionAndOriginSection: React.FC = () => {
                                         : 'Reproducir video de exportación'
                                     }
                                     title={isSecondaryVideoPlaying ? 'Pausar' : 'Reproducir'}
-                                    className="absolute bottom-2.5 right-2.5 z-10 inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/50 border border-white/25 text-white/95 hover:bg-black/70 hover:text-[#EAC100] transition-all cursor-pointer"
+                                    className="absolute bottom-2.5 right-2.5 z-10 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#10360E]/20 hover:bg-[#10360E]/65 border border-white/25 text-white/85 hover:text-[#EAC100] hover:border-[#EAC100]/80 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] transition-[transform,background-color,color,border-color] cursor-pointer after:content-[''] after:absolute after:-inset-1.5"
                                   >
                                     {isSecondaryVideoPlaying ? (
                                       <Pause className="w-3.5 h-3.5" aria-hidden="true" />
@@ -822,28 +911,18 @@ export const ProductionAndOriginSection: React.FC = () => {
                                   const teaModes = activeArea.teaModes ?? [];
                                   const currentMode =
                                     teaModes.find((m) => m.id === selectedTeaMode) || teaModes[0];
-                                  const modeAccent =
-                                    currentMode.id === 'te-rojo'
-                                      ? {
-                                          caption: 'text-[#922B21]',
-                                        }
-                                      : currentMode.id === 'te-negro'
-                                        ? {
-                                            caption: 'text-[#5C3A21]',
-                                          }
-                                        : {
-                                            caption: 'text-[#246E12]',
-                                          };
+                                  const modeStyle = STAGE_MODE_STYLES[currentMode.id];
+
                                   return (
                                     <div className="space-y-4 pt-1">
                                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                                         <span
-                                          className={`text-xs font-bold uppercase tracking-wider transition-colors ${modeAccent.caption}`}
+                                          className={`text-sm font-bold transition-colors ${modeStyle.captionClass}`}
                                         >
                                           Modos de elaboración
                                         </span>
                                         <div
-                                          className="grid grid-cols-3 sm:inline-flex gap-1 p-1 rounded-full bg-white border border-[#174B14]/15 shrink-0 w-full sm:w-auto"
+                                          className="grid grid-cols-3 sm:inline-flex gap-1 p-1 rounded-xl bg-white border border-[#174B14]/18 shrink-0 w-full sm:w-auto"
                                           role="tablist"
                                           aria-label="Modos de elaboración de té"
                                           onKeyDown={(e) => {
@@ -867,14 +946,9 @@ export const ProductionAndOriginSection: React.FC = () => {
                                         >
                                           {teaModes.map((mode) => {
                                             const active = mode.id === currentMode.id;
-                                            const btnActive =
-                                              mode.id === 'te-rojo'
-                                                ? 'bg-[#7B241C] text-[#FDEBD0]'
-                                                : mode.id === 'te-negro'
-                                                  ? 'bg-[#2B1F16] text-[#EAC100]'
-                                                  : 'bg-[#174B14] text-[#EAC100]';
+                                            const mStyle = STAGE_MODE_STYLES[mode.id];
                                             return (
-                                              <button
+                                              <motion.button
                                                 key={mode.id}
                                                 type="button"
                                                 role="tab"
@@ -883,33 +957,66 @@ export const ProductionAndOriginSection: React.FC = () => {
                                                   active ? `stage-panel-${mode.id}` : undefined
                                                 }
                                                 aria-selected={active}
+                                                whileTap={
+                                                  prefersReducedMotion ? undefined : {scale: 0.96}
+                                                }
                                                 onClick={() => setSelectedTeaMode(mode.id)}
-                                                className={`min-h-[36px] px-3 sm:px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap cursor-pointer ${
+                                                className={`relative min-h-[44px] px-3 sm:px-4 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B14] ${
                                                   active
-                                                    ? btnActive
-                                                    : 'text-[#174B14] hover:bg-[#174B14]/10'
+                                                    ? ''
+                                                    : 'text-[#174B14] hover:bg-[#174B14]/8'
                                                 }`}
+                                                style={
+                                                  active ? {color: mStyle.tabText} : undefined
+                                                }
                                               >
-                                                {mode.label}
-                                              </button>
+                                                {active && (
+                                                  <motion.span
+                                                    layoutId={
+                                                      prefersReducedMotion
+                                                        ? undefined
+                                                        : 'stage-mode-tab-bg'
+                                                    }
+                                                    transition={{
+                                                      type: 'spring',
+                                                      stiffness: 430,
+                                                      damping: 32,
+                                                    }}
+                                                    className="absolute inset-0 rounded-lg"
+                                                    style={{backgroundColor: mStyle.tabBg}}
+                                                    aria-hidden="true"
+                                                  />
+                                                )}
+                                                <span className="relative z-10">{mode.label}</span>
+                                              </motion.button>
                                             );
                                           })}
                                         </div>
                                       </div>
 
                                       <div
+                                        {...stageModeInfusion.handlers}
                                         role="tabpanel"
                                         id={`stage-panel-${currentMode.id}`}
                                         aria-labelledby={`stage-tab-${currentMode.id}`}
-                                        className="space-y-4"
+                                        className={`relative overflow-hidden rounded-xl border ${modeStyle.borderClass} ${modeStyle.topStripClass} bg-white/80 p-4 space-y-4`}
                                       >
-                                        <p className="text-sm sm:text-base text-[#174B14] leading-relaxed">
+                                        <TeaInfusionLayer
+                                          origin={stageModeInfusion.origin}
+                                          active={stageModeInfusion.active}
+                                          tone={modeStyle.tone}
+                                          reducedMotion={stageModeInfusion.prefersReducedMotion}
+                                        />
+
+                                        <p className="relative z-10 text-sm sm:text-base text-[#174B14] leading-relaxed">
                                           {currentMode.summary}
                                         </p>
 
-                                        <div className="grid grid-cols-2 gap-3 sm:gap-4 items-stretch">
-                                          <figure className="h-full rounded-2xl border border-[#174B14]/12 bg-white p-3.5 flex flex-col items-center justify-between text-center shadow-xs">
-                                            <div className="w-full aspect-square max-w-[100px] sm:max-w-[120px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
+                                        <div className="relative z-10 grid grid-cols-2 gap-3 sm:gap-4 items-stretch">
+                                          <figure
+                                            className={`h-full rounded-lg border ${modeStyle.borderClass} bg-white p-3.5 flex flex-col items-center justify-between text-center`}
+                                          >
+                                            <div className="w-full aspect-square max-w-[100px] sm:max-w-[120px] overflow-hidden rounded-lg bg-white flex items-center justify-center">
                                               <img
                                                 src={assetUrl(currentMode.powderImage)}
                                                 alt={currentMode.powderAlt}
@@ -933,14 +1040,28 @@ export const ProductionAndOriginSection: React.FC = () => {
                                               />
                                             </div>
                                             <figcaption
-                                              className={`mt-2.5 text-[11px] font-bold uppercase tracking-wider transition-colors ${modeAccent.caption}`}
+                                              className={`mt-2.5 text-xs font-bold transition-colors ${modeStyle.captionClass}`}
                                             >
                                               Grado 20/40 de {currentMode.label}
                                             </figcaption>
                                           </figure>
 
-                                          <figure className="h-full rounded-2xl border border-[#174B14]/12 bg-white p-3.5 flex flex-col items-center justify-between text-center shadow-xs">
-                                            <div className="w-full aspect-square max-w-[100px] sm:max-w-[120px] overflow-hidden rounded-xl bg-white flex items-center justify-center">
+                                          <figure
+                                            tabIndex={0}
+                                            onPointerEnter={(e) => {
+                                              if (e.pointerType !== 'touch') triggerStageCupSteam();
+                                            }}
+                                            onPointerLeave={() => setStageCupSteaming(false)}
+                                            onPointerDown={() => triggerStageCupSteam(1800)}
+                                            onFocus={() => triggerStageCupSteam()}
+                                            onBlur={() => setStageCupSteaming(false)}
+                                            className={`h-full rounded-lg border ${modeStyle.borderClass} bg-white p-3.5 flex flex-col items-center justify-between text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B14]`}
+                                          >
+                                            <div className="relative w-full aspect-square max-w-[100px] sm:max-w-[120px] overflow-visible rounded-lg bg-white flex items-center justify-center">
+                                              <TeaSteamOverlay
+                                                active={stageCupSteaming}
+                                                colorClass={modeStyle.steamColorClass}
+                                              />
                                               <img
                                                 src={assetUrl(currentMode.cupImage)}
                                                 alt={currentMode.cupAlt}
@@ -962,7 +1083,7 @@ export const ProductionAndOriginSection: React.FC = () => {
                                               />
                                             </div>
                                             <figcaption
-                                              className={`mt-2.5 text-[11px] font-bold uppercase tracking-wider transition-colors ${modeAccent.caption}`}
+                                              className={`mt-2.5 text-xs font-bold transition-colors ${modeStyle.captionClass}`}
                                             >
                                               Taza de {currentMode.label}
                                             </figcaption>
@@ -980,14 +1101,14 @@ export const ProductionAndOriginSection: React.FC = () => {
                             </div>
                           )}
 
-                          <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#174B14] pt-3.5 border-t border-[#174B14]/12">
+                          <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#174B14] pt-3.5 border-t border-[#174B14]/15">
                             {activeArea.isBrandPlaceholder ? (
                               <TeaSackIcon className="w-4 h-4 text-[#246E12] shrink-0" />
                             ) : (
                               <TeaFactoryIcon className="w-4 h-4 text-[#246E12] shrink-0" />
                             )}
                             <span>
-                              Fábrica de Té MAR – PRODENPEX s.a.c. · Sector Yanayaco Chico s/n, Huayopata
+                              Fábrica de Té MAR – PRODENPEX s.a.c., Sector Yanayaco Chico s/n, Huayopata
                             </span>
                           </div>
                         </div>
@@ -1001,7 +1122,7 @@ export const ProductionAndOriginSection: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. MERCADO NACIONAL E INTERNACIONAL — CREAM (#FAF7EB) */}
+      {/* 4. MERCADO NACIONAL E INTERNACIONAL — ASYMMETRIC OPEN ARCHITECTURE */}
       <section
         id="mercados"
         data-scroll-section="mercados"
@@ -1009,56 +1130,49 @@ export const ProductionAndOriginSection: React.FC = () => {
         className="bg-[#FAF7EB] text-[#174B14] py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-10 overflow-hidden"
       >
         <div className="max-w-[1440px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <SlideReveal direction="left" className="lg:col-span-4 space-y-5">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#246E12]">
-                  <Leaf className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Proyección Comercial</span>
-                </span>
-                <span className="h-px flex-1 max-w-[68px] bg-[#246E12]/35" aria-hidden="true" />
-              </div>
-
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <SlideReveal direction="left" className="lg:col-span-5 space-y-5">
               <h2
                 id="mercados-heading"
                 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase leading-[0.93] tracking-tight text-[#174B14] text-balance"
               >
-                CANALES Y
-                <br />
-                MERCADOS EN
-                <br />
-                <span className="text-[#246E12]">EXPANSIÓN.</span>
+                CANALES Y MERCADOS EN <span className="text-[#246E12]">EXPANSIÓN.</span>
               </h2>
 
-              <p className="text-base text-[#174B14]/85 leading-relaxed max-w-sm">
+              <p className="text-base text-[#174B14]/90 leading-relaxed max-w-md">
                 Abastecimiento mayorista en sacos a granel de té verde, té negro y té rojo para distribuidores nacionales, industria alimentaria y farmacéutica e importadores internacionales.
               </p>
-
-              <div className="w-12 h-1 rounded-full bg-[#174B14]" aria-hidden="true" />
             </SlideReveal>
 
-            <SlideStaggerGrid className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-              <SlideStaggerItem className="flex">
-                <div className="w-full bg-white rounded-3xl border border-[#174B14]/10 p-6 sm:p-8 shadow-[0_16px_40px_-14px_rgba(23,75,20,0.12)] flex flex-col justify-between">
-                  <div className="flex items-center gap-4 pb-5 border-b border-[#174B14]/10 min-h-[76px]">
-                    <div
-                      className="w-12 h-12 rounded-2xl bg-[#174B14] text-[#EAC100] flex items-center justify-center shrink-0 shadow-sm"
-                      aria-hidden="true"
-                    >
-                      <Globe className="w-6 h-6" />
+            {/* Stacked Editorial Architecture: Wide National Block + Open Hairline International Ledger */}
+            <SlideStaggerGrid className="lg:col-span-7 space-y-6">
+              <SlideStaggerItem>
+                <div className="bg-white rounded-2xl border border-[#174B14]/18 p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+                  <div className="sm:col-span-7 space-y-3">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className="w-10 h-10 rounded-xl bg-[#174B14] text-[#EAC100] flex items-center justify-center shrink-0"
+                        aria-hidden="true"
+                      >
+                        <Globe className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h3 className="font-display text-2xl sm:text-[26px] font-extrabold uppercase tracking-tight text-[#174B14] leading-none">
+                          Canales Nacionales
+                        </h3>
+                        <p className="text-sm text-[#174B14]/85 font-medium mt-1">
+                          {COMPANY_CONFIG.markets.nationalDistribution.headline}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="font-display text-2xl sm:text-[26px] font-extrabold uppercase tracking-tight text-[#174B14] leading-none">
-                        Canales Nacionales
-                      </h3>
-                      <p className="text-sm text-[#174B14]/75 font-medium mt-1">
-                        {COMPANY_CONFIG.markets.nationalDistribution.headline}
-                      </p>
-                    </div>
+
+                    <p className="text-sm sm:text-base text-[#174B14]/90 leading-relaxed pt-1">
+                      {COMPANY_CONFIG.markets.nationalDistribution.summary}
+                    </p>
                   </div>
 
-                  <div className="mt-6 flex-1 flex flex-col items-center justify-center gap-5 text-center">
-                    <div className="w-full max-w-[250px] sm:max-w-[270px] mx-auto overflow-hidden rounded-2xl p-1">
+                  <div className="sm:col-span-5 flex items-center justify-center">
+                    <div className="w-full max-w-[180px] sm:max-w-[200px] overflow-hidden rounded-xl p-1">
                       <img
                         src={assetUrl('/assets/aistudio/image_8b476883.png')}
                         alt="Mapa del Perú — Distribución nacional desde Huayopata, Cusco"
@@ -1070,46 +1184,43 @@ export const ProductionAndOriginSection: React.FC = () => {
                         className="w-full h-auto object-contain mix-blend-multiply"
                       />
                     </div>
-                    <p className="text-sm sm:text-base text-[#174B14]/85 leading-relaxed max-w-sm">
-                      {COMPANY_CONFIG.markets.nationalDistribution.summary}
-                    </p>
                   </div>
                 </div>
               </SlideStaggerItem>
 
-              <SlideStaggerItem className="flex">
-                <div className="w-full bg-white rounded-3xl border border-[#174B14]/10 p-6 sm:p-8 shadow-[0_16px_40px_-14px_rgba(23,75,20,0.12)] flex flex-col justify-between">
-                  <div className="flex items-center gap-4 pb-5 border-b border-[#174B14]/10 min-h-[76px]">
+              <SlideStaggerItem>
+                <div className="bg-white rounded-xl border border-[#174B14]/18 p-6 sm:p-8">
+                  <div className="flex items-center gap-3 pb-4 border-b border-[#174B14]/15">
                     <div
-                      className="w-12 h-12 rounded-2xl bg-[#174B14] text-[#EAC100] flex items-center justify-center shrink-0 shadow-sm"
+                      className="w-10 h-10 rounded-lg bg-[#174B14] text-[#EAC100] flex items-center justify-center shrink-0"
                       aria-hidden="true"
                     >
-                      <Globe2 className="w-6 h-6" />
+                      <Globe2 className="w-5 h-5" />
                     </div>
                     <div>
                       <h3 className="font-display text-2xl sm:text-[26px] font-extrabold uppercase tracking-tight text-[#174B14] leading-none">
                         Mercados Internacionales
                       </h3>
-                      <p className="text-sm text-[#174B14]/75 font-medium mt-1">
+                      <p className="text-sm text-[#174B14]/85 font-medium mt-1">
                         Calidad que cruza fronteras
                       </p>
                     </div>
                   </div>
 
-                  <ul className="mt-6 flex-1 flex flex-col justify-center space-y-5">
+                  <ul className="divide-y divide-[#174B14]/15">
                     {COMPANY_CONFIG.markets.internationalMarkets.map((mkt) => (
-                      <li key={mkt.name} className="flex items-start gap-4">
+                      <li key={mkt.name} className="py-4 first:pt-5 last:pb-1 flex items-start gap-4">
                         <div
-                          className="w-11 h-11 rounded-full bg-[#174B14]/10 text-[#174B14] flex items-center justify-center shrink-0 mt-0.5"
+                          className="w-10 h-10 rounded-full bg-[#174B14]/10 text-[#174B14] flex items-center justify-center shrink-0 mt-0.5"
                           aria-hidden="true"
                         >
-                          <ContinentSilhouetteIcon name={mkt.name} className="w-6 h-6" />
+                          <ContinentSilhouetteIcon name={mkt.name} className="w-5 h-5" />
                         </div>
                         <div>
                           <p className="font-bold text-base text-[#174B14] leading-snug">
                             {mkt.name}
                           </p>
-                          <p className="text-sm text-[#174B14]/80 mt-0.5 leading-relaxed">
+                          <p className="text-sm text-[#174B14]/85 mt-1 leading-relaxed">
                             {mkt.statusNote}
                           </p>
                         </div>

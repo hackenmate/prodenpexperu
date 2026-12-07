@@ -4,7 +4,7 @@ export const PRODUCT_LINES: ProductLineMeta[] = [
   {
     id: 'te-verde',
     slug: 'te-verde',
-    numberLabel: '01 / LÍNEA EN SACOS',
+    numberLabel: 'En sacos a granel, hoja sin oxidación',
     name: 'Línea de té verde',
     description:
       'Hoja sin oxidar fijada por vapor temprano en Huayopata, La Convención. Perfil fresco, vegetal y ligero en taza.',
@@ -12,7 +12,7 @@ export const PRODUCT_LINES: ProductLineMeta[] = [
   {
     id: 'te-negro',
     slug: 'te-negro',
-    numberLabel: '02 / LÍNEA EN SACOS',
+    numberLabel: 'En sacos a granel, oxidación completa',
     name: 'Línea de té negro',
     description:
       'Oxidación completa y enrollado tradicional en Huayopata, La Convención. Mayor cuerpo, intensidad y presencia en taza.',
@@ -20,7 +20,7 @@ export const PRODUCT_LINES: ProductLineMeta[] = [
   {
     id: 'te-rojo',
     slug: 'te-rojo',
-    numberLabel: '03 / LÍNEA EN SACOS',
+    numberLabel: 'En sacos a granel, oxidación parcial',
     name: 'Línea de té rojo',
     description:
       'Oxidación parcial controlada en Huayopata, La Convención. Tono rojizo y carácter equilibrado entre frescura y cuerpo.',

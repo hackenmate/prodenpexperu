@@ -1,4 +1,5 @@
 import React from 'react';
+import {motion, useReducedMotion} from 'motion/react';
 
 interface TeaIconProps {
   className?: string;
@@ -30,6 +31,135 @@ export const TeaSprigIcon: React.FC<TeaIconProps> = ({className = 'w-5 h-5'}) =>
     <path d="M13.2 15.4c1.9-1.7 3.7-3.1 5.4-4.1" strokeWidth={1.2} />
   </svg>
 );
+
+/**
+ * Hoja botánica que se despliega suave y orgánicamente al abrir una ficha, reseña o detalle.
+ */
+export const UnfoldingLeafGlyph: React.FC<{
+  open?: boolean;
+  className?: string;
+}> = ({open = true, className = 'w-5 h-5'}) => {
+  const prefersReducedMotion = useReducedMotion();
+
+  if (prefersReducedMotion) {
+    return <TeaSprigIcon className={className} />;
+  }
+
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.65}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M12 21V9.5" />
+      <motion.path
+        d="M12 9.5C10.5 7 10.8 4.4 12 3c1.2 1.4 1.5 4 0 6.5Z"
+        initial={{scaleY: 0.65, opacity: 0.5}}
+        animate={open ? {scaleY: 1, opacity: 1} : {scaleY: 0.65, opacity: 0.6}}
+        style={{transformOrigin: '12px 9.5px'}}
+        transition={{duration: 0.32, ease: [0.16, 1, 0.3, 1]}}
+      />
+      <motion.g
+        initial={{rotate: 22, scale: 0.72, opacity: 0.45}}
+        animate={open ? {rotate: 0, scale: 1, opacity: 1} : {rotate: 18, scale: 0.8, opacity: 0.65}}
+        style={{transformOrigin: '12px 14.5px'}}
+        transition={{duration: 0.36, delay: 0.04, ease: [0.16, 1, 0.3, 1]}}
+      >
+        <path d="M12 14.5C7.6 14.4 4.2 11.8 3.5 7.5c4.2-.2 7.6 2.1 8.5 7Z" />
+        <path d="M10.8 13.4C8.9 11.7 7.1 10.3 5.4 9.3" strokeWidth={1.2} />
+      </motion.g>
+      <motion.g
+        initial={{rotate: -22, scale: 0.72, opacity: 0.45}}
+        animate={open ? {rotate: 0, scale: 1, opacity: 1} : {rotate: -18, scale: 0.8, opacity: 0.65}}
+        style={{transformOrigin: '12px 16.5px'}}
+        transition={{duration: 0.38, delay: 0.08, ease: [0.16, 1, 0.3, 1]}}
+      >
+        <path d="M12 16.5c4.4-.1 7.8-2.7 8.5-7-4.2-.2-7.6 2.1-8.5 7Z" />
+        <path d="M13.2 15.4c1.9-1.7 3.7-3.1 5.4-4.1" strokeWidth={1.2} />
+      </motion.g>
+    </svg>
+  );
+};
+
+/**
+ * Vapor sutil que asciende sobre la taza al pasar el cursor o presionar en táctil (transform + opacity).
+ */
+export const TeaSteamOverlay: React.FC<{
+  active: boolean;
+  colorClass?: string;
+}> = ({active, colorClass = 'text-[#246E12]'}) => {
+  const prefersReducedMotion = useReducedMotion();
+
+  if (prefersReducedMotion) {
+    return null;
+  }
+
+  return (
+    <svg
+      viewBox="0 0 80 34"
+      fill="none"
+      aria-hidden="true"
+      className={`pointer-events-none absolute left-1/2 -top-1 -translate-x-1/2 w-20 h-9 z-10 ${colorClass}`}
+    >
+      <motion.path
+        d="M24 30C22 24 27 19 25 13C23 8 26 4 27 2"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        initial={{opacity: 0, y: 4}}
+        animate={
+          active
+            ? {opacity: [0, 0.45, 0], y: [5, -6, -12]}
+            : {opacity: 0, y: 4}
+        }
+        transition={
+          active
+            ? {duration: 2.1, repeat: Infinity, ease: 'easeOut'}
+            : {duration: 0.25}
+        }
+      />
+      <motion.path
+        d="M40 31C42 24 37 18 40 12C42 7 39 3 40 1"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        initial={{opacity: 0, y: 5}}
+        animate={
+          active
+            ? {opacity: [0, 0.55, 0], y: [6, -7, -14]}
+            : {opacity: 0, y: 5}
+        }
+        transition={
+          active
+            ? {duration: 2.4, delay: 0.35, repeat: Infinity, ease: 'easeOut'}
+            : {duration: 0.25}
+        }
+      />
+      <motion.path
+        d="M56 30C58 23 53 19 55 13C57 8 54 4 53 2"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        initial={{opacity: 0, y: 4}}
+        animate={
+          active
+            ? {opacity: [0, 0.42, 0], y: [5, -6, -12]}
+            : {opacity: 0, y: 4}
+        }
+        transition={
+          active
+            ? {duration: 2.2, delay: 0.7, repeat: Infinity, ease: 'easeOut'}
+            : {duration: 0.25}
+        }
+      />
+    </svg>
+  );
+};
 
 /**
  * Saco de yute amarrado para despacho a granel con emblema de hoja de té.

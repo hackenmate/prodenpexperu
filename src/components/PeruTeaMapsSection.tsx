@@ -9,11 +9,12 @@ import {
   useMap,
   useMapsLibrary,
 } from '@vis.gl/react-google-maps';
-import {ExternalLink, MapPin, Navigation, Search} from 'lucide-react';
+import {ArrowUpRight, MapPin, Navigation, Search} from 'lucide-react';
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {COMPANY_CONFIG} from '../data/companyConfig';
 import {isStaticHosting} from '../seo';
 import {SLIDE_EASE, SlideReveal} from './MotionPrimitives';
+import {TeaButton} from './TeaButton';
 
 interface LatLngLiteral {
   lat: number;
@@ -34,7 +35,7 @@ interface ResolvedPlaceNode {
 const HUAYOPATA_PRESETS = [
   {
     id: 'huayopata-plant',
-    label: 'Prodenpexperu · Fábrica de Té MAR',
+    label: 'Prodenpexperu — Fábrica de Té MAR',
     role: 'Sector Yanayaco Chico s/n, distrito de Huayopata, La Convención, Cusco',
     placeId: COMPANY_CONFIG.location.googleMapsPlaceId,
     query: 'Prodenpexperu, Sector Yanayaco Chico s/n, Huayopata, Cusco, Perú',
@@ -42,13 +43,13 @@ const HUAYOPATA_PRESETS = [
   },
   {
     id: 'quillabamba-hub',
-    label: 'Quillabamba · La Convención',
+    label: 'Quillabamba — La Convención',
     role: 'Capital provincial en el corredor agrícola de La Convención, Cusco',
     query: 'Quillabamba, La Convención, Cusco, Perú',
   },
   {
     id: 'cusco-region',
-    label: 'Cusco · Conexión Regional',
+    label: 'Cusco — Conexión Regional',
     role: 'Centro regional de enlace para distribución nacional y despacho',
     query: 'Cusco, Perú',
   },
@@ -145,7 +146,7 @@ const InteractiveHuayopataMap: React.FC = () => {
           query,
           displayName:
             presetId === 'huayopata-plant'
-              ? `${place.displayName || 'Prodenpexperu'} · ${COMPANY_CONFIG.location.placeName}`
+              ? `${place.displayName || 'Prodenpexperu'} — ${COMPANY_CONFIG.location.placeName}`
               : place.displayName || label,
           formattedAddress: place.formattedAddress || query,
           position,
@@ -212,19 +213,19 @@ const InteractiveHuayopataMap: React.FC = () => {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
       <SlideReveal
         direction="left"
-        className="lg:col-span-5 flex flex-col justify-between bg-[#FAF7EB] text-[#174B14] p-6 sm:p-8 rounded-3xl border border-[#174B14]/10 shadow-xl"
+        className="lg:col-span-5 flex flex-col justify-between bg-[#FAF7EB] text-[#174B14] p-6 sm:p-8 rounded-xl border border-[#174B14]/15"
       >
         <div>
-          <p className="text-xs sm:text-[13px] font-bold tracking-widest uppercase text-[#246E12]">
-            Planta Industrial · Huayopata, Cusco
+          <p className="text-xs font-semibold text-[#246E12]">
+            Planta Industrial, Huayopata, Cusco
           </p>
-          <h3 className="font-display text-3xl font-extrabold uppercase tracking-tight mt-1.5 text-balance">
+          <h3 className="font-display text-3xl font-extrabold uppercase tracking-tight mt-1 text-balance">
             Fábrica de Té MAR – PRODENPEX{' '}
             <span className="normal-case font-sans text-lg font-semibold tracking-normal">
               s.a.c.
             </span>
           </h3>
-          <p className="text-sm text-[#174B14]/85 mt-1">
+          <p className="text-sm text-[#174B14]/90 mt-1">
             {COMPANY_CONFIG.location.address}
           </p>
 
@@ -245,17 +246,17 @@ const InteractiveHuayopataMap: React.FC = () => {
                       'placeId' in preset ? preset.placeId : undefined
                     )
                   }
-                  className={`w-full text-left min-h-[56px] p-4 rounded-2xl border transition-all duration-200 flex items-start justify-between gap-3 cursor-pointer ${
+                  className={`w-full text-left min-h-[56px] p-4 rounded-xl border transition-[transform,background-color,color,border-color] duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B14] flex items-start justify-between gap-3 cursor-pointer ${
                     isSelected
-                      ? 'bg-[#174B14] border-[#174B14] text-white shadow-sm'
-                      : 'bg-white border-[#174B14]/12 text-[#174B14] hover:border-[#174B14]/40'
+                      ? 'bg-[#174B14] border-[#174B14] text-white'
+                      : 'bg-white border-[#174B14]/20 text-[#174B14] hover:border-[#246E12]'
                   }`}
                 >
                   <div>
                     <span className="block font-bold text-sm">{preset.label}</span>
                     <span
                       className={`block text-xs mt-0.5 ${
-                        isSelected ? 'text-white/85' : 'text-[#174B14]/75'
+                        isSelected ? 'text-white/90' : 'text-[#174B14]/85'
                       }`}
                     >
                       {preset.role}
@@ -286,16 +287,17 @@ const InteractiveHuayopataMap: React.FC = () => {
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
                 placeholder="Ej. Arequipa, Lima, Cusco..."
-                className="flex-1 min-h-[44px] rounded-xl bg-white border border-[#174B14]/20 px-4 py-2.5 text-base text-[#174B14] placeholder:text-[#174B14]/50 focus:outline-none focus:ring-2 focus:ring-[#246E12]/25 focus:border-[#246E12]"
+                className="flex-1 min-h-[44px] rounded-xl bg-white border border-[#174B14]/25 px-4 py-2.5 text-base text-[#174B14] placeholder:text-[#174B14]/60 focus:outline-none focus:ring-2 focus:ring-[#246E12]/30 focus:border-[#246E12]"
               />
-              <button
+              <TeaButton
                 type="submit"
+                variant="whatsapp"
+                surface="light"
                 disabled={isSearching || !placesLib}
-                className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#174B14] text-[#EAC100] font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#246E12] hover:text-white disabled:opacity-60 transition-all whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Search className="w-4 h-4" aria-hidden="true" />
                 <span>{isSearching ? 'Buscando...' : 'Ubicar'}</span>
-              </button>
+              </TeaButton>
             </div>
           </form>
 
@@ -313,7 +315,7 @@ const InteractiveHuayopataMap: React.FC = () => {
             animate={{opacity: 1, y: 0}}
             exit={prefersReducedMotion ? undefined : {opacity: 0, y: -6}}
             transition={{duration: 0.2, ease: SLIDE_EASE}}
-            className="mt-6 pt-5 border-t border-[#174B14]/12 space-y-4"
+            className="mt-6 pt-5 border-t border-[#174B14]/15 space-y-4"
           >
             {selectedNode && (
               <div>
@@ -323,33 +325,38 @@ const InteractiveHuayopataMap: React.FC = () => {
                 <p className="font-bold text-base text-[#174B14] mt-1">
                   {selectedNode.displayName}
                 </p>
-                <p className="text-sm text-[#174B14]/85 mt-0.5">{selectedNode.formattedAddress}</p>
-                <p className="text-xs text-[#174B14]/75 mt-1 tabular-nums">
+                <p className="text-sm text-[#174B14]/90 mt-0.5">{selectedNode.formattedAddress}</p>
+                <p className="text-xs text-[#174B14]/85 mt-1 tabular-nums">
                   GPS: {selectedNode.position.lat.toFixed(5)}, {selectedNode.position.lng.toFixed(5)}
                 </p>
               </div>
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
-              <a
+              <TeaButton
                 href={COMPANY_CONFIG.location.googleMapsDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-[#EAC100] text-[#174B14] text-xs sm:text-sm font-bold uppercase tracking-wider shadow-sm hover:bg-[#f6cf1a] hover:-translate-y-0.5 transition-all whitespace-nowrap"
+                variant="primary"
+                surface="light"
+                className="w-full"
               >
                 <Navigation className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Cómo llegar</span>
-              </a>
+                <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </TeaButton>
 
-              <a
+              <TeaButton
                 href={directPlantHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-full bg-[#174B14] text-white text-xs sm:text-sm font-semibold hover:bg-[#246E12] transition-all whitespace-nowrap"
+                variant="secondary"
+                surface="light"
+                className="w-full"
               >
                 <span>Ver en Google Maps</span>
-                <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </a>
+                <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </TeaButton>
             </div>
           </motion.div>
         </AnimatePresence>
@@ -357,7 +364,7 @@ const InteractiveHuayopataMap: React.FC = () => {
 
       <SlideReveal
         direction="right"
-        className="lg:col-span-7 relative min-h-[340px] sm:min-h-[420px] lg:min-h-[560px] lg:h-auto rounded-3xl overflow-hidden border border-white/15 bg-[#e8eadb] shadow-xl"
+        className="lg:col-span-7 relative min-h-[340px] sm:min-h-[420px] lg:min-h-[560px] lg:h-auto rounded-2xl overflow-hidden border border-white/20 bg-[#e8eadb]"
       >
         <GoogleMap
           mapId="DEMO_MAP_ID"
@@ -459,26 +466,21 @@ export const PeruTeaMapsSection: React.FC = () => {
           direction="left"
           className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8"
         >
-          <div>
-            <p className="text-xs sm:text-[13px] font-bold uppercase tracking-widest text-[#EAC100]">
-              Google Maps · Planta Industrial en Cusco
-            </p>
-            <h2
-              id="mapa-heading"
-              className="font-display text-4xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-[0.95] mt-2 text-balance"
-            >
-              UBICACIÓN EN
-              <br />
-              <span className="text-[#EAC100]">HUAYOPATA, CUSCO.</span>
-            </h2>
-          </div>
+          <h2
+            id="mapa-heading"
+            className="font-display text-4xl md:text-6xl font-extrabold uppercase tracking-tight text-white leading-[0.95] text-balance"
+          >
+            UBICACIÓN EN
+            <br />
+            <span className="text-[#EAC100]">HUAYOPATA, CUSCO.</span>
+          </h2>
           <p className="max-w-md text-base text-white/90 font-normal">
-            {COMPANY_CONFIG.location.placeName} · {COMPANY_CONFIG.location.shortAddress}
+            {COMPANY_CONFIG.location.placeName}, {COMPANY_CONFIG.location.shortAddress}
           </p>
         </SlideReveal>
 
         {loadingKey ? (
-          <div className="h-[400px] rounded-3xl flex items-center justify-center bg-[#10360E] border border-white/15 text-base text-white/90">
+          <div className="h-[400px] rounded-2xl flex items-center justify-center bg-[#10360E] border border-white/15 text-base text-white/90">
             Cargando mapa de Huayopata, Cusco...
           </div>
         ) : apiKey && !mapsConfigError ? (
@@ -489,10 +491,10 @@ export const PeruTeaMapsSection: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
             <SlideReveal
               direction="left"
-              className="lg:col-span-5 bg-[#FAF7EB] text-[#174B14] p-6 sm:p-8 rounded-3xl flex flex-col justify-between gap-6 shadow-xl"
+              className="lg:col-span-5 bg-[#FAF7EB] text-[#174B14] p-6 sm:p-8 rounded-xl border border-[#174B14]/15 flex flex-col justify-between gap-6"
             >
               <div className="space-y-3">
-                <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-bold uppercase tracking-widest text-[#246E12]">
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-[#246E12]">
                   <MapPin className="w-4 h-4" aria-hidden="true" />
                   <span>Ubicación GPS verificada</span>
                 </div>
@@ -505,38 +507,43 @@ export const PeruTeaMapsSection: React.FC = () => {
                 <p className="text-base text-[#174B14]/90 leading-relaxed">
                   {COMPANY_CONFIG.location.address}
                 </p>
-                <p className="text-sm text-[#174B14]/75 tabular-nums">
+                <p className="text-sm text-[#174B14]/85 tabular-nums">
                   Coordenadas: {COMPANY_CONFIG.location.googleMapsCoords.lat},{' '}
                   {COMPANY_CONFIG.location.googleMapsCoords.lng}
                 </p>
               </div>
 
-              <div className="pt-5 border-t border-[#174B14]/12 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
-                <a
+              <div className="pt-5 border-t border-[#174B14]/15 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+                <TeaButton
                   href={COMPANY_CONFIG.location.googleMapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-[#EAC100] text-[#174B14] text-xs sm:text-sm font-bold uppercase tracking-wider shadow-sm hover:bg-[#f6cf1a] hover:-translate-y-0.5 transition-all whitespace-nowrap"
+                  variant="primary"
+                  surface="light"
+                  className="w-full"
                 >
                   <Navigation className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>Cómo llegar</span>
-                </a>
+                  <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </TeaButton>
 
-                <a
+                <TeaButton
                   href={COMPANY_CONFIG.location.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-[#174B14] text-white text-xs sm:text-sm font-semibold hover:bg-[#246E12] transition-all whitespace-nowrap"
+                  variant="secondary"
+                  surface="light"
+                  className="w-full"
                 >
                   <span>Abrir en Maps</span>
-                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-                </a>
+                  <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </TeaButton>
               </div>
             </SlideReveal>
 
             <SlideReveal
               direction="right"
-              className="lg:col-span-7 min-h-[340px] sm:min-h-[420px] lg:min-h-[540px] lg:h-auto rounded-3xl border border-white/15 bg-[#10360E] overflow-hidden shadow-xl"
+              className="lg:col-span-7 min-h-[340px] sm:min-h-[420px] lg:min-h-[540px] lg:h-auto rounded-2xl border border-white/20 bg-[#10360E] overflow-hidden"
             >
               <iframe
                 title="Mapa de ubicación Fábrica de Té MAR – PRODENPEX s.a.c. en Huayopata, Cusco"

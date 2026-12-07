@@ -15,6 +15,7 @@ import {CertificationsCarouselSection} from './components/CertificationsCarousel
 import {SharePage} from './components/SharePage';
 import {ImageLightbox} from './components/ImageLightbox';
 import {SLIDE_EASE} from './components/MotionPrimitives';
+import {TeaButton} from './components/TeaButton';
 import {COMPANY_CONFIG} from './data/companyConfig';
 import {SEED_BLOG_ARTICLES} from './data/blogSeed';
 import {
@@ -296,7 +297,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-[#FAF7EB] text-[#174B14]">
         {quotaExceeded && (
-          <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+          <div className="bg-amber-50 border-b border-amber-300 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50">
             <span>
               Google Maps Platform quota reached. If you are the app owner, visit{' '}
               <a
@@ -412,7 +413,7 @@ export default function App() {
         </main>
 
         {/* FOOTER */}
-        <footer className="bg-[linear-gradient(180deg,#10360E_0%,#0B280A_100%)] text-white border-t-2 border-[#EAC100] px-4 sm:px-6 md:px-10 py-10 sm:py-12">
+        <footer className="bg-[#10360E] text-white border-t-2 border-[#EAC100] px-4 sm:px-6 md:px-10 py-10 sm:py-12">
           <div className="max-w-[1440px] mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 pb-8 border-b border-white/15 items-start">
               {/* Left 4 Cols: Brand & Plant */}
@@ -422,7 +423,7 @@ export default function App() {
                     type="button"
                     onClick={() => setIsLogoZoomed(true)}
                     aria-label="Ampliar logo oficial Té MAR PRODENPEX s.a.c."
-                    className="w-14 h-14 rounded-2xl overflow-hidden bg-[#174B14] border border-[#EAC100]/50 shadow-md shrink-0 hover:scale-105 transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] cursor-zoom-in"
+                    className="w-14 h-14 rounded-xl overflow-hidden bg-[#174B14] border border-[#EAC100]/50 shrink-0 hover:scale-105 active:scale-[0.96] transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] cursor-zoom-in"
                   >
                     <img
                       src={assetUrl(COMPANY_CONFIG.logo.src)}
@@ -445,12 +446,12 @@ export default function App() {
                       </span>{' '}
                       <span className="text-[#EAC100]">- {COMPANY_CONFIG.brandMarkName}</span>
                     </p>
-                    <p className="text-xs sm:text-sm text-white/75 mt-1">
+                    <p className="text-xs sm:text-sm text-white/85 mt-1">
                       Fábrica de Té MAR
                     </p>
                   </div>
                 </div>
-                <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-xs">
+                <p className="text-xs sm:text-sm text-white/85 leading-relaxed max-w-xs">
                   {COMPANY_CONFIG.location.shortAddress}
                 </p>
               </div>
@@ -472,7 +473,7 @@ export default function App() {
                           e.preventDefault();
                           navigateToSeoRoute(route.path, route.sectionId);
                         }}
-                        className="inline-block text-xs sm:text-sm font-medium text-white/85 hover:text-[#EAC100] hover:underline underline-offset-4 transition-colors py-0.5"
+                        className="inline-block text-xs sm:text-sm font-medium text-white/90 hover:text-[#EAC100] hover:underline underline-offset-4 transition-colors py-1"
                       >
                         {route.footerLabel}
                       </a>
@@ -488,36 +489,40 @@ export default function App() {
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-3 w-full md:w-[220px]">
                   {shareRoute && (
-                    <a
+                    <TeaButton
                       href={withBasePath(shareRoute.path)}
                       onClick={(e) => {
                         e.preventDefault();
                         navigateToSeoRoute(shareRoute.path, shareRoute.sectionId);
                       }}
-                      className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-white/25 bg-white/5 hover:border-[#EAC100] hover:text-[#EAC100] text-xs sm:text-sm font-semibold text-white transition-all whitespace-nowrap"
+                      variant="secondary"
+                      surface="dark"
+                      className="w-full"
                     >
                       <Share2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>{shareRoute.footerLabel}</span>
-                    </a>
+                    </TeaButton>
                   )}
-                  <a
+                  <TeaButton
                     href={withBasePath('/')}
                     onClick={(e) => {
                       e.preventDefault();
                       navigateToSeoRoute('/', 'inicio');
                     }}
-                    className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-[#EAC100]/80 bg-white/5 hover:bg-[#EAC100] text-xs sm:text-sm font-bold text-white hover:text-[#174B14] transition-all whitespace-nowrap"
+                    variant="primary"
+                    surface="dark"
+                    className="w-full"
                   >
                     <span>Volver al inicio</span>
                     <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  </a>
+                  </TeaButton>
                 </div>
               </div>
             </div>
 
-            <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-white/75">
+            <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-white/85">
               <span>
-                © {new Date().getFullYear()} {COMPANY_CONFIG.legalName} · Fábrica de {COMPANY_CONFIG.brandMarkName} · Huayopata, Cusco, Perú.
+                © {new Date().getFullYear()} {COMPANY_CONFIG.legalName}, Fábrica de {COMPANY_CONFIG.brandMarkName}, Huayopata, Cusco, Perú.
               </span>
               <span className="inline-flex items-center gap-2 font-bold text-[#EAC100] tabular-nums shrink-0">
                 <Leaf className="w-4 h-4 text-[#49A026] shrink-0" aria-hidden="true" />

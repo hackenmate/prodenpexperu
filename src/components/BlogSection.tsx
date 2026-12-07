@@ -1,10 +1,12 @@
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
-import {FlaskConical, X, ZoomIn} from 'lucide-react';
+import {X, ZoomIn} from 'lucide-react';
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {BlogArticle} from '../types';
 import {assetUrl, navigateToSeoRoute} from '../seo';
 import {DocumentZoomModal, type ZoomableDocument} from './DocumentZoomModal';
 import {SLIDE_EASE, SlideReveal} from './MotionPrimitives';
+import {TeaButton} from './TeaButton';
+import {UnfoldingLeafGlyph} from './TeaIcons';
 
 interface BlogSectionProps {
   articles: BlogArticle[];
@@ -14,7 +16,7 @@ interface BlogSectionProps {
 
 const COMPLEMENTARY_STUDY_DOC: ZoomableDocument = {
   id: 'estudio-unmsm-te-verde-huayopata',
-  eyebrow: 'Estudio Científico Original · VI Congreso de Ciencias Agrarias',
+  eyebrow: 'Estudio Científico Original — VI Congreso de Ciencias Agrarias',
   title: 'Potencial Antioxidante y Polifenoles del Té Verde Nacional',
   subtitle:
     'Investigación realizada por el Instituto de Bioquímica y Nutrición (UNMSM) y Facultad de Zootecnia (UNALM), con participación de la UNT sobre muestras de té verde de Huayopata, Cusco.',
@@ -24,7 +26,7 @@ const COMPLEMENTARY_STUDY_DOC: ZoomableDocument = {
   details: [
     {
       label: 'Instituciones participantes',
-      value: 'UNMSM · UNALM · UNT · VI Congreso de Ciencias Agrarias (2014)',
+      value: 'UNMSM, UNALM y UNT — VI Congreso de Ciencias Agrarias (2014)',
     },
     {
       label: 'Autoras',
@@ -154,37 +156,31 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
       id="blog"
       data-scroll-section="blog"
       aria-labelledby="blog-heading"
-      className="bg-[#FAF7EB] text-[#174B14] py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-10 overflow-hidden"
+      className="bg-[#FAF7EB] text-[#174B14] py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-10 border-t border-[#174B14]/15 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto space-y-8 sm:space-y-10">
         <SlideReveal direction="left" className="max-w-3xl space-y-3">
-          <p className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold uppercase tracking-widest text-[#246E12]">
-            <FlaskConical className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Estudios Complementarios · Beneficios del Té Peruano</span>
-          </p>
           <h2
             id="blog-heading"
             className="font-display text-4xl md:text-6xl font-extrabold uppercase tracking-tight text-[#174B14] leading-[0.95] text-balance"
           >
-            ESTUDIOS
-            <br />
-            <span className="text-[#246E12]">COMPLEMENTARIOS.</span>
+            ESTUDIOS <span className="text-[#246E12]">COMPLEMENTARIOS.</span>
           </h2>
-          <p className="text-base text-[#174B14]/85 leading-relaxed">
+          <p className="text-base text-[#174B14]/90 leading-relaxed">
             Evidencia científica realizada por investigadores de la Universidad Nacional Mayor de San Marcos (UNMSM), UNALM y UNT sobre el potencial antioxidante, polifenoles, flavonoides y catequinas del té verde cultivado en Huayopata, Cusco.
           </p>
         </SlideReveal>
 
+        {/* Broadsheet Asymmetric Layout (5:7) without identical rounded-3xl clones */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
-          {/* Left 6 Cols: Scientific Poster (clickable to zoom) */}
-          <SlideReveal direction="left" className="lg:col-span-6 flex">
+          <SlideReveal direction="left" className="lg:col-span-5 flex">
             <button
               type="button"
               onClick={() => setZoomedStudy(COMPLEMENTARY_STUDY_DOC)}
               aria-label="Ampliar póster científico sobre potencial antioxidante del té verde de Huayopata"
-              className="group w-full h-full bg-white rounded-3xl border border-[#174B14]/12 p-5 sm:p-6 shadow-md hover:shadow-xl hover:border-[#246E12]/40 transition-all duration-200 text-left flex flex-col justify-between cursor-zoom-in"
+              className="group w-full h-full bg-white rounded-lg border border-[#174B14]/20 p-4 sm:p-5 hover:border-[#246E12] active:scale-[0.99] transition-[transform,border-color] duration-200 text-left flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174B14] cursor-zoom-in"
             >
-              <div className="flex-1 flex items-center justify-center overflow-hidden rounded-2xl bg-white">
+              <div className="flex-1 flex items-center justify-center overflow-hidden rounded-md bg-white">
                 <img
                   src={assetUrl(COMPLEMENTARY_STUDY_DOC.image)}
                   alt={COMPLEMENTARY_STUDY_DOC.imageAlt}
@@ -196,36 +192,34 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                   className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.015]"
                 />
               </div>
-              <p className="mt-5 pt-4 border-t border-[#174B14]/10 text-xs sm:text-sm text-[#174B14]/75 font-medium w-full">
-                Póster científico original — VI Congreso de Ciencias Agrarias (UNMSM · UNALM · UNT). Haz clic en la imagen para ampliar.
+              <p className="mt-4 pt-3 border-t border-[#174B14]/15 text-xs sm:text-sm text-[#174B14]/85 font-medium w-full">
+                Póster científico original del VI Congreso de Ciencias Agrarias. Haz clic para ampliar.
               </p>
             </button>
           </SlideReveal>
 
-          {/* Right 6 Cols: Structured Study Findings & Data Table */}
           <SlideReveal
             direction="right"
-            className="lg:col-span-6 bg-white rounded-3xl border border-[#174B14]/12 p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-6"
+            className="lg:col-span-7 bg-white rounded-xl border border-[#174B14]/20 p-6 sm:p-8 flex flex-col justify-between gap-6"
           >
             <div className="space-y-6">
-              <div className="space-y-2 border-b border-[#174B14]/10 pb-5">
+              <div className="space-y-2 border-b border-[#174B14]/15 pb-5">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
-                  UNMSM · UNALM · UNT · Proyecto N° 014-2016-INIA-PNIA
+                  UNMSM, UNALM y UNT (Proyecto N° 014-2016-INIA-PNIA)
                 </p>
                 <h3 className="font-display text-2xl sm:text-3xl font-extrabold uppercase leading-tight text-[#174B14] text-balance">
                   Potencial antioxidante y contenido de polifenoles del té verde nacional
                 </h3>
-                <p className="text-sm text-[#174B14]/80 leading-relaxed">
+                <p className="text-sm text-[#174B14]/85 leading-relaxed">
                   Silvia Suárez-Cuna, María E. Villanueva-Espinoza y María E. Rodrigo-Rojas — Instituto de Bioquímica y Nutrición (UNMSM) y Facultad de Zootecnia (UNALM). Muestras de té verde de Huayopata, La Convención, Cusco (colaboración Ing. Cristóbal Mar Sota).
                 </p>
               </div>
 
-              {/* Table 1 from the Poster */}
               <div className="space-y-2.5">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+                <p className="text-sm font-bold text-[#246E12]">
                   Resultados en extractos acuosos al 0.15% (Tabla 1)
                 </p>
-                <div className="overflow-x-auto rounded-2xl border border-[#174B14]/12">
+                <div className="overflow-x-auto rounded-lg border border-[#174B14]/20">
                   <table className="w-full text-left text-sm border-collapse">
                     <thead className="bg-[#FAF7EB] text-[#174B14] text-xs uppercase tracking-wider">
                       <tr>
@@ -240,9 +234,9 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#174B14]/10 tabular-nums">
+                    <tbody className="divide-y divide-[#174B14]/15 tabular-nums">
                       {LAB_RESULTS.map((row) => (
-                        <tr key={row.assay} className="hover:bg-[#FAF7EB]/50 transition-colors">
+                        <tr key={row.assay} className="hover:bg-[#FAF7EB]/65 transition-colors">
                           <td className="px-4 py-3 font-semibold text-[#174B14]">{row.assay}</td>
                           <td className="px-4 py-3 text-right text-[#174B14]/90">{row.hot}</td>
                           <td className="px-4 py-3 text-right text-[#174B14]/90">{row.cold}</td>
@@ -251,13 +245,13 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                     </tbody>
                   </table>
                 </div>
-                <p className="text-xs text-[#174B14]/70 leading-relaxed">
-                  AAE: Equivalente a ácido ascórbico · EAG: Equivalente a ácido gálico · EC: Equivalente a catequina.
+                <p className="text-xs text-[#174B14]/80 leading-relaxed">
+                  AAE: Equivalente a ácido ascórbico. EAG: Equivalente a ácido gálico. EC: Equivalente a catequina.
                 </p>
               </div>
 
-              <div className="space-y-2 border-t border-[#174B14]/10 pt-5">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#246E12]">
+              <div className="space-y-2 border-t border-[#174B14]/15 pt-5">
+                <p className="text-sm font-bold text-[#246E12]">
                   Conclusión del estudio espectrofotométrico
                 </p>
                 <p className="text-sm sm:text-base text-[#174B14]/90 leading-relaxed">
@@ -266,30 +260,27 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
               </div>
             </div>
 
-            <div className="pt-5 border-t border-[#174B14]/10 flex items-center justify-between gap-4">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#246E12]">
-                Documento científico completo
+            <div className="pt-5 border-t border-[#174B14]/15 flex flex-wrap items-center justify-between gap-4">
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#246E12]">
+                <UnfoldingLeafGlyph open={Boolean(zoomedStudy)} className="w-5 h-5 shrink-0" />
+                <span>Documento científico completo</span>
               </span>
-              <button
-                type="button"
+              <TeaButton
+                variant="primary"
+                surface="light"
                 onClick={() => setZoomedStudy(COMPLEMENTARY_STUDY_DOC)}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-[#174B14] text-[#EAC100] text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-[#246E12] hover:text-white transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <ZoomIn className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Ver estudio con zoom</span>
-              </button>
+              </TeaButton>
             </div>
           </SlideReveal>
         </div>
       </div>
 
-      {/* Zoomable Poster Viewer */}
-      <DocumentZoomModal
-        documentItem={zoomedStudy}
-        onClose={handleCloseZoom}
-      />
+      <DocumentZoomModal documentItem={zoomedStudy} onClose={handleCloseZoom} />
 
-      {/* Deep-Link Legacy Article Reader Modal (for direct /blog-beneficios-te-peruano/:slug URLs) */}
+      {/* Deep-Link Legacy Article Reader Modal */}
       <AnimatePresence>
         {activeArticle && (
           <motion.div
@@ -298,7 +289,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
             exit={{opacity: 0}}
             transition={{duration: 0.18}}
             onClick={handleCloseArticle}
-            className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto"
+            className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto"
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-article-title"
@@ -310,16 +301,17 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
               exit={prefersReducedMotion ? undefined : {opacity: 0, scale: 0.97, y: 8}}
               transition={{duration: 0.2, ease: SLIDE_EASE}}
               onClick={(e) => e.stopPropagation()}
-              className="bg-[#FAF7EB] text-[#174B14] max-w-3xl w-full max-h-[90vh] rounded-3xl overflow-y-auto shadow-2xl border border-[#174B14]/20"
+              className="bg-[#FAF7EB] text-[#174B14] max-w-3xl w-full max-h-[90vh] rounded-2xl overflow-y-auto border border-[#174B14]/25"
             >
               <div className="sticky top-0 z-10 bg-[#174B14] text-white px-6 py-3 flex items-center justify-between gap-4">
-                <div className="text-xs sm:text-sm text-[#EAC100] font-bold uppercase tracking-wider truncate">
-                  {activeArticle.category}
+                <div className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#EAC100] font-bold uppercase tracking-wider truncate">
+                  <UnfoldingLeafGlyph open={true} className="w-4 h-4 shrink-0" />
+                  <span>{activeArticle.category}</span>
                 </div>
                 <button
                   type="button"
                   onClick={handleCloseArticle}
-                  className="min-w-[44px] min-h-[44px] rounded-full inline-flex items-center justify-center text-white hover:bg-white/10 hover:text-[#EAC100] transition-colors cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] rounded-full inline-flex items-center justify-center text-white hover:bg-white/10 hover:text-[#EAC100] active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] transition-[transform,background-color,color] cursor-pointer"
                   aria-label="Cerrar artículo"
                 >
                   <X className="w-5 h-5" />
@@ -346,8 +338,8 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
                   {activeArticle.title}
                 </h3>
 
-                <div className="text-sm text-[#174B14]/75 border-b border-[#174B14]/12 pb-4 font-medium">
-                  Por {activeArticle.author} · Lectura de {activeArticle.readMinutes} minutos
+                <div className="text-sm text-[#174B14]/85 border-b border-[#174B14]/15 pb-4 font-medium">
+                  Por {activeArticle.author}, lectura de {activeArticle.readMinutes} minutos
                 </div>
 
                 <div className="space-y-4 text-base text-[#174B14] leading-relaxed">
