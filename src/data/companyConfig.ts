@@ -110,7 +110,7 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
     description:
       'Traslado e ingreso a la planta industrial en sacos con hojas y brotes frescos de la especie "Camellia sinensis Kuntze" para el control de calidad y pesado, luego almacenamiento.',
     photoSlotLabel: 'Traslado de cosecha hacia la planta industrial',
-    image: '/assets/aistudio/image_a33e65f7.png',
+    image: '/assets/aistudio/image_fc651c8e.png',
     isPortraitImage: true,
     objectPositionClass: 'object-[center_55%]',
   },
@@ -187,8 +187,7 @@ export const PRODUCTION_AREAS: ProductionArea[] = [
       'Lotes trazables de té verde, té negro y té rojo marca Té MAR preparados en sacos a granel para despacho nacional y exportación directa desde planta.',
     photoSlotLabel: 'Despacho mayorista directo de planta',
     video: '/assets/aistudio/gemini_generated_video_fac4bd16_891d261c.mp4',
-    secondaryVideo: '/assets/optimized/despacho-exportacion-6s.mp4',
-    secondaryVideoPoster: '/assets/optimized/despacho-exportacion-poster.webp',
+    secondaryVideo: '/assets/aistudio/gruamaritima_ce3115ce.mp4',
     secondaryVideoLabel: 'Despacho marítimo de exportación',
     isBrandPlaceholder: true,
   },

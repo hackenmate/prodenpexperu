@@ -179,6 +179,42 @@ export const ProductionAndOriginSection: React.FC = () => {
   const [isStageVideoPlaying, setIsStageVideoPlaying] = useState(!prefersReducedMotion);
   const secondaryVideoRef = useRef<HTMLVideoElement | null>(null);
   const [isSecondaryVideoPlaying, setIsSecondaryVideoPlaying] = useState(!prefersReducedMotion);
+  const marketsVideoRef = useRef<HTMLVideoElement | null>(null);
+  const marketsVideoContainerRef = useRef<HTMLDivElement | null>(null);
+  const isMarketsVideoInView = useInView(marketsVideoContainerRef, {amount: 0.2});
+  const [isMarketsVideoPlaying, setIsMarketsVideoPlaying] = useState(false);
+  const [marketsVideoUserPaused, setMarketsVideoUserPaused] = useState(false);
+
+  useEffect(() => {
+    const videoEl = marketsVideoRef.current;
+    if (!videoEl || prefersReducedMotion) return;
+
+    if (isMarketsVideoInView && !marketsVideoUserPaused) {
+      videoEl
+        .play()
+        .then(() => setIsMarketsVideoPlaying(true))
+        .catch(() => {});
+    } else if (!isMarketsVideoInView && !videoEl.paused) {
+      videoEl.pause();
+      setIsMarketsVideoPlaying(false);
+    }
+  }, [isMarketsVideoInView, marketsVideoUserPaused, prefersReducedMotion]);
+
+  const toggleMarketsVideo = () => {
+    const videoEl = marketsVideoRef.current;
+    if (!videoEl) return;
+    if (videoEl.paused) {
+      setMarketsVideoUserPaused(false);
+      videoEl
+        .play()
+        .then(() => setIsMarketsVideoPlaying(true))
+        .catch(() => setIsMarketsVideoPlaying(false));
+    } else {
+      setMarketsVideoUserPaused(true);
+      videoEl.pause();
+      setIsMarketsVideoPlaying(false);
+    }
+  };
 
   const toggleStageVideo = () => {
     const videoEl = stageVideoRef.current;
@@ -1131,17 +1167,55 @@ export const ProductionAndOriginSection: React.FC = () => {
       >
         <div className="max-w-[1440px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <SlideReveal direction="left" className="lg:col-span-5 space-y-5">
-              <h2
-                id="mercados-heading"
-                className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase leading-[0.93] tracking-tight text-[#174B14] text-balance"
-              >
-                CANALES Y MERCADOS EN <span className="text-[#246E12]">EXPANSIÓN.</span>
-              </h2>
+            <SlideReveal direction="left" className="lg:col-span-5 space-y-6">
+              <div className="space-y-4">
+                <h2
+                  id="mercados-heading"
+                  className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold uppercase leading-[0.93] tracking-tight text-[#174B14] text-balance"
+                >
+                  CANALES Y MERCADOS EN <span className="text-[#246E12]">EXPANSIÓN.</span>
+                </h2>
 
-              <p className="text-base text-[#174B14]/90 leading-relaxed max-w-md">
-                Abastecimiento mayorista en sacos a granel de té verde, té negro y té rojo para distribuidores nacionales, industria alimentaria y farmacéutica e importadores internacionales.
-              </p>
+                <p className="text-base text-[#174B14]/90 leading-relaxed max-w-md">
+                  Abastecimiento mayorista en sacos a granel de té verde, té negro y té rojo para distribuidores nacionales, industria alimentaria y farmacéutica e importadores internacionales.
+                </p>
+              </div>
+
+              <div
+                ref={marketsVideoContainerRef}
+                className="relative aspect-video w-full rounded-xl overflow-hidden border border-[#174B14]/20 bg-[#10360E]"
+              >
+                <video
+                  ref={marketsVideoRef}
+                  src={assetUrl('/assets/aistudio/gruamaritima_ce3115ce.mp4')}
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label="Despacho marítimo de exportación desde Perú"
+                  onClick={toggleMarketsVideo}
+                  onPlay={() => setIsMarketsVideoPlaying(true)}
+                  onPause={() => setIsMarketsVideoPlaying(false)}
+                  className="w-full h-full object-cover object-center cursor-pointer [transform:translateZ(0)]"
+                />
+                <button
+                  type="button"
+                  onClick={toggleMarketsVideo}
+                  aria-label={
+                    isMarketsVideoPlaying
+                      ? 'Pausar video de despacho marítimo'
+                      : 'Reproducir video de despacho marítimo'
+                  }
+                  title={isMarketsVideoPlaying ? 'Pausar' : 'Reproducir'}
+                  className="absolute bottom-2.5 right-2.5 z-10 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#10360E]/20 hover:bg-[#10360E]/65 border border-white/25 text-white/85 hover:text-[#EAC100] hover:border-[#EAC100]/80 active:scale-[0.94] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] transition-[transform,background-color,color,border-color] cursor-pointer after:content-[''] after:absolute after:-inset-1.5"
+                >
+                  {isMarketsVideoPlaying ? (
+                    <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                  ) : (
+                    <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
             </SlideReveal>
 
             {/* Stacked Editorial Architecture: Wide National Block + Open Hairline International Ledger */}
