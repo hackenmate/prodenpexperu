@@ -7,6 +7,7 @@ import {DocumentZoomModal, type ZoomableDocument} from './DocumentZoomModal';
 import {SLIDE_EASE, SlideReveal} from './MotionPrimitives';
 import {TeaButton} from './TeaButton';
 import {UnfoldingLeafGlyph} from './TeaIcons';
+import {TechnicalSheetsSubSection} from './TechnicalSheetsSubSection';
 
 interface BlogSectionProps {
   articles: BlogArticle[];
@@ -276,6 +277,8 @@ export const BlogSection: React.FC<BlogSectionProps> = ({
             </div>
           </SlideReveal>
         </div>
+
+        <TechnicalSheetsSubSection />
       </div>
 
       <DocumentZoomModal documentItem={zoomedStudy} onClose={handleCloseZoom} />
