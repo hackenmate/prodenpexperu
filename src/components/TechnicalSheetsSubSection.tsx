@@ -65,7 +65,7 @@ const TECHNICAL_SHEETS: TechnicalSheetItem[] = [
     pages: [
       {
         label: 'Página 1 de 2',
-        image: '/assets/aistudio/image_c16d36b6.png',
+        image: '/assets/aistudio/te_negro_ficha_tecnica_ad2aa410.png',
         alt: 'Ficha técnica de Té Negro Puro "Té Mar" PRODENPEX S.A.C. — Página 1: descripción, ingredientes, especificaciones técnicas, características sensoriales e información nutricional',
       },
       {

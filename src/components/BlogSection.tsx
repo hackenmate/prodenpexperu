@@ -21,7 +21,7 @@ const COMPLEMENTARY_STUDY_DOC: ZoomableDocument = {
   title: 'Potencial Antioxidante y Polifenoles del Té Verde Nacional',
   subtitle:
     'Investigación realizada por el Instituto de Bioquímica y Nutrición (UNMSM) y Facultad de Zootecnia (UNALM), con participación de la UNT sobre muestras de té verde de Huayopata, Cusco.',
-  image: '/assets/aistudio/Estudio_universidad_prodenpex_80887283.png',
+  image: '/assets/aistudio/quillabamba_tprodenpex_3772cb52.png',
   imageAlt:
     'Póster científico: Potencial antioxidante y contenidos de polifenoles del té verde nacional (Huayopata, Cusco) — UNMSM, UNALM y UNT',
   details: [
