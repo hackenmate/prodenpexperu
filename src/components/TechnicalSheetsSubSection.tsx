@@ -70,7 +70,7 @@ const TECHNICAL_SHEETS: TechnicalSheetItem[] = [
       },
       {
         label: 'Página 2 de 2',
-        image: '/assets/aistudio/image_fc4474b3.png',
+        image: '/assets/aistudio/image_df1b0dc1.png',
         alt: 'Ficha técnica de Té Negro Puro "Té Mar" PRODENPEX S.A.C. — Página 2: oferta exportable, lotes, almacenamiento, vida útil y datos de la empresa',
       },
     ],
