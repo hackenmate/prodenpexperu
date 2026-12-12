@@ -56,9 +56,6 @@ export const COMPANY_CONFIG = {
             'Hola PRODENPEX s.a.c., deseo solicitar cotización e información comercial sobre sus líneas de té verde, té negro y té rojo en sacos.'
           ),
       },
-      {
-        number: '+51 984 272 761',
-      },
     ],
     emails: [
       {

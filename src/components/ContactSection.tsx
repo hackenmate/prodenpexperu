@@ -4,7 +4,6 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  Phone,
 } from 'lucide-react';
 import {COMPANY_CONFIG} from '../data/companyConfig';
 import {SlideReveal, SlideStaggerGrid, SlideStaggerItem} from './MotionPrimitives';
@@ -145,14 +144,14 @@ export const ContactSection: React.FC = () => {
                     className="w-11 h-11 rounded-xl bg-[#174B14] border border-[#EAC100]/40 text-[#EAC100] flex items-center justify-center shrink-0"
                     aria-hidden="true"
                   >
-                    <Phone className="w-5 h-5" />
+                    <MessageCircle className="w-5 h-5" />
                   </div>
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider text-[#EAC100]">
-                      Líneas Directas
+                      Atención Directa
                     </p>
                     <h3 className="font-display text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-white leading-none mt-1">
-                      Teléfonos Comerciales
+                      WhatsApp Comercial
                     </h3>
                   </div>
                 </div>
@@ -164,29 +163,25 @@ export const ContactSection: React.FC = () => {
                       className="flex flex-wrap items-center justify-between gap-3 min-h-[48px] py-2 border-b border-white/15 last:border-b-0"
                     >
                       <a
-                        href={`tel:${ph.number.replace(/\s+/g, '')}`}
+                        href={ph.whatsappHref || primaryWhatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="min-h-[44px] inline-flex items-center font-bold text-base sm:text-lg text-white hover:text-[#EAC100] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAC100] rounded px-1 whitespace-nowrap"
                       >
                         {ph.number}
                       </a>
-                      {'whatsappHref' in ph && ph.whatsappHref ? (
-                        <TeaButton
-                          href={primaryWhatsapp}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          variant="whatsapp"
-                          surface="dark"
-                          aria-label={`Cotizar por WhatsApp al ${ph.number}`}
-                        >
-                          <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                          <span>Cotizar por WhatsApp</span>
-                          <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                        </TeaButton>
-                      ) : (
-                        <span className="text-xs sm:text-sm font-semibold text-white/85 whitespace-nowrap">
-                          Llamada directa
-                        </span>
-                      )}
+                      <TeaButton
+                        href={ph.whatsappHref || primaryWhatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        variant="whatsapp"
+                        surface="dark"
+                        aria-label={`Cotizar por WhatsApp al ${ph.number}`}
+                      >
+                        <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>Cotizar por WhatsApp</span>
+                        <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      </TeaButton>
                     </div>
                   ))}
                 </div>
